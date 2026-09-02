@@ -310,7 +310,7 @@ BRANCH_MAP: Dict[str, Dict[str, List[str]]] = {
         ]
     },
     "IT": {
-        "user": ["information technology", "cloud computing"],
+        "user": ["information technology", "it", "cloud computing"],
         "data": ["information technology"]
     },
     "MECH": {
@@ -443,7 +443,7 @@ def normalize_district(value) -> Optional[str]:
     val_l = str(value).strip().lower()
     if val_l in {"any", "all", "all districts", "none", ""}:
         return None
-    return DISTRICT_ALIASES.get(val_l, str(value).strip().title())
+    return DISTRICT_ALIASES.get(val_l, None)
 
 
 def district_matches(record_district: Optional[str], requested: Optional[str]) -> bool:
@@ -477,6 +477,56 @@ def college_type_matches(record_name: Optional[str], requested: Optional[str]) -
 
 
 # ================================================================
+# CUTOFF CALCULATOR (AUTHORITATIVE PYTHON SOURCE OF TRUTH)
+# ================================================================
+
+def calculate_tnea_cutoff(maths: float, physics: float, chemistry: float) -> float:
+    """
+    Authoritative TNEA engineering cutoff calculation function.
+    
+    Formula:
+        TNEA Cutoff = Maths + (Physics / 2) + (Chemistry / 2)
+    
+    Scale:
+        Mathematics = 100 marks
+        Physics     = 50 marks (Physics / 2)
+        Chemistry   = 50 marks (Chemistry / 2)
+        Total       = 200 marks
+        
+    Validates:
+        Maths: 0–100
+        Physics: 0–100
+        Chemistry: 0–100
+    """
+    if maths is None or isinstance(maths, bool) or not (0 <= float(maths) <= 100):
+        raise ValueError(f"Invalid Mathematics mark: {maths}. Must be between 0 and 100.")
+    if physics is None or isinstance(physics, bool) or not (0 <= float(physics) <= 100):
+        raise ValueError(f"Invalid Physics mark: {physics}. Must be between 0 and 100.")
+    if chemistry is None or isinstance(chemistry, bool) or not (0 <= float(chemistry) <= 100):
+        raise ValueError(f"Invalid Chemistry mark: {chemistry}. Must be between 0 and 100.")
+
+    m = float(maths)
+    p = float(physics)
+    c = float(chemistry)
+
+    return round(m + (p / 2.0) + (c / 2.0), 2)
+
+
+def validate_tnea_marks(maths: Optional[float], physics: Optional[float], chemistry: Optional[float]) -> Tuple[bool, str]:
+    """Validate PCM subject marks and return (is_valid, error_message)."""
+    errors = []
+    if maths is None or isinstance(maths, bool) or not (0 <= float(maths) <= 100):
+        errors.append(f"Mathematics mark ({maths}) must be between 0 and 100.")
+    if physics is None or isinstance(physics, bool) or not (0 <= float(physics) <= 100):
+        errors.append(f"Physics mark ({physics}) must be between 0 and 100.")
+    if chemistry is None or isinstance(chemistry, bool) or not (0 <= float(chemistry) <= 100):
+        errors.append(f"Chemistry mark ({chemistry}) must be between 0 and 100.")
+    if errors:
+        return False, " ".join(errors)
+    return True, ""
+
+
+# ================================================================
 # EXTRACTION FUNCTIONS
 # ================================================================
 
@@ -489,16 +539,16 @@ def extract_pcm_marks(text: str) -> Dict[str, Optional[float]]:
     cleaned = re.sub(r"[,;]", " ", text_l)
 
     math_patterns = [
-        r"\b(?:maths?|mathematics|mat)\b\s*(?:mark\s+is|mark|marks\s+is|marks|is|score\s+is|score|[:=])?\s*[:=]?\s*(\d{1,3}(?:\.\d+)?)",
-        r"\bm\s*[:=]\s*(\d{1,3}(?:\.\d+)?)",
+        r"\b(?:maths?|mathematics|mat)\b\s*(?:mark\s+is|mark|marks\s+is|marks|is|score\s+is|score|[:=])?\s*[:=]?\s*(-?\d+(?:\.\d+)?)",
+        r"\bm\s*[:=]\s*(-?\d+(?:\.\d+)?)",
     ]
     phy_patterns = [
-        r"\b(?:physics?|phy)\b\s*(?:mark\s+is|mark|marks\s+is|marks|is|score\s+is|score|[:=])?\s*[:=]?\s*(\d{1,3}(?:\.\d+)?)",
-        r"\bp\s*[:=]\s*(\d{1,3}(?:\.\d+)?)",
+        r"\b(?:physics?|phy)\b\s*(?:mark\s+is|mark|marks\s+is|marks|is|score\s+is|score|[:=])?\s*[:=]?\s*(-?\d+(?:\.\d+)?)",
+        r"\bp\s*[:=]\s*(-?\d+(?:\.\d+)?)",
     ]
     chem_patterns = [
-        r"\b(?:chemistry?|chem|che)\b\s*(?:mark\s+is|mark|marks\s+is|marks|is|score\s+is|score|[:=])?\s*[:=]?\s*(\d{1,3}(?:\.\d+)?)",
-        r"\bc\s*[:=]\s*(\d{1,3}(?:\.\d+)?)",
+        r"\b(?:chemistry?|chem|che)\b\s*(?:mark\s+is|mark|marks\s+is|marks|is|score\s+is|score|[:=])?\s*[:=]?\s*(-?\d+(?:\.\d+)?)",
+        r"\bc\s*[:=]\s*(-?\d+(?:\.\d+)?)",
     ]
 
     def find_mark(patterns: List[str]) -> Optional[float]:
@@ -506,24 +556,45 @@ def extract_pcm_marks(text: str) -> Dict[str, Optional[float]]:
             m = re.search(p, cleaned)
             if m:
                 try:
-                    val = float(m.group(1))
-                    if 0 <= val <= 100:
-                        return val
+                    return float(m.group(1))
                 except ValueError:
                     pass
         return None
 
-    return {
+    res = {
         "maths": find_mark(math_patterns),
         "physics": find_mark(phy_patterns),
         "chemistry": find_mark(chem_patterns),
     }
 
+    if any(v is not None for v in res.values()):
+        return res
+
+    # Standalone sequential numbers: e.g. "My marks are 57 69 70" or "marks 57 69 70"
+    m_seq = re.search(
+        r"(?:marks?(?:\s+are)?|cutoff\s+for|pcm)?\s*(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)",
+        cleaned,
+    )
+    if m_seq and any(kw in cleaned for kw in ["mark", "cutoff", "pcm", "score"]):
+        try:
+            return {
+                "maths": float(m_seq.group(1)),
+                "physics": float(m_seq.group(2)),
+                "chemistry": float(m_seq.group(3)),
+            }
+        except ValueError:
+            pass
+
+    return res
+
 
 def extract_cutoff(text: str) -> Optional[float]:
     pcm = extract_pcm_marks(text)
     if pcm["maths"] is not None and pcm["physics"] is not None and pcm["chemistry"] is not None:
-        return pcm["maths"] + (pcm["physics"] / 2.0) + (pcm["chemistry"] / 2.0)
+        try:
+            return calculate_tnea_cutoff(pcm["maths"], pcm["physics"], pcm["chemistry"])
+        except ValueError:
+            return None
     if any(v is not None for v in pcm.values()):
         return None
 
@@ -611,32 +682,46 @@ def suggest_category(raw: str) -> str:
     )
 
 
+def extract_districts(text: str) -> List[str]:
+    """Return every requested canonical district in the order they appear in the query."""
+    text_l = text.lower().strip()
+    if re.search(r"\bany\s+districts?\b|\bno\s+district\b|\ball\s+districts?\b", text_l):
+        return []
+
+    found: List[Tuple[int, str]] = []
+    sorted_aliases = sorted(DISTRICT_ALIASES.items(), key=lambda x: len(x[0]), reverse=True)
+    occupied_spans: List[Tuple[int, int]] = []
+
+    for alias, canonical in sorted_aliases:
+        pattern = r"\b" + re.escape(alias) + r"\b"
+        for match in re.finditer(pattern, text_l):
+            start, end = match.span()
+            if not any(s <= start < e or s < end <= e for s, e in occupied_spans):
+                occupied_spans.append((start, end))
+                found.append((start, canonical))
+
+    if not found:
+        # Fuzzy match individual words against district alias keys
+        clean_words = [re.sub(r"[^\w]", "", w) for w in text_l.split() if len(w) >= 4]
+        stop_dist = {"college", "district", "disrtict", "engineering", "branch", "cutoff", "marks", "government", "private", "aided"}
+        for w in clean_words:
+            if w in stop_dist:
+                continue
+            close = difflib.get_close_matches(w, list(DISTRICT_ALIASES.keys()), n=1, cutoff=0.75)
+            if close:
+                found.append((0, DISTRICT_ALIASES[close[0]]))
+                break
+
+    found.sort(key=lambda x: x[0])
+    return list(dict.fromkeys(canonical for _, canonical in found))
+
+
 def extract_district(text: str) -> Optional[str]:
     text_l = text.lower().strip()
     if re.search(r"\bany\s+districts?\b|\bno\s+district\b", text_l):
         return "Any"
-
-    matches: List[Tuple[int, int, str]] = []  # (start_pos, -length, canonical)
-    for alias, canonical in DISTRICT_ALIASES.items():
-        m = re.search(r"\b" + re.escape(alias) + r"\b", text_l)
-        if m:
-            matches.append((m.start(), -len(alias), canonical))
-
-    if matches:
-        matches.sort()
-        return matches[0][2]
-
-    # Fuzzy match individual words against district alias keys
-    clean_words = [re.sub(r"[^\w]", "", w) for w in text_l.split() if len(w) >= 4]
-    stop_dist = {"college", "district", "disrtict", "engineering", "branch", "cutoff", "marks", "government", "private", "aided"}
-    for w in clean_words:
-        if w in stop_dist:
-            continue
-        close = difflib.get_close_matches(w, list(DISTRICT_ALIASES.keys()), n=1, cutoff=0.75)
-        if close:
-            return DISTRICT_ALIASES[close[0]]
-
-    return None
+    dists = extract_districts(text)
+    return dists[0] if dists else None
 
 
 def extract_branch(text: str) -> Optional[str]:
@@ -686,8 +771,23 @@ def extract_branch(text: str) -> Optional[str]:
 
 
 def extract_ownership(text: str) -> Optional[str]:
-    """Extract college ownership: Government, Government Aided, or Self Financing (Private)."""
+    """Extract college ownership: Government, Government Aided, or Self Financing (Private).
+    Returns None if the ownership keyword appears only in a negation phrase."""
     text_l = text.lower().replace("-", " ")
+
+    # Negation guard: if ownership word is used in a "not/no/except/all" context, skip
+    _NEGATION_OWNERSHIP = re.compile(
+        r"\b(?:not\s+(?:just\s+)?|no\s+|except\s+|excluding\s+|remove\s+|clear\s+|all\s+)"
+        r"(?:government|govt|self\s*financ|private|aided)\b"
+        r"|"
+        r"\b(?:government|govt|self\s*financ|private|aided)\b"
+        r"(?:\s+filter|\s+restriction)?"
+        r"\s+(?:cleared?|removed?|off)",
+        re.IGNORECASE,
+    )
+    if _NEGATION_OWNERSHIP.search(text_l):
+        return None
+
     if "self financing" in text_l or "private" in text_l or "self finance" in text_l:
         return "Self Financing"
     if "government aided" in text_l or "govt aided" in text_l or \
@@ -696,6 +796,7 @@ def extract_ownership(text: str) -> Optional[str]:
     if "government" in text_l or "govt" in text_l:
         return "Government"
     return None
+
 
 
 def extract_autonomous(text: str) -> Optional[bool]:
@@ -796,6 +897,9 @@ def new_state() -> Dict:
     """Return a fresh, fully initialised state dict."""
     return {
         "cutoff":                None,
+        "maths":                 None,
+        "physics":               None,
+        "chemistry":             None,
         "category":              None,
         "district":              None,   # None = any
         "branch":                None,   # None = any
@@ -841,8 +945,16 @@ def reset_state(state: Dict) -> None:
 
 def new_user_profile() -> Dict:
     """Persistent facts a student explicitly shares with Saarthi."""
-    return {"cutoff": None, "category": None, "district": None,
-            "branch": None, "college_type": None}
+    return {
+        "maths":        None,
+        "physics":      None,
+        "chemistry":    None,
+        "cutoff":       None,
+        "category":     None,
+        "district":     None,
+        "branch":       None,
+        "college_type": None,
+    }
 
 
 def new_current_query() -> Dict:
@@ -1004,10 +1116,26 @@ def process_current_query(user_message: str, profile: Dict, query: Dict, chat_hi
         return answer, chat_history + [{"role": "user", "content": user_message}, {"role": "assistant", "content": answer}]
 
     if intent == "cutoff_calculation":
-        cutoff = pcm["maths"] + pcm["physics"] / 2 + pcm["chemistry"] / 2
-        profile["cutoff"] = cutoff
-        query["cutoff"] = cutoff
-        return done(f"Your TNEA cutoff is **{cutoff:g}**.\n\n`{pcm['maths']:g} + {pcm['physics']:g}/2 + {pcm['chemistry']:g}/2 = {cutoff:g}`")
+        m, p, c = pcm["maths"], pcm["physics"], pcm["chemistry"]
+        try:
+            cutoff = calculate_tnea_cutoff(m, p, c)
+            profile["maths"] = m
+            profile["physics"] = p
+            profile["chemistry"] = c
+            profile["cutoff"] = cutoff
+            query["cutoff"] = cutoff
+            return done(
+                f"### 📐 TNEA Engineering Cutoff\n\n"
+                f"**Mathematics:** {m:g}\n"
+                f"**Physics:** {p:g}\n"
+                f"**Chemistry:** {c:g}\n\n"
+                f"**Cutoff:**\n"
+                f"### **{cutoff:g} / 200**\n\n"
+                f"*Calculation:*\n"
+                f"`{m:g} + ({p:g} ÷ 2) + ({c:g} ÷ 2) = {cutoff:g}`"
+            )
+        except ValueError as err:
+            return done(f"⚠️ **Invalid Marks:** {err}\n\nPlease enter marks between 0 and 100 for each subject.")
     if intent == "clarification":
         return done("What would you like to know about that branch or term? For example: `List AIML colleges in Chennai`.")
     if intent == "travel_or_bus":
@@ -1353,12 +1481,22 @@ def find_by_name_fuzzy(name_query: str) -> Optional[str]:
 
 def extract_target_college_query(text: str) -> Optional[str]:
     """
-    Extract the candidate college name/code from an eligibility question.
-    e.g. 'Can I get RIT with 120 BC?' -> 'RIT'
-         'can get rit college for 120 cutoff' -> 'rit college'
-         'Can I get CSE in SVCE with 175 OC?' -> 'SVCE'
+    Extract the candidate college name/code from an explicit single-college eligibility question.
+    Returns None if the question is a general search over a district, branch, or category.
     """
     t = text.strip()
+    
+    # Generic college search patterns over a district or branch -> return None
+    if re.search(r"\bcolleges?\s+(?:in|near|at|around|for|offering)\b", t, re.IGNORECASE):
+        return None
+    if re.search(r"\b(?:which|what|list|show|find|suggest|recommend|give)\b.*?\bcolleges?\b", t, re.IGNORECASE):
+        return None
+
+    # If message contains an explicit college code (> 200), prefer code
+    m_code = re.search(r"college\s+(?:code\s+)?(\d{3,6})\b", t, re.IGNORECASE)
+    if m_code:
+        return m_code.group(1)
+
     patterns = [
         r"^(?:can\s+(?:i\s+|we\s+)?(?:get\s+admission\s+in|get\s+into|get\s+in|get|join|enter|admit\s+to|have))\s+(.+)$",
         r"^(?:will\s+(?:i\s+|we\s+)?(?:get\s+admission\s+in|get\s+into|get\s+in|get|join|enter))\s+(.+)$",
@@ -1383,9 +1521,14 @@ def extract_target_college_query(text: str) -> Optional[str]:
             target_part = m_poss.group(1).strip()
 
     if not target_part:
-        m_gen = re.search(r"(?:can\s+(?:i\s+|we\s+)?get|will\s+(?:i\s+|we\s+)?get|is)\s+(.+?)(?:\s+(?:with|for|at)\s+\d+|\s*\?|$)", t, re.IGNORECASE)
+        m_gen = re.search(r"(?:can\s+(?:i\s+|we\s+)?get|will\s+(?:i\s+|we\s+)?get)\s+(.+?)(?:\s+(?:with|for|at)\s+\d+|\s*\?|$)", t, re.IGNORECASE)
         if m_gen:
             target_part = m_gen.group(1).strip()
+
+    if not target_part:
+        m_in = re.search(r"\b(?:branches?|courses?|departments?|details?|info|cutoff|code)\s+(?:in|of|for|at)\s+(.+)$", t, re.IGNORECASE)
+        if m_in:
+            target_part = m_in.group(1).strip()
 
     if not target_part:
         return None
@@ -1393,17 +1536,25 @@ def extract_target_college_query(text: str) -> Optional[str]:
     cleaned = target_part
     cleaned = re.sub(r"\s+possible(?:\s+for\s+me)?\s*", " ", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\s+(?:with|for|at)\s+(?:my\s+cutoff|\d+(?:\.\d+)?\s*(?:bc|oc|bcm|mbc|sc|sca|st|cutoff|marks?)|my\s+cutoff|\d+(?:\.\d+)?).*$", "", cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r"\s+(?:in|for)\s+(?:chennai|coimbatore|salem|madurai|trichy|vellore).*$", "", cleaned, flags=re.IGNORECASE)
 
-    # Handle branch prefixes like "CSE in RIT" or "ECE at SVCE"
-    m_branch_in = re.search(r"^(?:cse|ece|eee|mech|civil|it|ai\s*&\s*ds|ai\s*&\s*ml)\s+(?:in|at|into)\s+(.+)$", cleaned.strip(), re.IGNORECASE)
-    if m_branch_in:
-        cleaned = m_branch_in.group(1)
+    # Strip any district mentioned in the query
+    dist = extract_district(t)
+    if dist:
+        cleaned = re.sub(r"\b(?:in|at|near|around|for)\s+" + re.escape(dist.lower()) + r"\b", "", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(r"\b" + re.escape(dist.lower()) + r"\b", "", cleaned, flags=re.IGNORECASE)
+
+    # Strip branch names
+    for b in BRANCH_MAP:
+        cleaned = re.sub(r"\b" + re.escape(b.lower()) + r"\b", "", cleaned, flags=re.IGNORECASE)
 
     cleaned = re.sub(r"[\?\.\!]", "", cleaned).strip()
     cleaned = re.sub(r"^(?:admission\s+(?:in|into|to)\s+|getting\s+into\s+|it\s+to\s+get\s+into\s+)", "", cleaned, flags=re.IGNORECASE).strip()
+    cleaned = re.sub(r"^(?:colleges?|engineering\s+colleges?|options?)\s*", "", cleaned, flags=re.IGNORECASE).strip()
 
-    return cleaned if cleaned else None
+    if not cleaned or normalize_district(cleaned) is not None:
+        return None
+
+    return cleaned
 
 
 def is_college_eligibility_query(text: str) -> bool:
@@ -1413,9 +1564,16 @@ def is_college_eligibility_query(text: str) -> bool:
         return False
     if t.startswith("what is") or t.startswith("how is") or t.startswith("compare ") or " vs " in t:
         return False
-    if re.search(r"\btop\s+\d+\b|\btop\s+colleges\b|\bbest\s+colleges\b", t):
-        if not re.search(r"\b(?:can\s+(?:i\s+|we\s+)?|will\s+(?:i\s+|we\s+)?|is\s+it\s+possible)\b", t):
-            return False
+
+    if re.search(r"\b(?:what|which|list|show|find|suggest|recommend|give)\b.*?\bcolleges?\b", t):
+        return False
+    if re.search(r"\bcolleges?\s+(?:in|near|at|around|for|offering)\b", t):
+        return False
+
+    # Check if a valid target college can be extracted
+    target = extract_target_college_query(text)
+    if not target:
+        return False
 
     patterns = [
         r"\b(?:can\s+(?:i\s+|we\s+)?(?:get|join|enter|have|admit))\b",
@@ -2002,6 +2160,41 @@ def format_college_detail(records: List[Dict]) -> str:
     return "\n".join(lines)
 
 
+def format_college_branches(records: List[Dict]) -> str:
+    """Markdown list of all branches offered by a specific college."""
+    if not records:
+        return "No records found for this college."
+
+    name     = records[0].get("name", "Unknown")
+    code     = records[0].get("code", "?")
+    district = records[0].get("district", "?")
+    year     = records[0].get("year", "2025")
+    ctype    = _type_from_name(name)
+
+    branches_seen = set()
+    branch_rows = []
+
+    for r in sorted(records, key=lambda x: x.get("branch", "")):
+        b = r.get("branch")
+        if b and b not in branches_seen:
+            branches_seen.add(b)
+            co = r.get("cutoff")
+            co_str = f"{co:g}" if co is not None else "N/A"
+            branch_rows.append(f"| {b} | {r.get('community', 'OC')} | {co_str} |")
+
+    lines = [
+        f"### 🏫 {_short_name(name)} (Code: `{code}`)",
+        f"**District:** {district} | **Type:** {ctype} | **Data Year:** {year}\n",
+        f"**Available Branches ({len(branches_seen)} Total):**\n",
+        "| Branch | Category | Cutoff |",
+        "|:---|:---:|---:|",
+    ] + branch_rows + [
+        "",
+        "> *All cutoffs are TNEA historical closing marks.*"
+    ]
+    return "\n".join(lines)
+
+
 # ================================================================
 # COLLEGE COMPARISON
 # ================================================================
@@ -2216,12 +2409,36 @@ def explain_recommendation(state: Dict) -> str:
 _CUTOFF_FORMULA_PATTERNS = [
     r"how\s+is\s+(?:the\s+)?(?:tnea\s+)?cutoff\s+calculated",
     r"how\s+to\s+calculate\s+(?:the\s+)?(?:tnea\s+)?cutoff",
-    r"cutoff\s+formula",
-    r"calculate\s+(?:my\s+)?(?:tnea\s+)?cutoff",
+    r"\bcutoff\s+formula\b",
+    r"\bcalculate\s+(?:my\s+)?(?:tnea\s+)?cutoff\b",
     r"what\s+is\s+(?:the\s+)?(?:tnea\s+)?cutoff\s+formula",
     r"how\s+to\s+calculate\s+cutoff",
     r"how\s+cutoff\s+is\s+calculated",
 ]
+
+# Patterns that signal "I already HAVE a cutoff" — these must NOT trigger formula guide
+_CUTOFF_ALREADY_SET_PATTERNS = [
+    r"\bmy\s+(?:tnea\s+)?(?:engineering\s+)?cutoff\s+is\s+\d",      # "my cutoff is 145"
+    r"\bi\s+have\s+(?:a\s+)?(?:cutoff\s+of\s+)?\d",                  # "I have 145" / "I have a cutoff of 145"
+    r"\bi\s+scored\s+\d",                                             # "I scored 145"
+    r"\bi\s+got\s+\d",                                                # "I got 145"
+    r"\bwith\s+\d+\s+cutoff\b",                                       # "with 145 cutoff"
+    r"\b\d+\s+cutoff\b",                                              # "145 cutoff"
+    r"\bcutoff\s+(?:of\s+|=\s*)?\d",                                  # "cutoff 145" / "cutoff of 145"
+]
+
+
+def is_cutoff_formula_query(text: str) -> bool:
+    """Return True ONLY when user is genuinely asking HOW to calculate the cutoff.
+    Returns False when the user has already stated their cutoff numerically."""
+    t = text.lower().strip()
+    # If the message already contains a numeric cutoff value, it is NOT a formula query
+    if any(re.search(p, t) for p in _CUTOFF_ALREADY_SET_PATTERNS):
+        return False
+    # If all three PCM marks are given → let the PCM extractor handle it
+    if extract_pcm_marks(text) and all(extract_pcm_marks(text).values()):
+        return False
+    return any(re.search(p, t) for p in _CUTOFF_FORMULA_PATTERNS)
 
 _COUNSELLING_PATTERNS = [
     r"explain\s+(?:the\s+)?(?:tnea\s+)?counselling\s+process",
@@ -2232,28 +2449,27 @@ _COUNSELLING_PATTERNS = [
 ]
 
 
-def is_cutoff_formula_query(text: str) -> bool:
-    t = text.lower().strip()
-    return any(re.search(p, t) for p in _CUTOFF_FORMULA_PATTERNS)
-
-
 def is_counselling_process_query(text: str) -> bool:
     t = text.lower().strip()
     return any(re.search(p, t) for p in _COUNSELLING_PATTERNS)
 
 
+
 def format_cutoff_calculation_guide() -> str:
     return """\
-## 🎯 How to Calculate TNEA Cutoff?
+## 🎯 TNEA Engineering Cutoff Calculation
 
-### Formula:
-$$\\text{Cutoff} = \\text{Maths} + \\left(\\frac{\\text{Physics}}{2}\\right) + \\left(\\frac{\\text{Chemistry}}{2}\\right)$$
+### Verified Formula (200-mark Scale):
+$$\\text{TNEA Cutoff} = \\text{Maths} + \\left(\\frac{\\text{Physics}}{2}\\right) + \\left(\\frac{\\text{Chemistry}}{2}\\right)$$
 
-### Please provide your marks:
-**Maths, Physics, Chemistry**
+- **Mathematics:** 100 marks
+- **Physics:** 50 marks (Physics ÷ 2)
+- **Chemistry:** 50 marks (Chemistry ÷ 2)
+- **Total:** 200 marks
 
-*Enter your marks in this format:*
-`Maths = ?, Physics = ?, Chemistry = ?`"""
+### Enter your marks:
+Provide your subject marks in this format:
+`Maths = 57, Physics = 69, Chemistry = 70`"""
 
 
 def format_counselling_process_guide() -> str:
@@ -2325,8 +2541,8 @@ _REC_PATTERNS = [
     r"\bgive\s+(?:me\s+|my\s+)?(?:colleges?|options?)\b",
     r"\bfind\s+(?:me\s+|my\s+)?(?:colleges?|options?)\b",
     r"\blist\s+(?:of\s+)?(?:colleges?|options?)\b",
-    r"\bwhich\s+colleges?\b",
-    r"\bwhat\s+colleges?\b",
+    r"\bwhich\s+(?:are\s+the\s+)?colleges?\b",      # UPDATED
+    r"\bwhat\s+(?:are\s+the\s+)?colleges?\b",       # UPDATED
     r"\bcollege\s+list\b",
     r"\bmy\s+options?\b",
     r"\bcollege\s+options?\b",
@@ -2334,8 +2550,8 @@ _REC_PATTERNS = [
     r"\bavailable\s+colleges?\b",
     r"\bcolleges?\s+in\b", r"\bcolleges?\s+for\b", r"\bcolleges?\s+with\b",
     r"\bwhere\s+can\s+i\s+(?:get|join|apply)\b",
+    r"\bcolleges?\s+(?:i\s+|we\s+)?can\s+(?:get|join)\b", # ADDED
 ]
-
 _COMPARE_PATTERNS = [
     r"\bcompare\b", r"\bcomparison\b", r"\bversus\b",
     r"\bdifference\s+between\b",
@@ -2428,8 +2644,22 @@ def detect_intent(text: str) -> str:
     if text_l == "help" or any(p in text_l for p in _IDENTITY_PHRASES):
         return "identity"
 
+    target_col = extract_target_college_query(text)
+    col_code   = extract_college_code(text)
+    if target_col or col_code:
+        if re.search(r"\b(branches?|courses?|departments?)\b", text_l):
+            return "college_branch_search"
+        if re.search(r"\b(code|number|details?|info|information|where|located|district)\b", text_l):
+            return "college_details"
+        if extract_cutoff(text) is not None or is_college_eligibility_query(text_l):
+            return "college_eligibility"
+        return "college_details"
+
     if is_college_eligibility_query(text_l):
         return "college_eligibility"
+
+    if (extract_district(text_l) or extract_branch(text_l)) and (extract_cutoff(text_l) is not None or any(k in text_l for k in ["can i get", "eligible", "eligibility", "chance", "chances", "available", "options"])):
+        return "branch_eligibility_search"
 
     if re.search(r"college\s+(?:code\s+)?\d{3,6}", text_l):
         return "college_lookup"
@@ -2446,103 +2676,39 @@ def detect_intent(text: str) -> str:
 
 
 # ================================================================
-# GUIDED FLOW
+# GUIDED FLOW (NLP REFACTOR)
 # ================================================================
 
-_CAT_PROMPT = """\
-What is your **community/category**?
+_CAT_PROMPT = "To give you accurate results, what is your **community category** (OC, BC, BCM, MBC, SC, SCA, ST)?"
 
-| Code | Community |
-|:-----|:----------|
-| OC   | Open Category |
-| BC   | Backward Class |
-| BCM  | Backward Class Muslim |
-| MBC  | Most Backward Class / MBC/DNC |
-| SC   | Scheduled Caste |
-| SCA  | SC Arunthathiyar |
-| ST   | Scheduled Tribe |
-
-Type the code — e.g. `BC` or `OC`"""
-
-_DIST_PROMPT = """\
-Which **district** do you prefer?
-
-Examples: `Chennai`, `Coimbatore`, `Salem`, `Madurai`, `Trichy`, `Vellore`
-
-Type `any` if you have no district preference."""
-
-_BRANCH_PROMPT = """\
-Which **branch** are you interested in?
-
-| Code    | Branch |
-|:--------|:-------|
-| CSE     | Computer Science Engineering |
-| ECE     | Electronics & Communication |
-| EEE     | Electrical & Electronics |
-| IT      | Information Technology |
-| MECH    | Mechanical Engineering |
-| CIVIL   | Civil Engineering |
-| AI & DS | Artificial Intelligence & Data Science |
-| AI & ML | Artificial Intelligence & Machine Learning |
-
-Type `any` for all branches."""
-
-_TYPE_PROMPT = """\
-What **type of college** are you looking for?
-
-- `Government`
-- `Government Aided`
-- `Self Financing` (Private)
-- `Autonomous`
-- `any` (no preference)"""
-
+# Overwrite the old table prompts so they don't render if called elsewhere
+_DIST_PROMPT = ""
+_BRANCH_PROMPT = ""
+_TYPE_PROMPT = ""
 
 def _advance_flow(state: Dict, newly_set: List[str]) -> Optional[str]:
     """
-    Advance the guided flow after update_state().
-    Returns next guidance prompt, or None to fall through to recommendations.
-    Multiple fields in one message bypasses the guided flow.
+    NLP-friendly flow: We ONLY interrupt to ask for Category if Cutoff is provided.
+    We completely skip asking for District, Branch, or Type. If the user didn't 
+    provide them, we just assume 'Any' and show results immediately.
     """
-    step   = state.get("_flow_step") or 0
     cutoff = state.get("cutoff")
-    cat    = state.get("category")
+    cat = state.get("category")
 
-    # Multiple meaningful fields at once → skip guided flow
-    meaningful = [f for f in newly_set if f != "limit"]
-    if len(meaningful) > 1:
-        if cutoff is not None and cat is not None:
-            state["_flow_step"] = 5
-        return None
+    # If we have cutoff but no category, we MUST ask for category.
+    if cutoff is not None and not cat:
+        # Acknowledge whatever they already told us to sound natural
+        prefs = []
+        if state.get("branch") and state.get("branch") != "Any":
+            prefs.append(f"**{state.get('branch')}**")
+        if state.get("district") and state.get("district") != "Any":
+            prefs.append(f"in **{state.get('district')}**")
+            
+        pref_text = f" for {' '.join(prefs)}" if prefs else ""
+        
+        return f"Got it, your cutoff is **{cutoff:g}**{pref_text}. \n\n{_CAT_PROMPT}"
 
-    if "cutoff" in newly_set and step <= 0 and not cat:
-        state["_flow_step"] = 1
-        return f"Got it 👍 Your cutoff is **{cutoff:g}**.\n\n" + _CAT_PROMPT
-
-    if "category" in newly_set and step <= 1 and cutoff is not None:
-        state["_flow_step"] = 2
-        return (
-            f"Got it. Category: **{COMMUNITY_DISPLAY.get(cat, cat)}**.\n\n"
-            + _DIST_PROMPT
-        )
-
-    if "district" in newly_set and step <= 2 and cutoff is not None and cat:
-        state["_flow_step"] = 3
-        return (
-            f"Got it. District: **{state.get('district') or 'Any'}**.\n\n"
-            + _BRANCH_PROMPT
-        )
-
-    if "branch" in newly_set and step <= 3 and cutoff is not None and cat:
-        state["_flow_step"] = 4
-        return (
-            f"Got it. Branch: **{state.get('branch') or 'Any'}**.\n\n"
-            + _TYPE_PROMPT
-        )
-
-    if "college_type" in newly_set and step <= 4 and cutoff is not None and cat:
-        state["_flow_step"] = 5
-        return None  # fall through to recommendation
-
+    # If both Cutoff and Category are present, return None to instantly show recommendations.
     return None
 
 
@@ -2561,6 +2727,20 @@ RESPONSIBILITIES:
 - If off-topic, answer briefly and add: "I'm mainly designed for TNEA guidance."
 - For official TNEA dates, fees, or seat matrix, remind users to check tneaonline.org.
 - Explain college information ONLY from the structured data supplied by Python.
+
+IMPORTANT TNEA CUTOFF RULES:
+- For TNEA engineering cutoff calculations, NEVER use:
+  (Maths + Physics + Chemistry) / 3
+  Never average the three marks.
+  Never invent a different cutoff formula.
+- Use only the verified backend calculation:
+  TNEA Cutoff = Maths + (Physics / 2) + (Chemistry / 2)
+  The result is on a 200-mark scale (Mathematics = 100, Physics = 50, Chemistry = 50, Total = 200 marks).
+- The Python backend is the source of truth.
+- The LLM must NOT independently calculate or modify the cutoff.
+- Never override a cutoff supplied by the Python application.
+- When Python supplies a verified cutoff, use that exact value.
+- The LLM must only explain the cutoff value supplied by Python.
 
 STRICT DATA RULES:
 1. NEVER invent college names, codes, cutoffs, fees, placements, seats, or rankings.
@@ -2653,6 +2833,32 @@ def process_message(
     """
 
     def done(text: str) -> Tuple[str, List[Dict]]:
+        active_list = []
+        if state.get("district"): active_list.append("district")
+        if state.get("branch"): active_list.append("branch")
+        if state.get("cutoff") is not None: active_list.append("cutoff")
+        if state.get("category"): active_list.append("category")
+        if state.get("ownership"): active_list.append("ownership")
+        if state.get("autonomous") is not None: active_list.append("autonomous")
+
+        branch_val = state.get("branch")
+        branch_disp = None
+        if branch_val:
+            branch_disp = BRANCH_MAP.get(branch_val, {}).get("user", [branch_val])[0].title()
+
+        recs = state.get("last_recommendations") or []
+
+        state["_debug_info"] = {
+            "User question": user_message,
+            "Intent": intent,
+            "College": state.get("selected_college"),
+            "District": state.get("district"),
+            "Branch": branch_disp,
+            "Cutoff": state.get("cutoff"),
+            "Category": state.get("category"),
+            "Active filters": " + ".join(active_list) if active_list else "None",
+            "Result count": len(recs),
+        }
         return text, chat_history + [
             {"role": "user",      "content": user_message},
             {"role": "assistant", "content": text},
@@ -2719,6 +2925,22 @@ def process_message(
     if intent == "compare":
         return done(compare_colleges(user_message, branch_filter=state.get("branch")))
 
+    # ── COLLEGE DETAILS & BRANCHES ────────────────────────────────
+    if intent in ("college_branch_search", "college_details"):
+        target = extract_target_college_query(user_message) or user_message
+        code = extract_college_code(user_message)
+        if not code and target:
+            codes, _ = resolve_colleges(target)
+            if codes:
+                code = codes[0]
+        if code:
+            recs = find_by_code(code)
+            if recs:
+                state["selected_college"] = code
+                if intent == "college_branch_search" or any(w in text_l for w in ["branch", "branches", "course", "courses"]):
+                    return done(format_college_branches(recs))
+                return done(format_college_detail(recs))
+
     # ── COLLEGE LOOKUP ───────────────────────────────────────────
     if intent == "college_lookup":
         code = extract_college_code(user_message)
@@ -2768,65 +2990,97 @@ def process_message(
     if any(v is not None for v in pcm.values()):
         m, p, c = pcm["maths"], pcm["physics"], pcm["chemistry"]
         if m is not None and p is not None and c is not None:
-            co = m + (p / 2.0) + (c / 2.0)
-            state["cutoff"] = co
-            state["_flow_step"] = 1
+            try:
+                co = calculate_tnea_cutoff(m, p, c)
+                state["maths"] = m
+                state["physics"] = p
+                state["chemistry"] = c
+                state["cutoff"] = co
+                state["_flow_step"] = 1
 
-            curr_cat = extract_category(user_message)
-            curr_dist = extract_district(user_message)
-            curr_br = extract_branch(user_message)
-            curr_ow = extract_ownership(user_message)
-            curr_auto = extract_autonomous(user_message)
+                curr_cat = extract_category(user_message)
+                curr_dist = extract_district(user_message)
+                curr_br = extract_branch(user_message)
+                curr_ow = extract_ownership(user_message)
+                curr_auto = extract_autonomous(user_message)
 
-            if curr_cat:
-                state["category"] = curr_cat
-            if curr_dist and curr_dist != "Any":
-                state["district"] = curr_dist
-            if curr_br and curr_br != "Any":
-                state["branch"] = curr_br
-            if curr_ow and curr_ow != "Any":
-                state["ownership"] = curr_ow
-                state["college_type"] = curr_ow
-            if curr_auto is not None:
-                state["autonomous"] = curr_auto
+                if curr_cat:
+                    state["category"] = curr_cat
+                if curr_dist and curr_dist != "Any":
+                    state["district"] = curr_dist
+                if curr_br and curr_br != "Any":
+                    state["branch"] = curr_br
+                if curr_ow and curr_ow != "Any":
+                    state["ownership"] = curr_ow
+                    state["college_type"] = curr_ow
+                if curr_auto is not None:
+                    state["autonomous"] = curr_auto
 
-            msg = (
-                f"Your TNEA cutoff is **{co:g}**\n\n"
-                f"Maths: {m:g}\n"
-                f"Physics: {p:g}\n"
-                f"Chemistry: {c:g}\n\n"
-                f"Tell me your preferred branch or district, and I can find suitable colleges."
-            )
-            return done(msg)
+                msg = (
+                    f"### 📐 TNEA Engineering Cutoff\n\n"
+                    f"**Mathematics:** {m:g}\n"
+                    f"**Physics:** {p:g}\n"
+                    f"**Chemistry:** {c:g}\n\n"
+                    f"**Cutoff:**\n"
+                    f"### **{co:g} / 200**\n\n"
+                    f"*Calculation:*\n"
+                    f"`{m:g} + ({p:g} ÷ 2) + ({c:g} ÷ 2) = {co:g}`\n\n"
+                    f"Tell me your preferred branch or district, and I can find suitable colleges."
+                )
+                return done(msg)
+            except ValueError as err:
+                return done(f"⚠️ **Invalid Marks:** {err}\n\nPlease enter marks between 0 and 100 for each subject.")
         else:
             missing = []
             if m is None: missing.append("Maths")
             if p is None: missing.append("Physics")
             if c is None: missing.append("Chemistry")
             return done(
-                f"Please provide your marks for all three subjects to calculate your cutoff.\n\n"
+                f"Please provide your marks for all three subjects to calculate your TNEA cutoff.\n\n"
                 f"Missing: **{', '.join(missing)}**\n\n"
-                f"Enter your marks in this format:\n`Maths = ?, Physics = ?, Chemistry = ?`"
+                f"Enter your marks in this format:\n`Maths = 57, Physics = 69, Chemistry = 70`"
             )
 
     # ── CUTOFF FORMULA QUERY ─────────────────────────────────────
     if is_cutoff_formula_query(user_message):
+        if state.get("cutoff") is not None and ("my cutoff" in text_l or "what is" in text_l or "calculate my" in text_l):
+            m, p, c = state.get("maths"), state.get("physics"), state.get("chemistry")
+            co = state.get("cutoff")
+            if m is not None and p is not None and c is not None:
+                return done(
+                    f"### 📐 TNEA Engineering Cutoff\n\n"
+                    f"**Mathematics:** {m:g}\n"
+                    f"**Physics:** {p:g}\n"
+                    f"**Chemistry:** {c:g}\n\n"
+                    f"**Cutoff:**\n"
+                    f"### **{co:g} / 200**\n\n"
+                    f"*Calculation:*\n"
+                    f"`{m:g} + ({p:g} ÷ 2) + ({c:g} ÷ 2) = {co:g}`"
+                )
+            else:
+                return done(f"Your TNEA engineering cutoff is **{co:g}** out of 200.")
         return done(format_cutoff_calculation_guide())
 
     # ── COUNSELLING PROCESS QUERY ────────────────────────────────
     if is_counselling_process_query(user_message):
         return done(format_counselling_process_guide())
 
-    # ── PURE NUMERIC INPUT ───────────────────────────────────────
+# ── PURE NUMERIC INPUT ───────────────────────────────────────
     if re.fullmatch(r"\d{1,6}", text_l):
         num_val = float(text_l)
 
         # Looks like a cutoff mark (50–200)
         if num_val <= 200:
-            state["cutoff"]     = num_val
-            state["_flow_step"] = 1
+            state["cutoff"] = num_val
+            
+            # If no category is set, default to OC and generate results instantly
             if not state.get("category"):
-                return done(f"Got it 👍 Your cutoff is **{num_val:g}**.\n\n" + _CAT_PROMPT)
+                state["category"] = "OC"
+                resp, top_recs = build_tiered_response(state)
+                state["last_recommendations"] = top_recs
+                state["recommendation_offset"] = state.get("limit", 10)
+                return done("> *Note: Assumed Open Category (OC). If you are BC, MBC, SC, etc., just let me know!*\n\n" + resp)
+
             # Cutoff updated with category already set → re-run recommendation
             state["recommendation_offset"] = 0
             resp, top_recs = build_tiered_response(state)
@@ -2855,6 +3109,23 @@ def process_message(
         state["college_type"] = None
         state["ownership"] = None
         state["autonomous"] = None
+
+    # ── NEGATION OWNERSHIP CLEAR ─────────────────────────────────
+    # If user says "not just government", "show all colleges not just govt" etc.
+    # extract_ownership already returns None for these, but the old state must also be cleared.
+    _NEG_OWN = re.compile(
+        r"\b(?:not\s+(?:just\s+)?|no\s+|except\s+|excluding\s+|remove\s+|clear\s+|all\s+)"
+        r"(?:government|govt|self\s*financ|private|aided)\b"
+        r"|"
+        r"\b(?:government|govt|self\s*financ|private|aided)\b"
+        r"(?:\s+filter|\s+restriction)?"
+        r"\s+(?:cleared?|removed?|off)",
+        re.IGNORECASE,
+    )
+    if _NEG_OWN.search(text_l):
+        state["ownership"] = None
+        state["college_type"] = None
+        state["recommendation_offset"] = 0
 
     # ── EXTRACT FIELDS FROM CURRENT MESSAGE ─────────────────────
     cutoff       = extract_cutoff(user_message)
@@ -2897,22 +3168,19 @@ def process_message(
         state["limit"] = limit
         newly_set.append("limit")
 
-    # ── GUIDED FLOW ──────────────────────────────────────────────
-    # Intercept: waiting for category (flow_step == 1, cutoff set, no category yet)
-    if (
-        state.get("cutoff") is not None
-        and state.get("category") is None
-        and (state.get("_flow_step") or 0) == 1
-        and "category" not in newly_set
-    ):
-        # User replied but we couldn't extract a category
-        cat_raw = user_message.strip()
-        if not is_general_question(user_message) and len(cat_raw.split()) <= 3:
-            return done(suggest_category(cat_raw))
+    # Clear old branch if user explicitly asks for general engineering colleges / any branch
+    if district is not None and district != "Any" and branch is None:
+        if any(kw in text_l for kw in ["engineering colleges", "all colleges", "any branch", "all branches"]):
+            state["branch"] = None
 
-    flow_prompt = _advance_flow(state, newly_set)
-    if flow_prompt:
-        return done(flow_prompt)
+    # Clear old district if user explicitly asks for TN-wide search
+    if branch is not None and branch != "Any" and district is None:
+        if any(kw in text_l for kw in ["in tn", "across tamil nadu", "all districts", "across tn", "in tamil nadu"]):
+            state["district"] = None
+
+    state["selected_college"] = None
+# ── GUIDED FLOW ──────────────────────────────────────────────
+    # (Completely removed. The bot will no longer force questions upon the user.)
 
     # ── MORE RESULTS ─────────────────────────────────────────────
     if intent == "more_results":
@@ -2992,19 +3260,20 @@ def process_message(
     if is_rec or state.get("district") is not None or state.get("branch") is not None or state.get("ownership") is not None:
         state["recommendation_offset"] = 0
 
+        # If user gave a cutoff but NO category, assume OC so we can instantly show results
+        if state.get("cutoff") is not None and state.get("category") is None:
+            state["category"] = "OC"
+            resp, top_recs = build_tiered_response(state)
+            state["last_recommendations"] = top_recs
+            state["recommendation_offset"] = state.get("limit", 10)
+            return done("> *Note: Showing results for Open Category (OC). If you belong to another category, just let me know!*\n\n" + resp)
+
         # Personalised — cutoff + category both available
         if state.get("cutoff") is not None and state.get("category") is not None:
             resp, top_recs = build_tiered_response(state)
             state["last_recommendations"]  = top_recs
             state["recommendation_offset"] = state.get("limit", 10)
             return done(resp)
-
-        # Cutoff given but category missing → ask
-        if state.get("cutoff") is not None and state.get("category") is None:
-            state["_flow_step"] = 1
-            return done(
-                f"Got it 👍 Your cutoff is **{state['cutoff']:g}**.\n\n" + _CAT_PROMPT
-            )
 
         # No cutoff → general top colleges
         lim  = state.get("limit", 10)
