@@ -65,7 +65,7 @@ class RAGService:
         self.generator = generator or RAGGenerator(self.config)
 
     def is_ready(self) -> bool:
-        return self.config.rag_enabled and (self.vector_store.count() > 0 or self.lexical_retriever.count() > 0)
+        return self.config.rag_enabled and self.vector_store.count() > 0 and self.lexical_retriever.count() > 0
 
     def answer_knowledge_query(
         self,

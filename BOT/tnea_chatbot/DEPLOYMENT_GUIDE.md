@@ -56,7 +56,7 @@ Use a VPS or Render with a persistent mounted disk. Render is the primary reprod
 - Streamlit port: Render-assigned `PORT`
 - Public health check: `/_stcore/health`
 - Docker: `docker build -t saathi-tnea .`
-- Local container: `docker run --env-file .env -e PORT=8501 -p 8501:8501 saathi-tnea`
+- Local container: `docker run --env-file .env -e PORT=10000 -p 10000:10000 saathi-tnea`
 
 ## Secrets
 

@@ -2,75 +2,134 @@
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 import importlib.util
 import json
+import os
 from pathlib import Path
-from typing import Dict, Optional
+import threading
+from typing import Dict, Iterator
 
 from rag.config import get_config
 
 
 BASE_DIR = Path(__file__).resolve().parent
+_IN_PROCESS_RAG_LOCK = threading.Lock()
+
+
+@contextmanager
+def _cross_process_rag_lock(lock_path: Path) -> Iterator[None]:
+    """Serialize persistent index initialization across threads and processes."""
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with _IN_PROCESS_RAG_LOCK:
+        handle = open(lock_path, "a+", encoding="utf-8")
+        try:
+            try:
+                import fcntl  # POSIX / Linux containers
+
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+            except ImportError:
+                try:
+                    import msvcrt  # Windows
+
+                    handle.seek(0)
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
+                except Exception:
+                    pass
+            yield
+        finally:
+            try:
+                import fcntl
+
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+            except ImportError:
+                try:
+                    import msvcrt
+
+                    handle.seek(0)
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+                except Exception:
+                    pass
+            except Exception:
+                pass
+            handle.close()
 
 
 def ensure_persistent_indexes(config=None, pipeline=None) -> Dict[str, object]:
     """Initialize empty Chroma/BM25 indexes without rebuilding populated stores."""
     cfg = config or get_config()
+    if not cfg.rag_enabled:
+        return {
+            "rag_ready": False,
+            "action": "DISABLED",
+            "vector_count": 0,
+            "lexical_count": 0,
+        }
+
     cfg.persist_directory.mkdir(parents=True, exist_ok=True)
     cfg.lexical_db_path.parent.mkdir(parents=True, exist_ok=True)
     cfg.ingestion_state_path.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = cfg.ingestion_state_path.parent / ".rag_init.lock"
 
-    from rag.lexical_retriever import LexicalRetriever
-    from rag.vector_store import ChromaVectorStore
+    with _cross_process_rag_lock(lock_path):
+        from rag.lexical_retriever import LexicalRetriever
+        from rag.vector_store import ChromaVectorStore
 
-    vector_store = ChromaVectorStore(cfg)
-    lexical_store = LexicalRetriever(cfg)
-    vector_count = vector_store.count()
-    lexical_count = lexical_store.count()
-
-    if vector_count > 0 and lexical_count > 0:
-        return {
-            "rag_ready": True,
-            "action": "REUSED",
-            "vector_count": vector_count,
-            "lexical_count": lexical_count,
-        }
-
-    manifest = cfg.knowledge_base_dir / "source_manifest.csv"
-    if not manifest.exists():
-        return {
-            "rag_ready": False,
-            "action": "MISSING_MANIFEST",
-            "vector_count": vector_count,
-            "lexical_count": lexical_count,
-        }
-
-    try:
-        if pipeline is None:
-            from rag.ingestion import IngestionPipeline
-            pipeline = IngestionPipeline(cfg)
-        # One-sided corruption or a new disk mount requires rebuilding both
-        # stores even if ingestion state says the content was previously indexed.
-        results = pipeline.ingest_manifest(manifest_path=manifest, force=True)
         vector_store = ChromaVectorStore(cfg)
         lexical_store = LexicalRetriever(cfg)
-        final_vector_count = vector_store.count()
-        final_lexical_count = lexical_store.count()
-        return {
-            "rag_ready": final_vector_count > 0 and final_lexical_count > 0,
-            "action": "INITIALIZED",
-            "vector_count": final_vector_count,
-            "lexical_count": final_lexical_count,
-            "ingestion_actions": {r.action for r in results},
-        }
-    except Exception as exc:
-        return {
-            "rag_ready": False,
-            "action": "INITIALIZATION_FAILED",
-            "vector_count": vector_count,
-            "lexical_count": lexical_count,
-            "error_type": type(exc).__name__,
-        }
+        try:
+            vector_count = vector_store.count()
+            lexical_count = lexical_store.count()
+        finally:
+            lexical_store.close()
+
+        if vector_count > 0 and lexical_count > 0:
+            return {
+                "rag_ready": True,
+                "action": "REUSED",
+                "vector_count": vector_count,
+                "lexical_count": lexical_count,
+            }
+
+        manifest = cfg.knowledge_base_dir / "source_manifest.csv"
+        if not manifest.exists():
+            return {
+                "rag_ready": False,
+                "action": "MISSING_MANIFEST",
+                "vector_count": vector_count,
+                "lexical_count": lexical_count,
+            }
+
+        try:
+            if pipeline is None:
+                from rag.ingestion import IngestionPipeline
+
+                pipeline = IngestionPipeline(cfg)
+            # One-sided corruption or a new disk mount requires rebuilding both
+            # stores even if ingestion state says the content was previously indexed.
+            results = pipeline.ingest_manifest(manifest_path=manifest, force=True)
+            vector_store = ChromaVectorStore(cfg)
+            lexical_store = LexicalRetriever(cfg)
+            try:
+                final_vector_count = vector_store.count()
+                final_lexical_count = lexical_store.count()
+            finally:
+                lexical_store.close()
+            return {
+                "rag_ready": final_vector_count > 0 and final_lexical_count > 0,
+                "action": "INITIALIZED",
+                "vector_count": final_vector_count,
+                "lexical_count": final_lexical_count,
+                "ingestion_actions": {r.action for r in results},
+            }
+        except Exception as exc:
+            return {
+                "rag_ready": False,
+                "action": "INITIALIZATION_FAILED",
+                "vector_count": vector_count,
+                "lexical_count": lexical_count,
+                "error_type": type(exc).__name__,
+            }
 
 
 def check_startup() -> Dict[str, object]:
@@ -86,7 +145,11 @@ def check_startup() -> Dict[str, object]:
     ]
     data_file = next((p for p in data_candidates if p.exists()), None)
     critical["structured_data"] = data_file is not None
-    details["structured_data"] = str(data_file.relative_to(BASE_DIR)) if data_file and data_file.is_relative_to(BASE_DIR) else "missing"
+    details["structured_data"] = (
+        str(data_file.relative_to(BASE_DIR))
+        if data_file and data_file.is_relative_to(BASE_DIR)
+        else "missing"
+    )
 
     college_master = BASE_DIR / "college_master.csv"
     critical["college_master"] = college_master.exists()
@@ -102,7 +165,7 @@ def check_startup() -> Dict[str, object]:
 
     optional["embedding_package"] = importlib.util.find_spec("sentence_transformers") is not None
     optional["chroma_package"] = importlib.util.find_spec("chromadb") is not None
-    optional["llm_configured"] = bool(__import__("os").getenv("OPENROUTER_API_KEY", "").strip())
+    optional["llm_configured"] = bool(os.getenv("OPENROUTER_API_KEY", "").strip())
 
     all_critical = all(critical.values())
     rag_available = bool(

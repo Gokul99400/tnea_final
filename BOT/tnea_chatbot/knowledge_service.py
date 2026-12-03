@@ -51,6 +51,20 @@ class RAGKnowledgeService:
             self._rag_service = get_cached_rag_service()
         return self._rag_service
 
+    def _ensure_ready(self, service) -> None:
+        if not service.config.rag_enabled or service.is_ready():
+            return
+        manifest = service.config.knowledge_base_dir / "source_manifest.csv"
+        if not manifest.exists():
+            return
+        from startup_check import ensure_persistent_indexes
+
+        status = ensure_persistent_indexes(config=service.config)
+        if status.get("rag_ready"):
+            # Rebind cached service stores if empty collections were initialized lazily
+            get_cached_rag_service.cache_clear()
+            self._rag_service = get_cached_rag_service()
+
     def answer_response(
         self,
         query: str,
@@ -63,6 +77,8 @@ class RAGKnowledgeService:
             year = int(match.group(0)) if match else None
 
         chat_history = (context or {}).get("chat_history")
+        service = self._get_service()
+        self._ensure_ready(service)
         service = self._get_service()
         from rag.query_router import route_query
 
