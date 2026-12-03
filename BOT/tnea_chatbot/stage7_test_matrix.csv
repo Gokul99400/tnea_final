@@ -1,0 +1,11 @@
+stage,area,test,result,evidence
+Stage 1-7,unit discovery,python -m unittest discover -v,PASS,232 tests passed
+Stage 1-7,harness,python -u test_harness.py,PASS,1200/1200
+Stage 4,conversation,evaluate_conversations.py,PASS,150 cases; intent 1.000; entity proxy 0.9091
+Stage 5,RAG,RAG evaluation,PASS,Recall@5 0.9101; Recall@10 0.9551; MRR 0.7995; nDCG@10 0.7925
+Stage 6,UI,AppTest suite,PASS,8/8 Stage 6 UI tests
+Stage 7,security,stage7_security tests,PASS,9/9
+Upload,security,malformed and oversized PDF,PASS,Safe rejection
+Citation,security,fake citation marker,PASS,Invalid markers removed
+Provider,security,missing API key,PASS,Deterministic fallback returned
+Streamlit,availability,HTTP startup check,PASS,HTTP 200 on port 8507

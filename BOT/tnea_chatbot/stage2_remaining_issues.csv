@@ -1,0 +1,4 @@
+﻿Issue ID,Area,Severity,Status,Measured Result,Required Closure
+META-001,College metadata,High,OPEN,397 colleges remain without record-by-record independent official ownership/autonomous verification,"Verify ownership, autonomous status, institution type, source URL, date, and admission period from official sources"
+CUT-001,2025 cutoff provenance,High,OPEN,No source URL or official provenance marker exists in data.txt,Complete official TNEA/DTE source comparison or retain unverified historical status
+BR-001,Branch semantics,Medium,OPEN,Two titles are missing/out of scope: Electronics and Telecommunication Engineering and B.Arch.,Preserve separate/out-of-scope handling until authoritative equivalence evidence exists

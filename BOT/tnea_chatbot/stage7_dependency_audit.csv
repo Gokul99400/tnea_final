@@ -1,0 +1,10 @@
+package,status,installed_version,manifest_version,notes
+streamlit,direct,1.68.0,>=1.30,UI runtime
+openai,direct,3.62.2,>=1.0,OpenRouter-compatible client
+python-dotenv,direct,1.2.4,>=1.0,Environment loading
+pymupdf,direct,1.28.2,>=1.24,<2,PDF extraction
+chromadb,direct,1.5.9,>=1.5,<2,Added to requirements
+sentence-transformers,direct,6.3.0,>=6,<7,Added to requirements
+rank-bm25,direct,0.2.2,>=0.2,<1,Added to requirements
+python-docx,direct,1.1.2+,>=1.1,<2,Added to requirements
+pandas,direct,3.1.2,>=2,<4,Added to requirements

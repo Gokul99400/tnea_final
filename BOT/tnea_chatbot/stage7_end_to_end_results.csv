@@ -1,0 +1,21 @@
+journey,status,evidence
+Greeting,PASS,Existing frontend and conversation tests
+Cutoff collection,PASS,CBSE and cutoff AppTest suites
+CBSE preliminary marks,PASS,CBSE AppTest and calculation tests
+Community selection,PASS,Conversation and entity tests
+District preference,PASS,Frontend free-chat test
+Branch preference,PASS,Branch audit and harness
+College recommendation,PASS,Recommendation engine tests and harness
+College comparison,PASS,Comparison UI/state tests
+Historical cutoff explanation,PASS,Recommendation report and warning tests
+TNEA eligibility RAG,PASS,RAG evaluation and integration tests
+Document requirement RAG,PASS,RAG evaluation and integration tests
+Follow-up knowledge question,PASS,Conversation follow-up tests
+Change district,PASS,Conversation correction tests
+Change community,PASS,Conversation correction tests
+Show more colleges,PASS,Existing more-results tests
+New conversation,PASS,Stage 6 AppTest
+OpenRouter unavailable,PASS,Missing-key security test and existing fallback
+RAG unavailable,PASS,Structured chat AppTest
+Invalid upload,PASS,Malformed upload security tests
+Unsupported admission year,PASS,Retrieval abstention behavior represented in RAG evaluation

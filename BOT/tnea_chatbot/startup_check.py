@@ -1,0 +1,129 @@
+"""Safe startup and health diagnostics for Saathi."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+from pathlib import Path
+from typing import Dict, Optional
+
+from rag.config import get_config
+
+
+BASE_DIR = Path(__file__).resolve().parent
+
+
+def ensure_persistent_indexes(config=None, pipeline=None) -> Dict[str, object]:
+    """Initialize empty Chroma/BM25 indexes without rebuilding populated stores."""
+    cfg = config or get_config()
+    cfg.persist_directory.mkdir(parents=True, exist_ok=True)
+    cfg.lexical_db_path.parent.mkdir(parents=True, exist_ok=True)
+    cfg.ingestion_state_path.parent.mkdir(parents=True, exist_ok=True)
+
+    from rag.lexical_retriever import LexicalRetriever
+    from rag.vector_store import ChromaVectorStore
+
+    vector_store = ChromaVectorStore(cfg)
+    lexical_store = LexicalRetriever(cfg)
+    vector_count = vector_store.count()
+    lexical_count = lexical_store.count()
+
+    if vector_count > 0 and lexical_count > 0:
+        return {
+            "rag_ready": True,
+            "action": "REUSED",
+            "vector_count": vector_count,
+            "lexical_count": lexical_count,
+        }
+
+    manifest = cfg.knowledge_base_dir / "source_manifest.csv"
+    if not manifest.exists():
+        return {
+            "rag_ready": False,
+            "action": "MISSING_MANIFEST",
+            "vector_count": vector_count,
+            "lexical_count": lexical_count,
+        }
+
+    try:
+        if pipeline is None:
+            from rag.ingestion import IngestionPipeline
+            pipeline = IngestionPipeline(cfg)
+        # One-sided corruption or a new disk mount requires rebuilding both
+        # stores even if ingestion state says the content was previously indexed.
+        results = pipeline.ingest_manifest(manifest_path=manifest, force=True)
+        vector_store = ChromaVectorStore(cfg)
+        lexical_store = LexicalRetriever(cfg)
+        final_vector_count = vector_store.count()
+        final_lexical_count = lexical_store.count()
+        return {
+            "rag_ready": final_vector_count > 0 and final_lexical_count > 0,
+            "action": "INITIALIZED",
+            "vector_count": final_vector_count,
+            "lexical_count": final_lexical_count,
+            "ingestion_actions": {r.action for r in results},
+        }
+    except Exception as exc:
+        return {
+            "rag_ready": False,
+            "action": "INITIALIZATION_FAILED",
+            "vector_count": vector_count,
+            "lexical_count": lexical_count,
+            "error_type": type(exc).__name__,
+        }
+
+
+def check_startup() -> Dict[str, object]:
+    cfg = get_config()
+    critical: Dict[str, bool] = {}
+    optional: Dict[str, bool] = {}
+    details: Dict[str, str] = {}
+
+    data_candidates = [
+        Path(cfg.knowledge_base_dir) / "data.txt",
+        BASE_DIR / "data.txt",
+        BASE_DIR / "data_cleaned.txt",
+    ]
+    data_file = next((p for p in data_candidates if p.exists()), None)
+    critical["structured_data"] = data_file is not None
+    details["structured_data"] = str(data_file.relative_to(BASE_DIR)) if data_file and data_file.is_relative_to(BASE_DIR) else "missing"
+
+    college_master = BASE_DIR / "college_master.csv"
+    critical["college_master"] = college_master.exists()
+    details["college_master"] = "available" if college_master.exists() else "missing"
+
+    critical["rag_manifest"] = (cfg.knowledge_base_dir / "source_manifest.csv").exists()
+    details["rag_manifest"] = "available" if critical["rag_manifest"] else "missing"
+
+    optional["vector_store"] = cfg.persist_directory.exists()
+    details["vector_store"] = "available" if optional["vector_store"] else "missing_or_not_initialized"
+    optional["lexical_index"] = cfg.lexical_db_path.exists()
+    details["lexical_index"] = "available" if optional["lexical_index"] else "missing_or_not_initialized"
+
+    optional["embedding_package"] = importlib.util.find_spec("sentence_transformers") is not None
+    optional["chroma_package"] = importlib.util.find_spec("chromadb") is not None
+    optional["llm_configured"] = bool(__import__("os").getenv("OPENROUTER_API_KEY", "").strip())
+
+    all_critical = all(critical.values())
+    rag_available = bool(
+        cfg.rag_enabled
+        and optional["vector_store"]
+        and optional["lexical_index"]
+        and optional["embedding_package"]
+        and optional["chroma_package"]
+        and critical["rag_manifest"]
+    )
+    return {
+        "status": "ready" if all_critical else "degraded",
+        "core_ready": all_critical,
+        "recommendation_ready": critical["structured_data"] and critical["college_master"],
+        "rag_ready": rag_available,
+        "llm_ready": optional["llm_configured"],
+        "critical": critical,
+        "optional": optional,
+        "details": details,
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(check_startup(), indent=2))

@@ -1,0 +1,831 @@
+﻿Operation,Source Record Index,Source Line,Retained Record Index,Key,Cutoff,Source File,Result
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1140,7980,1139,1504 | Bio Technology | BC | 2025,110.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1142,7994,1141,1504 | Bio Technology | BCM | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1144,8008,1143,1504 | Bio Technology | MBC | 2025,124.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1146,8022,1145,1504 | Bio Technology | OC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1148,8036,1147,1504 | Bio Technology | SC | 2025,102.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1150,8050,1149,1504 | Chemical Engineering | MBC | 2025,105.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1152,8064,1151,1504 | Chemical Engineering | OC | 2025,120.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1154,8078,1153,1504 | Civil Engineering | BC | 2025,110.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1156,8092,1155,1504 | Civil Engineering | BCM | 2025,128.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1158,8106,1157,1504 | Civil Engineering | MBC | 2025,113.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1160,8120,1159,1504 | Civil Engineering | OC | 2025,133.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1162,8134,1161,1504 | Civil Engineering | SC | 2025,127.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1164,8148,1163,1504 | Computer Science And Engineering | BC | 2025,132.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1166,8162,1165,1504 | Computer Science And Engineering | BCM | 2025,144.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1168,8176,1167,1504 | Computer Science And Engineering | MBC | 2025,141.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1170,8190,1169,1504 | Computer Science And Engineering | OC | 2025,161.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1172,8204,1171,1504 | Computer Science And Engineering | SC | 2025,108.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1174,8218,1173,1504 | Computer Science And Engineering | SCA | 2025,129.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1176,8232,1175,1504 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | BC | 2025,136.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1178,8246,1177,1504 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | BCM | 2025,151.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1180,8260,1179,1504 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | MBC | 2025,144.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1182,8274,1181,1504 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | OC | 2025,152.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1184,8288,1183,1504 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | SC | 2025,110.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1186,8302,1185,1504 | Computer Science And Engineering (Cyber Security) | BC | 2025,139.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1188,8316,1187,1504 | Computer Science And Engineering (Cyber Security) | BCM | 2025,173.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1190,8330,1189,1504 | Computer Science And Engineering (Cyber Security) | MBC | 2025,143.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1192,8344,1191,1504 | Computer Science And Engineering (Cyber Security) | OC | 2025,150.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1194,8358,1193,1504 | Computer Science And Engineering (Cyber Security) | SC | 2025,105.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1196,8372,1195,1504 | Electrical And Electronics Engineering | BC | 2025,121.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1198,8386,1197,1504 | Electrical And Electronics Engineering | BCM | 2025,110.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1200,8400,1199,1504 | Electrical And Electronics Engineering | MBC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1202,8414,1201,1504 | Electrical And Electronics Engineering | OC | 2025,140.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1204,8428,1203,1504 | Electrical And Electronics Engineering | SC | 2025,106.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1206,8442,1205,1504 | Electronics And Communication Engineering | BC | 2025,133.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1208,8456,1207,1504 | Electronics And Communication Engineering | BCM | 2025,149.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1210,8470,1209,1504 | Electronics And Communication Engineering | MBC | 2025,142.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1212,8484,1211,1504 | Electronics And Communication Engineering | OC | 2025,157.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1214,8498,1213,1504 | Electronics And Communication Engineering | SC | 2025,113.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1216,8512,1215,1504 | Information Technology | BC | 2025,134.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1218,8526,1217,1504 | Information Technology | BCM | 2025,138.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1220,8540,1219,1504 | Information Technology | MBC | 2025,142.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1222,8554,1221,1504 | Information Technology | OC | 2025,154.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1224,8568,1223,1504 | Information Technology | SC | 2025,121.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1226,8582,1225,1504 | Information Technology | ST | 2025,94.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1228,8596,1227,1504 | Mechanical Engineering | BC | 2025,91.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1230,8610,1229,1504 | Mechanical Engineering | BCM | 2025,112.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1232,8624,1231,1504 | Mechanical Engineering | MBC | 2025,118.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1234,8638,1233,1504 | Mechanical Engineering | OC | 2025,131.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1236,8652,1235,1504 | Mechanical Engineering | SC | 2025,100.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1387,9709,1386,1519 | Artificial Intelligence And Data Science | BC | 2025,82.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1389,9723,1388,1519 | Artificial Intelligence And Data Science | BCM | 2025,135.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1391,9737,1390,1519 | Artificial Intelligence And Data Science | MBC | 2025,126.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1393,9751,1392,1519 | Artificial Intelligence And Data Science | OC | 2025,141.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1395,9765,1394,1519 | Artificial Intelligence And Data Science | SC | 2025,123.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1397,9779,1396,1519 | Artificial Intelligence And Data Science | SCA | 2025,121.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1399,9793,1398,1519 | Computer Science And Engineering | BC | 2025,81.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1401,9807,1400,1519 | Computer Science And Engineering | BCM | 2025,103.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1403,9821,1402,1519 | Computer Science And Engineering | MBC | 2025,112.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1405,9835,1404,1519 | Computer Science And Engineering | OC | 2025,125.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1407,9849,1406,1519 | Computer Science And Engineering | SC | 2025,104.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1409,9863,1408,1519 | Computer Science And Engineering | SCA | 2025,113.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1411,9877,1410,1519 | Electrical And Electronics Engineering | MBC | 2025,88.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1413,9891,1412,1519 | Electrical And Electronics Engineering | OC | 2025,102.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1415,9905,1414,1519 | Electrical And Electronics Engineering | SC | 2025,80.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1417,9919,1416,1519 | Electronics And Communication Engineering | BC | 2025,85.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1419,9933,1418,1519 | Electronics And Communication Engineering | MBC | 2025,110.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1421,9947,1420,1519 | Electronics And Communication Engineering | OC | 2025,116.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1423,9961,1422,1519 | Electronics And Communication Engineering | SC | 2025,103.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1425,9975,1424,1519 | Electronics And Communication Engineering | SCA | 2025,92.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1427,9989,1426,1519 | Information Technology | BC | 2025,92.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1429,10003,1428,1519 | Information Technology | BCM | 2025,108.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1431,10017,1430,1519 | Information Technology | MBC | 2025,114.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1433,10031,1432,1519 | Information Technology | OC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1435,10045,1434,1519 | Information Technology | SC | 2025,104.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1437,10059,1436,1519 | Information Technology | SCA | 2025,129.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1439,10073,1438,1519 | Mechanical Engineering | OC | 2025,82.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1474,10318,1473,1505 | Artificial Intelligence And Data Science | BC | 2025,150.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1476,10332,1475,1505 | Artificial Intelligence And Data Science | BCM | 2025,159.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1478,10346,1477,1505 | Artificial Intelligence And Data Science | MBC | 2025,158.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1480,10360,1479,1505 | Artificial Intelligence And Data Science | OC | 2025,171.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1482,10374,1481,1505 | Artificial Intelligence And Data Science | SC | 2025,127.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1484,10388,1483,1505 | Artificial Intelligence And Data Science | SCA | 2025,102.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1486,10402,1485,1505 | Computer Science And Engineering | BC | 2025,142.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1488,10416,1487,1505 | Computer Science And Engineering | BCM | 2025,158.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1490,10430,1489,1505 | Computer Science And Engineering | MBC | 2025,141.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1492,10444,1491,1505 | Computer Science And Engineering | OC | 2025,163.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1494,10458,1493,1505 | Computer Science And Engineering | SC | 2025,102.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1496,10472,1495,1505 | Computer Science And Engineering | SCA | 2025,113.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1498,10486,1497,1505 | Computer Science And Engineering (Ai And Machine Learning) | BC | 2025,138.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1500,10500,1499,1505 | Computer Science And Engineering (Ai And Machine Learning) | BCM | 2025,157.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1502,10514,1501,1505 | Computer Science And Engineering (Ai And Machine Learning) | MBC | 2025,140.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1504,10528,1503,1505 | Computer Science And Engineering (Ai And Machine Learning) | OC | 2025,161.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1506,10542,1505,1505 | Computer Science And Engineering (Ai And Machine Learning) | SC | 2025,125.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1508,10556,1507,1505 | Electrical And Electronics Engineering | BC | 2025,125.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1510,10570,1509,1505 | Electrical And Electronics Engineering | BCM | 2025,135.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1512,10584,1511,1505 | Electrical And Electronics Engineering | MBC | 2025,133.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1514,10598,1513,1505 | Electrical And Electronics Engineering | OC | 2025,146.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1516,10612,1515,1505 | Electrical And Electronics Engineering | SC | 2025,102.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1518,10626,1517,1505 | Electronics And Communication Engineering | BC | 2025,142.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1520,10640,1519,1505 | Electronics And Communication Engineering | BCM | 2025,156.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1522,10654,1521,1505 | Electronics And Communication Engineering | MBC | 2025,142.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1524,10668,1523,1505 | Electronics And Communication Engineering | OC | 2025,161.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1526,10682,1525,1505 | Electronics And Communication Engineering | SC | 2025,108.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1528,10696,1527,1505 | Information Technology | BC | 2025,135.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1530,10710,1529,1505 | Information Technology | BCM | 2025,156.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1532,10724,1531,1505 | Information Technology | MBC | 2025,142.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1534,10738,1533,1505 | Information Technology | OC | 2025,157.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1536,10752,1535,1505 | Information Technology | SC | 2025,86.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1538,10766,1537,1505 | Mechanical Engineering | BC | 2025,97.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1540,10780,1539,1505 | Mechanical Engineering | BCM | 2025,117.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1542,10794,1541,1505 | Mechanical Engineering | MBC | 2025,93.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1544,10808,1543,1505 | Mechanical Engineering | OC | 2025,124.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1546,10822,1545,1505 | Mechanical Engineering | SC | 2025,114.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1771,12397,1770,2630 | Artificial Intelligence And Data Science | BC | 2025,144.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1773,12411,1772,2630 | Artificial Intelligence And Data Science | BCM | 2025,133.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1775,12425,1774,2630 | Artificial Intelligence And Data Science | MBC | 2025,140.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1777,12439,1776,2630 | Artificial Intelligence And Data Science | OC | 2025,154.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1779,12453,1778,2630 | Artificial Intelligence And Data Science | SC | 2025,104.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1781,12467,1780,2630 | Computer Science And Engineering | BC | 2025,146.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1783,12481,1782,2630 | Computer Science And Engineering | MBC | 2025,129.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1785,12495,1784,2630 | Computer Science And Engineering | OC | 2025,162.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1787,12509,1786,2630 | Computer Science And Engineering | SC | 2025,125.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1789,12523,1788,2630 | Electrical And Electronics Engineering | BC | 2025,117.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1791,12537,1790,2630 | Electrical And Electronics Engineering | BCM | 2025,107.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1793,12551,1792,2630 | Electrical And Electronics Engineering | MBC | 2025,100.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1795,12565,1794,2630 | Electrical And Electronics Engineering | OC | 2025,130.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1797,12579,1796,2630 | Electrical And Electronics Engineering | SC | 2025,89.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1799,12593,1798,2630 | Electronics And Communication Engineering | BC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1801,12607,1800,2630 | Electronics And Communication Engineering | BCM | 2025,134.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1803,12621,1802,2630 | Electronics And Communication Engineering | MBC | 2025,115.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1805,12635,1804,2630 | Electronics And Communication Engineering | OC | 2025,155.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1807,12649,1806,2630 | Electronics And Communication Engineering | SC | 2025,104.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1809,12663,1808,2630 | Electronics And Communication Engineering | SCA | 2025,95.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1811,12677,1810,2630 | Information Technology | BC | 2025,139.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1813,12691,1812,2630 | Information Technology | BCM | 2025,146.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1815,12705,1814,2630 | Information Technology | MBC | 2025,133.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1817,12719,1816,2630 | Information Technology | OC | 2025,148.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1819,12733,1818,2630 | Information Technology | SC | 2025,80.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1821,12747,1820,2630 | Mechanical Engineering | BC | 2025,86.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1823,12761,1822,2630 | Mechanical Engineering | MBC | 2025,84.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1825,12775,1824,2630 | Mechanical Engineering | OC | 2025,115.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,1827,12789,1826,2630 | Mechanical Engineering | SC | 2025,102.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2895,20265,2894,2621 | Aeronautical Engineering | BC | 2025,96.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2897,20279,2896,2621 | Aeronautical Engineering | BCM | 2025,112.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2899,20293,2898,2621 | Aeronautical Engineering | MBC | 2025,108.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2901,20307,2900,2621 | Aeronautical Engineering | OC | 2025,125.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2903,20321,2902,2621 | Aeronautical Engineering | SC | 2025,84.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2905,20335,2904,2621 | Artificial Intelligence And Data Science | BC | 2025,127.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2907,20349,2906,2621 | Artificial Intelligence And Data Science | BCM | 2025,136.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2909,20363,2908,2621 | Artificial Intelligence And Data Science | MBC | 2025,140.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2911,20377,2910,2621 | Artificial Intelligence And Data Science | OC | 2025,149.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2913,20391,2912,2621 | Artificial Intelligence And Data Science | SC | 2025,99.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2915,20405,2914,2621 | Artificial Intelligence And Data Science | SCA | 2025,146.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2917,20419,2916,2621 | Chemical Engineering | BC | 2025,80.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2919,20433,2918,2621 | Chemical Engineering | BCM | 2025,113.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2921,20447,2920,2621 | Chemical Engineering | MBC | 2025,105.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2923,20461,2922,2621 | Chemical Engineering | OC | 2025,120.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2925,20475,2924,2621 | Civil Engineering | BC | 2025,85.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2927,20489,2926,2621 | Civil Engineering | BCM | 2025,97.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2929,20503,2928,2621 | Civil Engineering | MBC | 2025,108.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2931,20517,2930,2621 | Civil Engineering | OC | 2025,116.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2933,20531,2932,2621 | Civil Engineering | SC | 2025,87.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2935,20545,2934,2621 | Computer Science And Bussiness System | BC | 2025,119.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2937,20559,2936,2621 | Computer Science And Bussiness System | BCM | 2025,126.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2939,20573,2938,2621 | Computer Science And Bussiness System | MBC | 2025,125.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2941,20587,2940,2621 | Computer Science And Bussiness System | OC | 2025,132.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2943,20601,2942,2621 | Computer Science And Bussiness System | SC | 2025,88.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2945,20615,2944,2621 | Computer Science And Engineering | BC | 2025,131.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2947,20629,2946,2621 | Computer Science And Engineering | BCM | 2025,141.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2949,20643,2948,2621 | Computer Science And Engineering | MBC | 2025,135.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2951,20657,2950,2621 | Computer Science And Engineering | OC | 2025,157.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2953,20671,2952,2621 | Computer Science And Engineering | SC | 2025,88.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2955,20685,2954,2621 | Computer Science And Engineering | SCA | 2025,138.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2957,20699,2956,2621 | Computer Science And Engineering (Ai And Machine Learning) | BC | 2025,124.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2959,20713,2958,2621 | Computer Science And Engineering (Ai And Machine Learning) | BCM | 2025,132.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2961,20727,2960,2621 | Computer Science And Engineering (Ai And Machine Learning) | MBC | 2025,133.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2963,20741,2962,2621 | Computer Science And Engineering (Ai And Machine Learning) | OC | 2025,143.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2965,20755,2964,2621 | Computer Science And Engineering (Ai And Machine Learning) | SC | 2025,89.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2967,20769,2966,2621 | Electrical And Electronics Engineering | BC | 2025,118.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2969,20783,2968,2621 | Electrical And Electronics Engineering | BCM | 2025,119.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2971,20797,2970,2621 | Electrical And Electronics Engineering | MBC | 2025,130.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2973,20811,2972,2621 | Electrical And Electronics Engineering | OC | 2025,136.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2975,20825,2974,2621 | Electrical And Electronics Engineering | SC | 2025,90.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2977,20839,2976,2621 | Electronics And Communication Engineering | BC | 2025,129.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2979,20853,2978,2621 | Electronics And Communication Engineering | BCM | 2025,138.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2981,20867,2980,2621 | Electronics And Communication Engineering | MBC | 2025,139.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2983,20881,2982,2621 | Electronics And Communication Engineering | OC | 2025,150.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2985,20895,2984,2621 | Electronics And Communication Engineering | SC | 2025,103.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2987,20909,2986,2621 | Electronics And Communication Engineering | SCA | 2025,100.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2989,20923,2988,2621 | Information Technology | BC | 2025,126.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2991,20937,2990,2621 | Information Technology | BCM | 2025,134.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2993,20951,2992,2621 | Information Technology | MBC | 2025,135.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2995,20965,2994,2621 | Information Technology | OC | 2025,143.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2997,20979,2996,2621 | Information Technology | SC | 2025,94.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,2999,20993,2998,2621 | Information Technology | SCA | 2025,103.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3001,21007,3000,2621 | Mechanical Engineering | BC | 2025,97.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3003,21021,3002,2621 | Mechanical Engineering | BCM | 2025,100.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3005,21035,3004,2621 | Mechanical Engineering | MBC | 2025,109.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3007,21049,3006,2621 | Mechanical Engineering | OC | 2025,122.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3009,21063,3008,2621 | Mechanical Engineering | SC | 2025,84.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3011,21077,3010,2621 | Mechanical Engineering | SCA | 2025,107.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3013,21091,3012,2621 | Mechatronics Engineering | BC | 2025,110.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3015,21105,3014,2621 | Mechatronics Engineering | BCM | 2025,109.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3017,21119,3016,2621 | Mechatronics Engineering | MBC | 2025,118.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3019,21133,3018,2621 | Mechatronics Engineering | OC | 2025,127.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3021,21147,3020,2621 | Mechatronics Engineering | SC | 2025,94.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3242,22694,3241,1507 | Artificial Intelligence And Data Science | BC | 2025,129.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3244,22708,3243,1507 | Artificial Intelligence And Data Science | BCM | 2025,109.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3246,22722,3245,1507 | Artificial Intelligence And Data Science | MBC | 2025,135.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3248,22736,3247,1507 | Artificial Intelligence And Data Science | OC | 2025,148.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3250,22750,3249,1507 | Artificial Intelligence And Data Science | SC | 2025,123.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3252,22764,3251,1507 | Artificial Intelligence And Data Science | SCA | 2025,105.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3254,22778,3253,1507 | Computer Science And Bussiness System | BC | 2025,119.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3256,22792,3255,1507 | Computer Science And Bussiness System | BCM | 2025,98.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3258,22806,3257,1507 | Computer Science And Bussiness System | MBC | 2025,126.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3260,22820,3259,1507 | Computer Science And Bussiness System | OC | 2025,130.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3262,22834,3261,1507 | Computer Science And Bussiness System | SC | 2025,96.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3264,22848,3263,1507 | Computer Science And Engineering | BC | 2025,125.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3266,22862,3265,1507 | Computer Science And Engineering | BCM | 2025,133.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3268,22876,3267,1507 | Computer Science And Engineering | MBC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3270,22890,3269,1507 | Computer Science And Engineering | OC | 2025,144.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3272,22904,3271,1507 | Computer Science And Engineering | SC | 2025,111.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3274,22918,3273,1507 | Computer Science And Engineering (Cyber Security) | BC | 2025,122.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3276,22932,3275,1507 | Computer Science And Engineering (Cyber Security) | BCM | 2025,121.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3278,22946,3277,1507 | Computer Science And Engineering (Cyber Security) | MBC | 2025,127.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3280,22960,3279,1507 | Computer Science And Engineering (Cyber Security) | OC | 2025,132.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3282,22974,3281,1507 | Computer Science And Engineering (Cyber Security) | SC | 2025,97.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3284,22988,3283,1507 | Computer Science And Engineering (Cyber Security) | SCA | 2025,119.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3286,23002,3285,1507 | Electrical And Electronics Engineering | BC | 2025,112.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3288,23016,3287,1507 | Electrical And Electronics Engineering | BCM | 2025,94.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3290,23030,3289,1507 | Electrical And Electronics Engineering | MBC | 2025,114.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3292,23044,3291,1507 | Electrical And Electronics Engineering | OC | 2025,124.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3294,23058,3293,1507 | Electronics And Communication Engineering | BC | 2025,129.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3296,23072,3295,1507 | Electronics And Communication Engineering | BCM | 2025,114.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3298,23086,3297,1507 | Electronics And Communication Engineering | MBC | 2025,133.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3300,23100,3299,1507 | Electronics And Communication Engineering | OC | 2025,139.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3302,23114,3301,1507 | Electronics And Communication Engineering | SC | 2025,86.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3304,23128,3303,1507 | Information Technology | BC | 2025,129.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3306,23142,3305,1507 | Information Technology | BCM | 2025,126.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3308,23156,3307,1507 | Information Technology | MBC | 2025,133.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3310,23170,3309,1507 | Information Technology | OC | 2025,144.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3312,23184,3311,1507 | Information Technology | SC | 2025,96.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3314,23198,3313,1507 | Information Technology | SCA | 2025,106.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3316,23212,3315,1507 | Mechanical Engineering | BC | 2025,92.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3318,23226,3317,1507 | Mechanical Engineering | BCM | 2025,90.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3320,23240,3319,1507 | Mechanical Engineering | MBC | 2025,105.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3322,23254,3321,1507 | Mechanical Engineering | OC | 2025,111.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3339,23373,3338,2624 | Agriculture Engineering | BC | 2025,86.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3341,23387,3340,2624 | Agriculture Engineering | MBC | 2025,82.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3343,23401,3342,2624 | Agriculture Engineering | OC | 2025,116.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3345,23415,3344,2624 | Agriculture Engineering | SC | 2025,108.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3347,23429,3346,2624 | Agriculture Engineering | SCA | 2025,116.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3349,23443,3348,2624 | Artificial Intelligence And Data Science | BC | 2025,92.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3351,23457,3350,2624 | Artificial Intelligence And Data Science | BCM | 2025,99.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3353,23471,3352,2624 | Artificial Intelligence And Data Science | MBC | 2025,107.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3355,23485,3354,2624 | Artificial Intelligence And Data Science | OC | 2025,132.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3357,23499,3356,2624 | Artificial Intelligence And Data Science | SC | 2025,92.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3359,23513,3358,2624 | Artificial Intelligence And Data Science | SCA | 2025,114.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3361,23527,3360,2624 | Artificial Intelligence And Data Science | ST | 2025,119.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3363,23541,3362,2624 | Bio Medical Engineering | BC | 2025,89.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3365,23555,3364,2624 | Bio Medical Engineering | BCM | 2025,109.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3367,23569,3366,2624 | Bio Medical Engineering | MBC | 2025,103.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3369,23583,3368,2624 | Bio Medical Engineering | OC | 2025,126.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3371,23597,3370,2624 | Bio Medical Engineering | SC | 2025,95.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3373,23611,3372,2624 | Bio Medical Engineering | SCA | 2025,123.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3375,23625,3374,2624 | Bio Technology | BC | 2025,91.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3377,23639,3376,2624 | Bio Technology | BCM | 2025,86.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3379,23653,3378,2624 | Bio Technology | MBC | 2025,101.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3381,23667,3380,2624 | Bio Technology | OC | 2025,144.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3383,23681,3382,2624 | Bio Technology | SC | 2025,119.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3385,23695,3384,2624 | Bio Technology | SCA | 2025,138.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3387,23709,3386,2624 | Computer Science And Engineering | BC | 2025,91.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3389,23723,3388,2624 | Computer Science And Engineering | MBC | 2025,110.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3391,23737,3390,2624 | Computer Science And Engineering | OC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3393,23751,3392,2624 | Computer Science And Engineering | SC | 2025,104.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3395,23765,3394,2624 | Computer Science And Engineering | SCA | 2025,117.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3397,23779,3396,2624 | Electrical And Electronics Engineering | BC | 2025,89.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3399,23793,3398,2624 | Electrical And Electronics Engineering | MBC | 2025,106.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3401,23807,3400,2624 | Electrical And Electronics Engineering | OC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3403,23821,3402,2624 | Electrical And Electronics Engineering | SC | 2025,99.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3405,23835,3404,2624 | Electrical And Electronics Engineering | SCA | 2025,97.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3407,23849,3406,2624 | Electronics And Communication Engineering | BC | 2025,102.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3409,23863,3408,2624 | Electronics And Communication Engineering | BCM | 2025,107.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3411,23877,3410,2624 | Electronics And Communication Engineering | MBC | 2025,110.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3413,23891,3412,2624 | Electronics And Communication Engineering | OC | 2025,142.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3415,23905,3414,2624 | Electronics And Communication Engineering | SC | 2025,82.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3417,23919,3416,2624 | Electronics And Communication Engineering | SCA | 2025,106.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3419,23933,3418,2624 | Electronics And Communication Engineering | ST | 2025,123.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3421,23947,3420,2624 | Food Technology | BC | 2025,94.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3423,23961,3422,2624 | Food Technology | MBC | 2025,91.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3425,23975,3424,2624 | Food Technology | OC | 2025,120.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3427,23989,3426,2624 | Food Technology | SC | 2025,89.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3429,24003,3428,2624 | Food Technology | SCA | 2025,89.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3431,24017,3430,2624 | Information Technology | BC | 2025,96.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3433,24031,3432,2624 | Information Technology | MBC | 2025,125.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3435,24045,3434,2624 | Information Technology | OC | 2025,138.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3437,24059,3436,2624 | Information Technology | SC | 2025,101.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3439,24073,3438,2624 | Information Technology | SCA | 2025,106.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3441,24087,3440,2624 | Information Technology | ST | 2025,132.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3443,24101,3442,2624 | Mechanical Engineering | BC | 2025,82.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3445,24115,3444,2624 | Mechanical Engineering | MBC | 2025,98.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3447,24129,3446,2624 | Mechanical Engineering | OC | 2025,113.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3449,24143,3448,2624 | Mechanical Engineering | SC | 2025,93.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3451,24157,3450,2624 | Mechanical Engineering | SCA | 2025,109.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3453,24171,3452,2624 | Pharmaceutical Technology | BC | 2025,104.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3455,24185,3454,2624 | Pharmaceutical Technology | MBC | 2025,83.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3457,24199,3456,2624 | Pharmaceutical Technology | OC | 2025,132.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3459,24213,3458,2624 | Pharmaceutical Technology | SC | 2025,105.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,3461,24227,3460,2624 | Pharmaceutical Technology | SCA | 2025,111.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,5595,39165,5594,1520 | Artificial Intelligence And Data Science | BC | 2025,159.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,5597,39179,5596,1520 | Artificial Intelligence And Data Science | BCM | 2025,143.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,5599,39193,5598,1520 | Artificial Intelligence And Data Science | MBC | 2025,151.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,5601,39207,5600,1520 | Artificial Intelligence And Data Science | OC | 2025,172.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,5603,39221,5602,1520 | Artificial Intelligence And Data Science | SC | 2025,116.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,5605,39235,5604,1520 | Computer Science And Bussiness System | BC | 2025,136.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,5607,39249,5606,1520 | Computer Science And Bussiness System | MBC | 2025,138.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,5609,39263,5608,1520 | Computer Science And Bussiness System | OC | 2025,146.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,5611,39277,5610,1520 | Computer Science And Engineering (Ai And Machine Learning) | BC | 2025,142.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,5613,39291,5612,1520 | Computer Science And Engineering (Ai And Machine Learning) | BCM | 2025,146.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,5615,39305,5614,1520 | Computer Science And Engineering (Ai And Machine Learning) | MBC | 2025,143.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,5617,39319,5616,1520 | Computer Science And Engineering (Ai And Machine Learning) | OC | 2025,150.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,5619,39333,5618,1520 | Computer Science And Engineering (Ai And Machine Learning) | SC | 2025,85.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6534,45738,6533,2623 | Artificial Intelligence And Data Science | BC | 2025,101.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6536,45752,6535,2623 | Artificial Intelligence And Data Science | BCM | 2025,121.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6538,45766,6537,2623 | Artificial Intelligence And Data Science | MBC | 2025,116.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6540,45780,6539,2623 | Artificial Intelligence And Data Science | OC | 2025,138.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6542,45794,6541,2623 | Artificial Intelligence And Data Science | SC | 2025,113.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6544,45808,6543,2623 | Artificial Intelligence And Data Science | SCA | 2025,130.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6546,45822,6545,2623 | Bio Medical Engineering | BC | 2025,81.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6548,45836,6547,2623 | Bio Medical Engineering | BCM | 2025,87.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6550,45850,6549,2623 | Bio Medical Engineering | MBC | 2025,108.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6552,45864,6551,2623 | Bio Medical Engineering | OC | 2025,128.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6554,45878,6553,2623 | Bio Medical Engineering | SC | 2025,94.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6556,45892,6555,2623 | Computer Science And Engineering | BC | 2025,98.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6558,45906,6557,2623 | Computer Science And Engineering | BCM | 2025,103.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6560,45920,6559,2623 | Computer Science And Engineering | MBC | 2025,114.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6562,45934,6561,2623 | Computer Science And Engineering | OC | 2025,135.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6564,45948,6563,2623 | Computer Science And Engineering | SC | 2025,88.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6566,45962,6565,2623 | Electrical And Electronics Engineering | BC | 2025,96.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6568,45976,6567,2623 | Electrical And Electronics Engineering | MBC | 2025,106.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6570,45990,6569,2623 | Electrical And Electronics Engineering | OC | 2025,116.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6572,46004,6571,2623 | Electronics And Communication Engineering | BC | 2025,131.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6574,46018,6573,2623 | Electronics And Communication Engineering | BCM | 2025,122.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6576,46032,6575,2623 | Electronics And Communication Engineering | MBC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6578,46046,6577,2623 | Electronics And Communication Engineering | OC | 2025,155.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6580,46060,6579,2623 | Electronics And Communication Engineering | SC | 2025,122.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6582,46074,6581,2623 | Information Technology | BC | 2025,93.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6584,46088,6583,2623 | Information Technology | BCM | 2025,91.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6586,46102,6585,2623 | Information Technology | MBC | 2025,116.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6588,46116,6587,2623 | Information Technology | OC | 2025,136.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6590,46130,6589,2623 | Information Technology | SC | 2025,99.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6592,46144,6591,2623 | Mechanical Engineering | BC | 2025,84.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6594,46158,6593,2623 | Mechanical Engineering | MBC | 2025,91.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6596,46172,6595,2623 | Mechanical Engineering | OC | 2025,97.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6652,46564,6651,2632 | Bio Medical Engineering | MBC | 2025,90.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6654,46578,6653,2632 | Bio Medical Engineering | OC | 2025,101.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6656,46592,6655,2632 | Bio Medical Engineering | SC | 2025,94.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6658,46606,6657,2632 | Computer Science And Engineering | BC | 2025,96.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6660,46620,6659,2632 | Computer Science And Engineering | BCM | 2025,93.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6662,46634,6661,2632 | Computer Science And Engineering | MBC | 2025,121.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6664,46648,6663,2632 | Computer Science And Engineering | OC | 2025,136.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6666,46662,6665,2632 | Computer Science And Engineering | SC | 2025,95.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6668,46676,6667,2632 | Computer Science And Engineering | SCA | 2025,120.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6670,46690,6669,2632 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | BC | 2025,97.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6672,46704,6671,2632 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | BCM | 2025,115.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6674,46718,6673,2632 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | MBC | 2025,117.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6676,46732,6675,2632 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | OC | 2025,130.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6678,46746,6677,2632 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | SC | 2025,102.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6680,46760,6679,2632 | Electrical And Electronics Engineering | BC | 2025,94.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6682,46774,6681,2632 | Electrical And Electronics Engineering | MBC | 2025,107.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6684,46788,6683,2632 | Electrical And Electronics Engineering | OC | 2025,124.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6686,46802,6685,2632 | Electrical And Electronics Engineering | SC | 2025,91.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6688,46816,6687,2632 | Electronics And Communication Engineering | BC | 2025,115.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6690,46830,6689,2632 | Electronics And Communication Engineering | BCM | 2025,118.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6692,46844,6691,2632 | Electronics And Communication Engineering | MBC | 2025,123.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6694,46858,6693,2632 | Electronics And Communication Engineering | OC | 2025,137.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6696,46872,6695,2632 | Electronics And Communication Engineering | SC | 2025,90.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6698,46886,6697,2632 | Electronics And Communication Engineering | SCA | 2025,93.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6700,46900,6699,2632 | Information Technology | BC | 2025,89.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6702,46914,6701,2632 | Information Technology | BCM | 2025,105.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6704,46928,6703,2632 | Information Technology | MBC | 2025,117.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6706,46942,6705,2632 | Information Technology | OC | 2025,133.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6708,46956,6707,2632 | Information Technology | SC | 2025,103.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6710,46970,6709,2632 | Information Technology | SCA | 2025,111.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6712,46984,6711,2632 | Mechanical Engineering | BC | 2025,83.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6714,46998,6713,2632 | Mechanical Engineering | MBC | 2025,88.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6716,47012,6715,2632 | Mechanical Engineering | OC | 2025,93.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6718,47026,6717,2632 | Mechanical Engineering | SC | 2025,83.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6905,48335,6904,1509 | Artificial Intelligence And Data Science | BC | 2025,160.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6907,48349,6906,1509 | Artificial Intelligence And Data Science | BCM | 2025,161.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6909,48363,6908,1509 | Artificial Intelligence And Data Science | MBC | 2025,152.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6911,48377,6910,1509 | Artificial Intelligence And Data Science | OC | 2025,169.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6913,48391,6912,1509 | Artificial Intelligence And Data Science | SC | 2025,139.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6915,48405,6914,1509 | Civil Engineering | BC | 2025,108.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6917,48419,6916,1509 | Civil Engineering | BCM | 2025,123.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6919,48433,6918,1509 | Civil Engineering | MBC | 2025,115.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6921,48447,6920,1509 | Civil Engineering | OC | 2025,135.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6923,48461,6922,1509 | Civil Engineering | SC | 2025,105.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6925,48475,6924,1509 | Computer Science And Bussiness System | BC | 2025,143.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6927,48489,6926,1509 | Computer Science And Bussiness System | BCM | 2025,145.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6929,48503,6928,1509 | Computer Science And Bussiness System | MBC | 2025,142.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6931,48517,6930,1509 | Computer Science And Bussiness System | OC | 2025,153.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6933,48531,6932,1509 | Computer Science And Bussiness System | SC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6935,48545,6934,1509 | Computer Science And Engineering | BC | 2025,153.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6937,48559,6936,1509 | Computer Science And Engineering | BCM | 2025,162.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6939,48573,6938,1509 | Computer Science And Engineering | MBC | 2025,152.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6941,48587,6940,1509 | Computer Science And Engineering | OC | 2025,167.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6943,48601,6942,1509 | Computer Science And Engineering | SC | 2025,144.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6945,48615,6944,1509 | Computer Science And Engineering | SCA | 2025,106.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6947,48629,6946,1509 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | BC | 2025,148.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6949,48643,6948,1509 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | BCM | 2025,155.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6951,48657,6950,1509 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | MBC | 2025,143.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6953,48671,6952,1509 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | OC | 2025,163.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6955,48685,6954,1509 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | SC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6957,48699,6956,1509 | Electrical And Electronics Engineering | BC | 2025,133.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6959,48713,6958,1509 | Electrical And Electronics Engineering | BCM | 2025,131.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6961,48727,6960,1509 | Electrical And Electronics Engineering | MBC | 2025,136.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6963,48741,6962,1509 | Electrical And Electronics Engineering | OC | 2025,143.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6965,48755,6964,1509 | Electrical And Electronics Engineering | SC | 2025,128.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6967,48769,6966,1509 | Electronics And Communication Engineering | BC | 2025,144.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6969,48783,6968,1509 | Electronics And Communication Engineering | BCM | 2025,144.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6971,48797,6970,1509 | Electronics And Communication Engineering | MBC | 2025,143.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6973,48811,6972,1509 | Electronics And Communication Engineering | OC | 2025,154.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6975,48825,6974,1509 | Electronics And Communication Engineering | SC | 2025,135.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6977,48839,6976,1509 | Electronics And Communication Engineering | SCA | 2025,103.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6979,48853,6978,1509 | Electronics And Instrumentation Engineering | BC | 2025,123.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6981,48867,6980,1509 | Electronics And Instrumentation Engineering | BCM | 2025,139.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6983,48881,6982,1509 | Electronics And Instrumentation Engineering | MBC | 2025,129.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6985,48895,6984,1509 | Electronics And Instrumentation Engineering | OC | 2025,143.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6987,48909,6986,1509 | Electronics And Instrumentation Engineering | SC | 2025,123.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6989,48923,6988,1509 | Information Technology | BC | 2025,145.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6991,48937,6990,1509 | Information Technology | BCM | 2025,152.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6993,48951,6992,1509 | Information Technology | MBC | 2025,146.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6995,48965,6994,1509 | Information Technology | OC | 2025,160.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6997,48979,6996,1509 | Information Technology | SC | 2025,138.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,6999,48993,6998,1509 | Information Technology | ST | 2025,116.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,7001,49007,7000,1509 | Mechanical Engineering | BC | 2025,111.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,7003,49021,7002,1509 | Mechanical Engineering | MBC | 2025,121.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,7005,49035,7004,1509 | Mechanical Engineering | OC | 2025,138.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,7007,49049,7006,1509 | Mechanical Engineering | SC | 2025,108.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8023,56161,8022,2628 | Artificial Intelligence And Data Science | BC | 2025,121.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8025,56175,8024,2628 | Artificial Intelligence And Data Science | BCM | 2025,126.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8027,56189,8026,2628 | Artificial Intelligence And Data Science | MBC | 2025,139.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8029,56203,8028,2628 | Artificial Intelligence And Data Science | OC | 2025,148.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8031,56217,8030,2628 | Artificial Intelligence And Data Science | SC | 2025,99.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8033,56231,8032,2628 | Artificial Intelligence And Data Science | SCA | 2025,111.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8035,56245,8034,2628 | Bio Medical Engineering | BC | 2025,83.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8037,56259,8036,2628 | Bio Medical Engineering | BCM | 2025,109.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8039,56273,8038,2628 | Bio Medical Engineering | MBC | 2025,91.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8041,56287,8040,2628 | Bio Medical Engineering | OC | 2025,114.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8043,56301,8042,2628 | Bio Medical Engineering | SC | 2025,89.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8045,56315,8044,2628 | Bio Medical Engineering | SCA | 2025,89.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8047,56329,8046,2628 | Computer Science And Engineering | BC | 2025,120.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8049,56343,8048,2628 | Computer Science And Engineering | BCM | 2025,102.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8051,56357,8050,2628 | Computer Science And Engineering | MBC | 2025,131.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8053,56371,8052,2628 | Computer Science And Engineering | OC | 2025,146.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8055,56385,8054,2628 | Computer Science And Engineering | SC | 2025,84.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8057,56399,8056,2628 | Computer Science And Engineering | SCA | 2025,90.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8059,56413,8058,2628 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | BC | 2025,130.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8061,56427,8060,2628 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | BCM | 2025,104.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8063,56441,8062,2628 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | MBC | 2025,128.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8065,56455,8064,2628 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | OC | 2025,137.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8067,56469,8066,2628 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | SC | 2025,130.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8069,56483,8068,2628 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | ST | 2025,136.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8071,56497,8070,2628 | Computer Science And Engineering (Cyber Security) | BC | 2025,120.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8073,56511,8072,2628 | Computer Science And Engineering (Cyber Security) | MBC | 2025,125.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8075,56525,8074,2628 | Computer Science And Engineering (Cyber Security) | OC | 2025,143.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8077,56539,8076,2628 | Computer Science And Engineering (Cyber Security) | SC | 2025,115.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8079,56553,8078,2628 | Electrical And Electronics Engineering | BC | 2025,107.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8081,56567,8080,2628 | Electrical And Electronics Engineering | MBC | 2025,116.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8083,56581,8082,2628 | Electrical And Electronics Engineering | OC | 2025,124.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8085,56595,8084,2628 | Electrical And Electronics Engineering | SC | 2025,95.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8087,56609,8086,2628 | Electrical And Electronics Engineering | ST | 2025,117.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8089,56623,8088,2628 | Electronics And Communication Engineering | BC | 2025,118.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8091,56637,8090,2628 | Electronics And Communication Engineering | BCM | 2025,101.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8093,56651,8092,2628 | Electronics And Communication Engineering | MBC | 2025,124.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8095,56665,8094,2628 | Electronics And Communication Engineering | OC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8097,56679,8096,2628 | Electronics And Communication Engineering | SC | 2025,106.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8099,56693,8098,2628 | Electronics And Communication Engineering | ST | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8101,56707,8100,2628 | Mechanical Engineering | BC | 2025,108.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8103,56721,8102,2628 | Mechanical Engineering | MBC | 2025,114.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8105,56735,8104,2628 | Mechanical Engineering | OC | 2025,119.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8107,56749,8106,2628 | Mechanical Engineering | SC | 2025,95.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8109,56763,8108,2628 | Mechanical Engineering | ST | 2025,91.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8758,61306,8757,1510 | Artificial Intelligence And Data Science | BC | 2025,116.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8760,61320,8759,1510 | Artificial Intelligence And Data Science | BCM | 2025,135.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8762,61334,8761,1510 | Artificial Intelligence And Data Science | MBC | 2025,132.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8764,61348,8763,1510 | Artificial Intelligence And Data Science | OC | 2025,144.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8766,61362,8765,1510 | Artificial Intelligence And Data Science | SC | 2025,129.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8768,61376,8767,1510 | Artificial Intelligence And Data Science | SCA | 2025,117.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8770,61390,8769,1510 | Civil Engineering | MBC | 2025,85.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8772,61404,8771,1510 | Civil Engineering | OC | 2025,94.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8774,61418,8773,1510 | Civil Engineering | SC | 2025,92.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8776,61432,8775,1510 | Computer Science And Engineering | BC | 2025,97.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8778,61446,8777,1510 | Computer Science And Engineering | BCM | 2025,107.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8780,61460,8779,1510 | Computer Science And Engineering | MBC | 2025,126.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8782,61474,8781,1510 | Computer Science And Engineering | OC | 2025,140.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8784,61488,8783,1510 | Computer Science And Engineering | SC | 2025,89.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8786,61502,8785,1510 | Electrical And Electronics Engineering | MBC | 2025,99.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8788,61516,8787,1510 | Electrical And Electronics Engineering | OC | 2025,110.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8790,61530,8789,1510 | Electrical And Electronics Engineering | SC | 2025,80.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8792,61544,8791,1510 | Electronics And Communication Engineering | BC | 2025,94.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8794,61558,8793,1510 | Electronics And Communication Engineering | BCM | 2025,105.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8796,61572,8795,1510 | Electronics And Communication Engineering | MBC | 2025,118.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8798,61586,8797,1510 | Electronics And Communication Engineering | OC | 2025,130.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8800,61600,8799,1510 | Electronics And Communication Engineering | SC | 2025,100.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8802,61614,8801,1510 | Information Technology | BC | 2025,107.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8804,61628,8803,1510 | Information Technology | BCM | 2025,129.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8806,61642,8805,1510 | Information Technology | MBC | 2025,124.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8808,61656,8807,1510 | Information Technology | OC | 2025,139.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8810,61670,8809,1510 | Information Technology | SC | 2025,91.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8812,61684,8811,1510 | Mechanical Engineering | BC | 2025,101.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8814,61698,8813,1510 | Mechanical Engineering | MBC | 2025,96.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8816,61712,8815,1510 | Mechanical Engineering | OC | 2025,105.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,8818,61726,8817,1510 | Mechanical Engineering | SC | 2025,101.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9637,67459,9636,1511 | Civil Engineering | OC | 2025,95.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9639,67473,9638,1511 | Computer Science And Engineering | OC | 2025,107.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9641,67487,9640,1511 | Electrical And Electronics Engineering | OC | 2025,156.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9643,67501,9642,1511 | Electronics And Communication Engineering | OC | 2025,127.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9896,69272,9895,1512 | Artificial Intelligence And Data Science | BC | 2025,117.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9898,69286,9897,1512 | Artificial Intelligence And Data Science | BCM | 2025,136.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9900,69300,9899,1512 | Artificial Intelligence And Data Science | MBC | 2025,131.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9902,69314,9901,1512 | Artificial Intelligence And Data Science | OC | 2025,144.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9904,69328,9903,1512 | Artificial Intelligence And Data Science | SC | 2025,120.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9906,69342,9905,1512 | Civil Engineering | OC | 2025,87.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9908,69356,9907,1512 | Computer Science And Engineering | BC | 2025,132.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9910,69370,9909,1512 | Computer Science And Engineering | BCM | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9912,69384,9911,1512 | Computer Science And Engineering | MBC | 2025,135.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9914,69398,9913,1512 | Computer Science And Engineering | OC | 2025,152.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9916,69412,9915,1512 | Computer Science And Engineering | SC | 2025,125.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9918,69426,9917,1512 | Computer Science And Engineering | ST | 2025,145.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9920,69440,9919,1512 | Computer Science And Engineering (Ai And Machine Learning) | BC | 2025,108.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9922,69454,9921,1512 | Computer Science And Engineering (Ai And Machine Learning) | BCM | 2025,134.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9924,69468,9923,1512 | Computer Science And Engineering (Ai And Machine Learning) | MBC | 2025,132.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9926,69482,9925,1512 | Computer Science And Engineering (Ai And Machine Learning) | OC | 2025,139.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9928,69496,9927,1512 | Computer Science And Engineering (Ai And Machine Learning) | SC | 2025,96.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9930,69510,9929,1512 | Computer Science And Engineering (Cyber Security) | BC | 2025,114.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9932,69524,9931,1512 | Computer Science And Engineering (Cyber Security) | MBC | 2025,130.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9934,69538,9933,1512 | Computer Science And Engineering (Cyber Security) | OC | 2025,139.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9936,69552,9935,1512 | Computer Science And Engineering (Cyber Security) | SC | 2025,108.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9938,69566,9937,1512 | Electrical And Electronics Engineering | BC | 2025,103.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9940,69580,9939,1512 | Electrical And Electronics Engineering | BCM | 2025,115.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9942,69594,9941,1512 | Electrical And Electronics Engineering | MBC | 2025,121.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9944,69608,9943,1512 | Electrical And Electronics Engineering | OC | 2025,129.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9946,69622,9945,1512 | Electrical And Electronics Engineering | SC | 2025,104.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9948,69636,9947,1512 | Electronics And Communication Engineering | BC | 2025,120.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9950,69650,9949,1512 | Electronics And Communication Engineering | BCM | 2025,138.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9952,69664,9951,1512 | Electronics And Communication Engineering | MBC | 2025,131.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9954,69678,9953,1512 | Electronics And Communication Engineering | OC | 2025,154.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9956,69692,9955,1512 | Electronics And Communication Engineering | SC | 2025,121.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9958,69706,9957,1512 | Information Technology | BC | 2025,128.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9960,69720,9959,1512 | Information Technology | BCM | 2025,137.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9962,69734,9961,1512 | Information Technology | MBC | 2025,133.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9964,69748,9963,1512 | Information Technology | OC | 2025,152.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9966,69762,9965,1512 | Information Technology | SC | 2025,100.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9968,69776,9967,1512 | Mechanical Engineering | BC | 2025,87.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9970,69790,9969,1512 | Mechanical Engineering | MBC | 2025,96.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,9972,69804,9971,1512 | Mechanical Engineering | OC | 2025,116.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10288,72016,10287,2627 | Artificial Intelligence And Data Science | BC | 2025,118.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10290,72030,10289,2627 | Artificial Intelligence And Data Science | MBC | 2025,105.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10292,72044,10291,2627 | Artificial Intelligence And Data Science | OC | 2025,124.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10294,72058,10293,2627 | Artificial Intelligence And Data Science | SC | 2025,101.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10296,72072,10295,2627 | Artificial Intelligence And Data Science | SCA | 2025,120.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10298,72086,10297,2627 | Bio Medical Engineering | BC | 2025,86.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10300,72100,10299,2627 | Bio Medical Engineering | MBC | 2025,95.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10302,72114,10301,2627 | Bio Medical Engineering | OC | 2025,120.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10304,72128,10303,2627 | Bio Medical Engineering | SC | 2025,99.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10306,72142,10305,2627 | Bio Medical Engineering | SCA | 2025,87.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10308,72156,10307,2627 | Bio Technology | BC | 2025,86.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10310,72170,10309,2627 | Bio Technology | MBC | 2025,86.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10312,72184,10311,2627 | Bio Technology | OC | 2025,107.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10314,72198,10313,2627 | Bio Technology | SC | 2025,88.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10316,72212,10315,2627 | Bio Technology | SCA | 2025,105.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10318,72226,10317,2627 | Civil Engineering | BC | 2025,99.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10320,72240,10319,2627 | Civil Engineering | MBC | 2025,87.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10322,72254,10321,2627 | Civil Engineering | OC | 2025,118.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10324,72268,10323,2627 | Civil Engineering | SC | 2025,97.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10326,72282,10325,2627 | Civil Engineering | SCA | 2025,104.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10328,72296,10327,2627 | Computer Science And Engineering | BC | 2025,102.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10330,72310,10329,2627 | Computer Science And Engineering | BCM | 2025,123.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10332,72324,10331,2627 | Computer Science And Engineering | MBC | 2025,93.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10334,72338,10333,2627 | Computer Science And Engineering | OC | 2025,133.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10336,72352,10335,2627 | Computer Science And Engineering | SC | 2025,83.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10338,72366,10337,2627 | Computer Science And Engineering | SCA | 2025,116.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10340,72380,10339,2627 | Electrical And Electronics Engineering | BC | 2025,86.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10342,72394,10341,2627 | Electrical And Electronics Engineering | MBC | 2025,85.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10344,72408,10343,2627 | Electrical And Electronics Engineering | OC | 2025,111.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10346,72422,10345,2627 | Electrical And Electronics Engineering | SC | 2025,82.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10348,72436,10347,2627 | Electrical And Electronics Engineering | SCA | 2025,102.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10350,72450,10349,2627 | Electronics And Communication Engineering | BC | 2025,98.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10352,72464,10351,2627 | Electronics And Communication Engineering | BCM | 2025,97.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10354,72478,10353,2627 | Electronics And Communication Engineering | MBC | 2025,90.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10356,72492,10355,2627 | Electronics And Communication Engineering | OC | 2025,125.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10358,72506,10357,2627 | Electronics And Communication Engineering | SC | 2025,96.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10360,72520,10359,2627 | Electronics And Communication Engineering | SCA | 2025,98.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10362,72534,10361,2627 | Information Technology | BC | 2025,90.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10364,72548,10363,2627 | Information Technology | MBC | 2025,94.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10366,72562,10365,2627 | Information Technology | OC | 2025,121.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10368,72576,10367,2627 | Information Technology | SC | 2025,100.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10370,72590,10369,2627 | Mechanical Engineering | BC | 2025,109.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10372,72604,10371,2627 | Mechanical Engineering | MBC | 2025,80.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10374,72618,10373,2627 | Mechanical Engineering | OC | 2025,112.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10376,72632,10375,2627 | Mechanical Engineering | SC | 2025,95.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10378,72646,10377,2627 | Mechanical Engineering | SCA | 2025,108.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,10380,72660,10379,2627 | Mechanical Engineering | ST | 2025,82.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11090,77630,11089,1513 | Artificial Intelligence And Data Science | BC | 2025,105.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11092,77644,11091,1513 | Artificial Intelligence And Data Science | BCM | 2025,120.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11094,77658,11093,1513 | Artificial Intelligence And Data Science | MBC | 2025,110.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11096,77672,11095,1513 | Artificial Intelligence And Data Science | OC | 2025,133.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11098,77686,11097,1513 | Artificial Intelligence And Data Science | SC | 2025,100.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11100,77700,11099,1513 | Artificial Intelligence And Data Science | SCA | 2025,102.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11102,77714,11101,1513 | Computer Science And Bussiness System | BC | 2025,93.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11104,77728,11103,1513 | Computer Science And Bussiness System | MBC | 2025,97.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11106,77742,11105,1513 | Computer Science And Bussiness System | OC | 2025,106.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11108,77756,11107,1513 | Computer Science And Engineering | BC | 2025,109.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11110,77770,11109,1513 | Computer Science And Engineering | MBC | 2025,112.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11112,77784,11111,1513 | Computer Science And Engineering | OC | 2025,144.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11114,77798,11113,1513 | Computer Science And Engineering | SC | 2025,86.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11116,77812,11115,1513 | Electronics And Communication Engineering | BC | 2025,91.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11118,77826,11117,1513 | Electronics And Communication Engineering | MBC | 2025,90.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11120,77840,11119,1513 | Electronics And Communication Engineering | OC | 2025,123.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11122,77854,11121,1513 | Information Technology | BC | 2025,104.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11124,77868,11123,1513 | Information Technology | MBC | 2025,81.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11126,77882,11125,1513 | Information Technology | OC | 2025,133.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,11128,77896,11127,1513 | Information Technology | SC | 2025,131.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13053,91371,13052,2625 | Agriculture Engineering | BC | 2025,97.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13055,91385,13054,2625 | Agriculture Engineering | MBC | 2025,107.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13057,91399,13056,2625 | Agriculture Engineering | OC | 2025,118.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13059,91413,13058,2625 | Agriculture Engineering | SC | 2025,104.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13061,91427,13060,2625 | Artificial Intelligence And Data Science | BC | 2025,94.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13063,91441,13062,2625 | Artificial Intelligence And Data Science | BCM | 2025,111.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13065,91455,13064,2625 | Artificial Intelligence And Data Science | MBC | 2025,140.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13067,91469,13066,2625 | Artificial Intelligence And Data Science | OC | 2025,144.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13069,91483,13068,2625 | Artificial Intelligence And Data Science | SC | 2025,123.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13071,91497,13070,2625 | Artificial Intelligence And Data Science | SCA | 2025,95.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13073,91511,13072,2625 | Bio Medical Engineering | BC | 2025,120.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13075,91525,13074,2625 | Bio Medical Engineering | BCM | 2025,105.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13077,91539,13076,2625 | Bio Medical Engineering | MBC | 2025,130.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13079,91553,13078,2625 | Bio Medical Engineering | OC | 2025,141.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13081,91567,13080,2625 | Bio Medical Engineering | SC | 2025,113.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13083,91581,13082,2625 | Bio Medical Engineering | SCA | 2025,129.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13085,91595,13084,2625 | Chemical Engineering | BC | 2025,108.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13087,91609,13086,2625 | Chemical Engineering | MBC | 2025,113.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13089,91623,13088,2625 | Chemical Engineering | OC | 2025,140.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13091,91637,13090,2625 | Chemical Engineering | SC | 2025,94.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13093,91651,13092,2625 | Civil Engineering | MBC | 2025,119.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13095,91665,13094,2625 | Civil Engineering | OC | 2025,135.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13097,91679,13096,2625 | Civil Engineering | SC | 2025,105.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13099,91693,13098,2625 | Computer Science And Engineering | BC | 2025,87.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13101,91707,13100,2625 | Computer Science And Engineering | BCM | 2025,104.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13103,91721,13102,2625 | Computer Science And Engineering | MBC | 2025,126.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13105,91735,13104,2625 | Computer Science And Engineering | OC | 2025,137.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13107,91749,13106,2625 | Computer Science And Engineering | SC | 2025,88.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13109,91763,13108,2625 | Computer Science And Engineering | SCA | 2025,118.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13111,91777,13110,2625 | Computer Science And Engineering | ST | 2025,111.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13113,91791,13112,2625 | Electrical And Electronics Engineering | BC | 2025,97.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13115,91805,13114,2625 | Electrical And Electronics Engineering | BCM | 2025,121.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13117,91819,13116,2625 | Electrical And Electronics Engineering | MBC | 2025,121.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13119,91833,13118,2625 | Electrical And Electronics Engineering | OC | 2025,133.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13121,91847,13120,2625 | Electrical And Electronics Engineering | SC | 2025,121.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13123,91861,13122,2625 | Electrical And Electronics Engineering | ST | 2025,104.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13125,91875,13124,2625 | Electronics And Communication Engineering | BC | 2025,121.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13127,91889,13126,2625 | Electronics And Communication Engineering | MBC | 2025,138.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13129,91903,13128,2625 | Electronics And Communication Engineering | OC | 2025,144.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13131,91917,13130,2625 | Electronics And Communication Engineering | SC | 2025,107.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13133,91931,13132,2625 | Information Technology | BC | 2025,91.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13135,91945,13134,2625 | Information Technology | MBC | 2025,125.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13137,91959,13136,2625 | Information Technology | OC | 2025,136.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13139,91973,13138,2625 | Information Technology | SC | 2025,85.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13141,91987,13140,2625 | Information Technology | SCA | 2025,123.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13143,92001,13142,2625 | Information Technology | ST | 2025,108.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13145,92015,13144,2625 | Mechanical Engineering | BC | 2025,99.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13147,92029,13146,2625 | Mechanical Engineering | MBC | 2025,107.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13149,92043,13148,2625 | Mechanical Engineering | OC | 2025,119.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13151,92057,13150,2625 | Mechanical Engineering | SC | 2025,91.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13153,92071,13152,2625 | Mechanical Engineering | SCA | 2025,105.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13280,92960,13279,1517 | Agricultural Engineering | OC | 2025,111.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13282,92974,13281,1517 | Artificial Intelligence And Data Science | BC | 2025,110.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13284,92988,13283,1517 | Artificial Intelligence And Data Science | MBC | 2025,127.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13286,93002,13285,1517 | Artificial Intelligence And Data Science | OC | 2025,140.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13288,93016,13287,1517 | Artificial Intelligence And Data Science | SC | 2025,119.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13290,93030,13289,1517 | Artificial Intelligence And Data Science | SCA | 2025,94.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13292,93044,13291,1517 | Civil Engineering | OC | 2025,85.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13294,93058,13293,1517 | Computer Science And Engineering | BC | 2025,94.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13296,93072,13295,1517 | Computer Science And Engineering | BCM | 2025,87.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13298,93086,13297,1517 | Computer Science And Engineering | MBC | 2025,91.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13300,93100,13299,1517 | Computer Science And Engineering | OC | 2025,115.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13302,93114,13301,1517 | Computer Science And Engineering | SC | 2025,85.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13304,93128,13303,1517 | Electrical And Electronics Engineering | OC | 2025,127.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13306,93142,13305,1517 | Electronics And Communication Engineering | MBC | 2025,94.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13308,93156,13307,1517 | Electronics And Communication Engineering | OC | 2025,111.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13310,93170,13309,1517 | Electronics And Communication Engineering | SC | 2025,92.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13312,93184,13311,1517 | Information Technology | BC | 2025,111.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13314,93198,13313,1517 | Information Technology | BCM | 2025,126.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13316,93212,13315,1517 | Information Technology | MBC | 2025,112.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13318,93226,13317,1517 | Information Technology | OC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13320,93240,13319,1517 | Information Technology | SC | 2025,118.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13322,93254,13321,1517 | Mechanical Engineering | OC | 2025,92.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13324,93268,13323,1518 | Civil Engineering | OC | 2025,88.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13326,93282,13325,1518 | Computer Science And Engineering | BC | 2025,103.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13328,93296,13327,1518 | Computer Science And Engineering | MBC | 2025,101.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13330,93310,13329,1518 | Computer Science And Engineering | OC | 2025,119.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13332,93324,13331,1518 | Computer Science And Engineering | SC | 2025,94.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13334,93338,13333,1518 | Computer Science And Engineering | SCA | 2025,118.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13336,93352,13335,1518 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | BC | 2025,92.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13338,93366,13337,1518 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | MBC | 2025,99.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13340,93380,13339,1518 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | OC | 2025,115.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13342,93394,13341,1518 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | SC | 2025,103.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13344,93408,13343,1518 | Electrical And Electronics Engineering | MBC | 2025,86.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13346,93422,13345,1518 | Electrical And Electronics Engineering | OC | 2025,95.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13348,93436,13347,1518 | Electrical And Electronics Engineering | SC | 2025,89.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13350,93450,13349,1518 | Electronics And Communication Engineering | BC | 2025,104.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13352,93464,13351,1518 | Electronics And Communication Engineering | BCM | 2025,95.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13354,93478,13353,1518 | Electronics And Communication Engineering | MBC | 2025,88.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13356,93492,13355,1518 | Electronics And Communication Engineering | OC | 2025,118.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13358,93506,13357,1518 | Electronics And Communication Engineering | SC | 2025,89.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13360,93520,13359,1518 | Information Technology | BC | 2025,95.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13362,93534,13361,1518 | Information Technology | BCM | 2025,120.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13364,93548,13363,1518 | Information Technology | MBC | 2025,109.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13366,93562,13365,1518 | Information Technology | OC | 2025,124.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13368,93576,13367,1518 | Information Technology | SC | 2025,106.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13370,93590,13369,1518 | Information Technology | SCA | 2025,92.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,13372,93604,13371,1518 | Mechanical Engineering | OC | 2025,93.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14325,100275,14324,2622 | Artificial Intelligence And Data Science | BC | 2025,159.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14327,100289,14326,2622 | Artificial Intelligence And Data Science | BCM | 2025,157.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14329,100303,14328,2622 | Artificial Intelligence And Data Science | MBC | 2025,152.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14331,100317,14330,2622 | Artificial Intelligence And Data Science | OC | 2025,166.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14333,100331,14332,2622 | Artificial Intelligence And Data Science | SC | 2025,105.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14335,100345,14334,2622 | Artificial Intelligence And Data Science | SCA | 2025,115.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14337,100359,14336,2622 | Artificial Intelligence And Data Science | ST | 2025,145.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14339,100373,14338,2622 | Bio Medical Engineering | BC | 2025,144.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14341,100387,14340,2622 | Bio Medical Engineering | BCM | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14343,100401,14342,2622 | Bio Medical Engineering | MBC | 2025,137.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14345,100415,14344,2622 | Bio Medical Engineering | OC | 2025,151.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14347,100429,14346,2622 | Bio Medical Engineering | SC | 2025,116.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14349,100443,14348,2622 | Bio Medical Engineering | SCA | 2025,113.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14351,100457,14350,2622 | Bio Technology | BC | 2025,144.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14353,100471,14352,2622 | Bio Technology | BCM | 2025,115.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14355,100485,14354,2622 | Bio Technology | MBC | 2025,138.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14357,100499,14356,2622 | Bio Technology | OC | 2025,160.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14359,100513,14358,2622 | Bio Technology | SC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14361,100527,14360,2622 | Chemical Engineering | BC | 2025,147.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14363,100541,14362,2622 | Chemical Engineering | BCM | 2025,137.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14365,100555,14364,2622 | Chemical Engineering | MBC | 2025,139.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14367,100569,14366,2622 | Chemical Engineering | OC | 2025,157.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14369,100583,14368,2622 | Chemical Engineering | SC | 2025,125.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14371,100597,14370,2622 | Chemical Engineering | SCA | 2025,111.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14373,100611,14372,2622 | Civil Engineering | BC | 2025,137.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14375,100625,14374,2622 | Civil Engineering | MBC | 2025,140.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14377,100639,14376,2622 | Civil Engineering | OC | 2025,144.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14379,100653,14378,2622 | Civil Engineering | SC | 2025,120.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14381,100667,14380,2622 | Computer And Communication Engineering | BC | 2025,158.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14383,100681,14382,2622 | Computer And Communication Engineering | BCM | 2025,136.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14385,100695,14384,2622 | Computer And Communication Engineering | MBC | 2025,146.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14387,100709,14386,2622 | Computer And Communication Engineering | OC | 2025,165.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14389,100723,14388,2622 | Computer And Communication Engineering | SC | 2025,121.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14391,100737,14390,2622 | Computer And Communication Engineering | SCA | 2025,121.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14393,100751,14392,2622 | Computer Science And Bussiness System | BC | 2025,157.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14395,100765,14394,2622 | Computer Science And Bussiness System | BCM | 2025,157.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14397,100779,14396,2622 | Computer Science And Bussiness System | MBC | 2025,148.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14399,100793,14398,2622 | Computer Science And Bussiness System | OC | 2025,161.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14401,100807,14400,2622 | Computer Science And Bussiness System | SC | 2025,106.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14403,100821,14402,2622 | Computer Science And Bussiness System | SCA | 2025,139.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14405,100835,14404,2622 | Computer Science And Engineering | BC | 2025,173.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14407,100849,14406,2622 | Computer Science And Engineering | BCM | 2025,166.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14409,100863,14408,2622 | Computer Science And Engineering | MBC | 2025,162.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14411,100877,14410,2622 | Computer Science And Engineering | OC | 2025,179.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14413,100891,14412,2622 | Computer Science And Engineering | SC | 2025,118.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14415,100905,14414,2622 | Computer Science And Engineering | SCA | 2025,127.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14417,100919,14416,2622 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | BC | 2025,163.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14419,100933,14418,2622 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | BCM | 2025,144.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14421,100947,14420,2622 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | MBC | 2025,149.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14423,100961,14422,2622 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | OC | 2025,171.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14425,100975,14424,2622 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | SC | 2025,107.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14427,100989,14426,2622 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | SCA | 2025,111.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14429,101003,14428,2622 | Computer Science And Engineering (Artificial Intelligence And Machine Learning) | ST | 2025,133.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14431,101017,14430,2622 | Electrical And Electronics Engineering | BC | 2025,154.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14433,101031,14432,2622 | Electrical And Electronics Engineering | BCM | 2025,167.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14435,101045,14434,2622 | Electrical And Electronics Engineering | MBC | 2025,142.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14437,101059,14436,2622 | Electrical And Electronics Engineering | OC | 2025,161.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14439,101073,14438,2622 | Electrical And Electronics Engineering | SC | 2025,105.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14441,101087,14440,2622 | Electrical And Electronics Engineering | SCA | 2025,130.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14443,101101,14442,2622 | Electronics And Communication Engineering | BC | 2025,162.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14445,101115,14444,2622 | Electronics And Communication Engineering | BCM | 2025,145.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14447,101129,14446,2622 | Electronics And Communication Engineering | MBC | 2025,149.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14449,101143,14448,2622 | Electronics And Communication Engineering | OC | 2025,172.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14451,101157,14450,2622 | Electronics And Communication Engineering | SC | 2025,104.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14453,101171,14452,2622 | Electronics And Communication Engineering | SCA | 2025,128.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14455,101185,14454,2622 | Electronics And Communication Engineering | ST | 2025,118.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14457,101199,14456,2622 | Information Technology | BC | 2025,166.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14459,101213,14458,2622 | Information Technology | BCM | 2025,156.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14461,101227,14460,2622 | Information Technology | MBC | 2025,156.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14463,101241,14462,2622 | Information Technology | OC | 2025,173.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14465,101255,14464,2622 | Information Technology | SC | 2025,106.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14467,101269,14466,2622 | Information Technology | SCA | 2025,107.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14469,101283,14468,2622 | Information Technology | ST | 2025,99.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14471,101297,14470,2622 | Mechanical Engineering | BC | 2025,143.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14473,101311,14472,2622 | Mechanical Engineering | BCM | 2025,117.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14475,101325,14474,2622 | Mechanical Engineering | MBC | 2025,143.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14477,101339,14476,2622 | Mechanical Engineering | OC | 2025,152.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14479,101353,14478,2622 | Mechanical Engineering | SC | 2025,108.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14481,101367,14480,2622 | Mechanical Engineering | SCA | 2025,150.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14901,104307,14900,2633 | Artificial Intelligence And Data Science | OC | 2025,102.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14903,104321,14902,2633 | Computer Science And Engineering | OC | 2025,95.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14905,104335,14904,2633 | Electronics And Communication Engineering | OC | 2025,103.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14944,104608,14943,2620 | Computer Science And Engineering | BC | 2025,136.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14946,104622,14945,2620 | Computer Science And Engineering | BCM | 2025,139.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14948,104636,14947,2620 | Computer Science And Engineering | MBC | 2025,142.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14950,104650,14949,2620 | Computer Science And Engineering | OC | 2025,163.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14952,104664,14951,2620 | Computer Science And Engineering | SC | 2025,98.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14954,104678,14953,2620 | Computer Science And Engineering | SCA | 2025,127.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14963,104741,14962,2620 | Electrical And Electronics Engineering | BC | 2025,123.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14965,104755,14964,2620 | Electrical And Electronics Engineering | BCM | 2025,126.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14967,104769,14966,2620 | Electrical And Electronics Engineering | MBC | 2025,130.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14969,104783,14968,2620 | Electrical And Electronics Engineering | OC | 2025,140.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14971,104797,14970,2620 | Electrical And Electronics Engineering | SC | 2025,114.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14973,104811,14972,2620 | Electrical And Electronics Engineering | SCA | 2025,137.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14975,104825,14974,2620 | Electronics And Communication Engineering | BC | 2025,127.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14977,104839,14976,2620 | Electronics And Communication Engineering | BCM | 2025,136.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14979,104853,14978,2620 | Electronics And Communication Engineering | MBC | 2025,139.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14981,104867,14980,2620 | Electronics And Communication Engineering | OC | 2025,154.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14983,104881,14982,2620 | Electronics And Communication Engineering | SC | 2025,120.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14985,104895,14984,2620 | Electronics And Communication Engineering | SCA | 2025,136.0,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14987,104909,14986,2620 | Electronics And Communication Engineering | ST | 2025,119.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14989,104923,14988,2620 | Information Technology | BC | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14991,104937,14990,2620 | Information Technology | BCM | 2025,134.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14993,104951,14992,2620 | Information Technology | MBC | 2025,142.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14995,104965,14994,2620 | Information Technology | OC | 2025,159.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14997,104979,14996,2620 | Information Technology | SC | 2025,98.5,data.txt,Removed from data_cleaned.txt only; source is preserved
+REMOVE_EXACT_DUPLICATE_FROM_DERIVATIVE,14999,104993,14998,2620 | Information Technology | SCA | 2025,118.0,data.txt,Removed from data_cleaned.txt only; source is preserved

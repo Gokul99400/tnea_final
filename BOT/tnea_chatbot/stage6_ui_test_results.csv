@@ -1,0 +1,9 @@
+test,category,result,notes
+initial_load_and_welcome_screen,AppTest,PASS,Welcome and new-conversation controls render
+chat_submission_and_history_persistence,AppTest,PASS,Chat state and history persist
+guided_counselling_progress_and_profile,AppTest,PASS,Guided flow and cutoff state remain valid
+profile_correction_does_not_reset_cutoff,AppTest,PASS,Correction preserves cutoff and community
+new_conversation_control_resets_chat_state,AppTest,PASS,New conversation resets state
+college_card_and_more_result_controls_exist,AppTest,PASS,Returned recommendation records render through cards
+rag_unavailable_keeps_structured_chat_working,AppTest,PASS,Structured chat remains usable
+historical_recommendation_is_not_presented_as_guarantee,AppTest,PASS,Unverified historical warning remains visible

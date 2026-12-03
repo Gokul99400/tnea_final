@@ -1,0 +1,64 @@
+Standardized Branch,Branch Identifier,Status,Expected Record Count,Actual Recommendation Record Count,Expected Unique College Count,Actual Unique College Count,Missing Records,Unexpected or Unrelated Records,Admission Year Policy,Communities Checked
+Computer Science and Engineering (CSE),CSE,PASS,1998,1998,383,383,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Information Technology (IT),IT,PASS,1380,1380,277,277,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Artificial Intelligence and Data Science (AI & DS),AI_DS,PASS,1558,1558,314,314,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Computer Science and Engineering (Artificial Intelligence and Machine Learning),CSE_AIML,PASS,590,590,125,125,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Artificial Intelligence and Machine Learning (standalone title),AIML_STANDALONE,PASS,78,78,13,13,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Computer Science and Engineering (Cyber Security),CSE_CYBER,PASS,586,586,125,125,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Cyber Security (standalone title),CYBER_STANDALONE,PASS,18,18,3,3,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Computer Science and Engineering (Internet of Things),CSE_IOT,PASS,48,48,9,9,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+"CSE (Internet of Things, Cyber Security and Blockchain)",CSE_IOT_CYBER,PASS,6,6,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Computer Science and Engineering (Data Science),CSE_DS,PASS,32,32,6,6,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Computer Science and Business Systems (CSBS),CSBS,PASS,313,313,69,69,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Computer and Communication Engineering (CCE),CCE,PASS,45,45,9,9,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Electronics and Communication Engineering (ECE),ECE,PASS,1737,1737,371,371,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Electrical and Electronics Engineering (EEE),EEE,PASS,1234,1234,307,307,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Electronics and Instrumentation Engineering (EIE),EIE,PASS,91,91,17,17,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Instrumentation and Control Engineering (ICE),ICE,PASS,26,26,6,6,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Electronics Engineering (VLSI Design and Technology),VLSI,PASS,129,129,25,25,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Electronics and Telecommunication Engineering,None,PASS,0,0,0,0,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Medical Electronics,MED_ELECTRONICS,PASS,25,25,6,6,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Mechanical Engineering,MECH,FAIL,1278,1341,331,331,0,63,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Mechanical Engineering (Tamil Medium),MECH_TAMIL,PASS,57,57,13,13,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Mechanical Engineering (Sandwich) (Ss),MECH_SANDWICH,PASS,6,6,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Mechatronics Engineering,MECHATRONICS,PASS,161,161,32,32,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Robotics and Automation,ROBOTICS_AUTOMATION,PASS,120,120,27,27,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Automobile Engineering,AUTOMOBILE,PASS,83,83,22,22,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Mechanical Engineering (Automobile),MECH_AUTOMOBILE,PASS,11,11,2,2,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Aeronautical Engineering,AERONAUTICAL,PASS,135,135,35,35,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Aerospace Engineering,AEROSPACE,PASS,19,19,4,4,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Production Engineering,PRODUCTION,PASS,25,25,3,3,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Manufacturing Engineering,MANUFACTURING,PASS,14,14,2,2,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Mechanical Engineering (Manufacturing),MECH_MANUFACTURING,PASS,5,5,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Industrial Engineering,INDUSTRIAL,PASS,7,7,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Industrial Engineering and Management,INDUSTRIAL_MANAGEMENT,PASS,1,1,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Marine Engineering,MARINE,PASS,2,2,2,2,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Civil Engineering,CIVIL,FAIL,801,855,215,215,0,54,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Civil Engineering (Tamil Medium),CIVIL_TAMIL,PASS,54,54,11,11,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Environmental Engineering,ENV,PASS,4,4,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Environmental Science & Technology,ENV_SCIENCE_TECH,PASS,1,1,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Civil and Structural Engineering (dataset spelling: Structutural),CIVIL_STRUCTURAL,PASS,6,6,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Geo-Informatics,GEO_INFORMATICS,PASS,16,16,3,3,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Bachelor of Architecture (B.Arch.),None,PASS,0,0,0,0,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Bachelor of Planning (B.Plan.),B.PLAN,PASS,7,7,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Biotechnology,BIOTECH,PASS,203,203,42,42,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Industrial Biotechnology,INDUSTRIAL_BIOTECH,PASS,24,24,3,3,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Biotechnology and Biochemical Engineering,BIOTECH_BIOCHEM,PASS,6,6,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Biomedical Engineering,BIOMED,PASS,399,399,97,97,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Chemical Engineering,CHEMICAL,PASS,133,133,27,27,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Chemical and Electrochemical Engineering,CHEM_ELECTROCHEM,PASS,5,5,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Pharmaceutical Technology,PHARMA,PASS,39,39,9,9,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Food Technology,FOOD_TECH,PASS,91,91,18,18,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Petroleum Engineering,PETROLEUM,PASS,15,15,4,4,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Petroleum Engineering and Technology,PETROLEUM_TECH,PASS,6,6,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Petrochemical Technology,PETROCHEMICAL,PASS,21,21,6,6,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Agricultural Engineering,AGRICULTURAL,PASS,155,155,51,51,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Textile Technology,TEXTILE,PASS,32,32,9,9,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Fashion Technology,FASHION,PASS,32,32,9,9,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Leather Technology,LEATHER,PASS,7,7,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Ceramic Technology,CERAMIC,PASS,7,7,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Rubber and Plastic Technology,RUBBER_PLASTIC,PASS,6,6,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Printing and Packaging Technology,PRINTING_PACKAGING,PASS,6,6,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Material Science and Engineering,MATERIAL_SCIENCE,PASS,6,6,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Mining Engineering,MINING,PASS,6,6,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST
+Handloom and Textile Technology,HANDLOOM_TEXTILE,PASS,7,7,1,1,0,0,2025,BC; BCM; MBC; OC; SC; SCA; ST

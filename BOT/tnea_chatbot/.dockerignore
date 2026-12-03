@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.stage8_backup
+.stage8_restore_test
+test*.py
+*.md
+storage/*.tmp
+storage/
+data_original_backup.txt

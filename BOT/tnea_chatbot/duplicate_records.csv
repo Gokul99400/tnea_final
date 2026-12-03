@@ -1,0 +1,831 @@
+﻿College Code,Branch Name,Community,Admission Year,Closing Cutoff,First Source Record Index,Duplicate Source Record Index,First Source Line,Duplicate Source Line,Source File
+1504,Bio Technology,BC,2025,110.0,1139,1140,7973,7980,data.txt
+1504,Bio Technology,BCM,2025,134.5,1141,1142,7987,7994,data.txt
+1504,Bio Technology,MBC,2025,124.0,1143,1144,8001,8008,data.txt
+1504,Bio Technology,OC,2025,134.5,1145,1146,8015,8022,data.txt
+1504,Bio Technology,SC,2025,102.5,1147,1148,8029,8036,data.txt
+1504,Chemical Engineering,MBC,2025,105.5,1149,1150,8043,8050,data.txt
+1504,Chemical Engineering,OC,2025,120.0,1151,1152,8057,8064,data.txt
+1504,Civil Engineering,BC,2025,110.0,1153,1154,8071,8078,data.txt
+1504,Civil Engineering,BCM,2025,128.5,1155,1156,8085,8092,data.txt
+1504,Civil Engineering,MBC,2025,113.0,1157,1158,8099,8106,data.txt
+1504,Civil Engineering,OC,2025,133.0,1159,1160,8113,8120,data.txt
+1504,Civil Engineering,SC,2025,127.5,1161,1162,8127,8134,data.txt
+1504,Computer Science And Engineering,BC,2025,132.5,1163,1164,8141,8148,data.txt
+1504,Computer Science And Engineering,BCM,2025,144.0,1165,1166,8155,8162,data.txt
+1504,Computer Science And Engineering,MBC,2025,141.5,1167,1168,8169,8176,data.txt
+1504,Computer Science And Engineering,OC,2025,161.0,1169,1170,8183,8190,data.txt
+1504,Computer Science And Engineering,SC,2025,108.5,1171,1172,8197,8204,data.txt
+1504,Computer Science And Engineering,SCA,2025,129.0,1173,1174,8211,8218,data.txt
+1504,Computer Science And Engineering (Artificial Intelligence And Machine Learning),BC,2025,136.0,1175,1176,8225,8232,data.txt
+1504,Computer Science And Engineering (Artificial Intelligence And Machine Learning),BCM,2025,151.5,1177,1178,8239,8246,data.txt
+1504,Computer Science And Engineering (Artificial Intelligence And Machine Learning),MBC,2025,144.5,1179,1180,8253,8260,data.txt
+1504,Computer Science And Engineering (Artificial Intelligence And Machine Learning),OC,2025,152.0,1181,1182,8267,8274,data.txt
+1504,Computer Science And Engineering (Artificial Intelligence And Machine Learning),SC,2025,110.0,1183,1184,8281,8288,data.txt
+1504,Computer Science And Engineering (Cyber Security),BC,2025,139.5,1185,1186,8295,8302,data.txt
+1504,Computer Science And Engineering (Cyber Security),BCM,2025,173.0,1187,1188,8309,8316,data.txt
+1504,Computer Science And Engineering (Cyber Security),MBC,2025,143.0,1189,1190,8323,8330,data.txt
+1504,Computer Science And Engineering (Cyber Security),OC,2025,150.0,1191,1192,8337,8344,data.txt
+1504,Computer Science And Engineering (Cyber Security),SC,2025,105.0,1193,1194,8351,8358,data.txt
+1504,Electrical And Electronics Engineering,BC,2025,121.0,1195,1196,8365,8372,data.txt
+1504,Electrical And Electronics Engineering,BCM,2025,110.5,1197,1198,8379,8386,data.txt
+1504,Electrical And Electronics Engineering,MBC,2025,134.5,1199,1200,8393,8400,data.txt
+1504,Electrical And Electronics Engineering,OC,2025,140.5,1201,1202,8407,8414,data.txt
+1504,Electrical And Electronics Engineering,SC,2025,106.0,1203,1204,8421,8428,data.txt
+1504,Electronics And Communication Engineering,BC,2025,133.0,1205,1206,8435,8442,data.txt
+1504,Electronics And Communication Engineering,BCM,2025,149.5,1207,1208,8449,8456,data.txt
+1504,Electronics And Communication Engineering,MBC,2025,142.0,1209,1210,8463,8470,data.txt
+1504,Electronics And Communication Engineering,OC,2025,157.0,1211,1212,8477,8484,data.txt
+1504,Electronics And Communication Engineering,SC,2025,113.0,1213,1214,8491,8498,data.txt
+1504,Information Technology,BC,2025,134.0,1215,1216,8505,8512,data.txt
+1504,Information Technology,BCM,2025,138.5,1217,1218,8519,8526,data.txt
+1504,Information Technology,MBC,2025,142.5,1219,1220,8533,8540,data.txt
+1504,Information Technology,OC,2025,154.0,1221,1222,8547,8554,data.txt
+1504,Information Technology,SC,2025,121.0,1223,1224,8561,8568,data.txt
+1504,Information Technology,ST,2025,94.5,1225,1226,8575,8582,data.txt
+1504,Mechanical Engineering,BC,2025,91.0,1227,1228,8589,8596,data.txt
+1504,Mechanical Engineering,BCM,2025,112.0,1229,1230,8603,8610,data.txt
+1504,Mechanical Engineering,MBC,2025,118.0,1231,1232,8617,8624,data.txt
+1504,Mechanical Engineering,OC,2025,131.5,1233,1234,8631,8638,data.txt
+1504,Mechanical Engineering,SC,2025,100.5,1235,1236,8645,8652,data.txt
+1519,Artificial Intelligence And Data Science,BC,2025,82.0,1386,1387,9702,9709,data.txt
+1519,Artificial Intelligence And Data Science,BCM,2025,135.5,1388,1389,9716,9723,data.txt
+1519,Artificial Intelligence And Data Science,MBC,2025,126.5,1390,1391,9730,9737,data.txt
+1519,Artificial Intelligence And Data Science,OC,2025,141.0,1392,1393,9744,9751,data.txt
+1519,Artificial Intelligence And Data Science,SC,2025,123.5,1394,1395,9758,9765,data.txt
+1519,Artificial Intelligence And Data Science,SCA,2025,121.0,1396,1397,9772,9779,data.txt
+1519,Computer Science And Engineering,BC,2025,81.5,1398,1399,9786,9793,data.txt
+1519,Computer Science And Engineering,BCM,2025,103.0,1400,1401,9800,9807,data.txt
+1519,Computer Science And Engineering,MBC,2025,112.5,1402,1403,9814,9821,data.txt
+1519,Computer Science And Engineering,OC,2025,125.5,1404,1405,9828,9835,data.txt
+1519,Computer Science And Engineering,SC,2025,104.5,1406,1407,9842,9849,data.txt
+1519,Computer Science And Engineering,SCA,2025,113.0,1408,1409,9856,9863,data.txt
+1519,Electrical And Electronics Engineering,MBC,2025,88.0,1410,1411,9870,9877,data.txt
+1519,Electrical And Electronics Engineering,OC,2025,102.0,1412,1413,9884,9891,data.txt
+1519,Electrical And Electronics Engineering,SC,2025,80.5,1414,1415,9898,9905,data.txt
+1519,Electronics And Communication Engineering,BC,2025,85.0,1416,1417,9912,9919,data.txt
+1519,Electronics And Communication Engineering,MBC,2025,110.0,1418,1419,9926,9933,data.txt
+1519,Electronics And Communication Engineering,OC,2025,116.5,1420,1421,9940,9947,data.txt
+1519,Electronics And Communication Engineering,SC,2025,103.5,1422,1423,9954,9961,data.txt
+1519,Electronics And Communication Engineering,SCA,2025,92.0,1424,1425,9968,9975,data.txt
+1519,Information Technology,BC,2025,92.0,1426,1427,9982,9989,data.txt
+1519,Information Technology,BCM,2025,108.5,1428,1429,9996,10003,data.txt
+1519,Information Technology,MBC,2025,114.0,1430,1431,10010,10017,data.txt
+1519,Information Technology,OC,2025,134.5,1432,1433,10024,10031,data.txt
+1519,Information Technology,SC,2025,104.5,1434,1435,10038,10045,data.txt
+1519,Information Technology,SCA,2025,129.0,1436,1437,10052,10059,data.txt
+1519,Mechanical Engineering,OC,2025,82.0,1438,1439,10066,10073,data.txt
+1505,Artificial Intelligence And Data Science,BC,2025,150.0,1473,1474,10311,10318,data.txt
+1505,Artificial Intelligence And Data Science,BCM,2025,159.5,1475,1476,10325,10332,data.txt
+1505,Artificial Intelligence And Data Science,MBC,2025,158.0,1477,1478,10339,10346,data.txt
+1505,Artificial Intelligence And Data Science,OC,2025,171.5,1479,1480,10353,10360,data.txt
+1505,Artificial Intelligence And Data Science,SC,2025,127.0,1481,1482,10367,10374,data.txt
+1505,Artificial Intelligence And Data Science,SCA,2025,102.5,1483,1484,10381,10388,data.txt
+1505,Computer Science And Engineering,BC,2025,142.5,1485,1486,10395,10402,data.txt
+1505,Computer Science And Engineering,BCM,2025,158.0,1487,1488,10409,10416,data.txt
+1505,Computer Science And Engineering,MBC,2025,141.5,1489,1490,10423,10430,data.txt
+1505,Computer Science And Engineering,OC,2025,163.0,1491,1492,10437,10444,data.txt
+1505,Computer Science And Engineering,SC,2025,102.0,1493,1494,10451,10458,data.txt
+1505,Computer Science And Engineering,SCA,2025,113.5,1495,1496,10465,10472,data.txt
+1505,Computer Science And Engineering (Ai And Machine Learning),BC,2025,138.0,1497,1498,10479,10486,data.txt
+1505,Computer Science And Engineering (Ai And Machine Learning),BCM,2025,157.5,1499,1500,10493,10500,data.txt
+1505,Computer Science And Engineering (Ai And Machine Learning),MBC,2025,140.0,1501,1502,10507,10514,data.txt
+1505,Computer Science And Engineering (Ai And Machine Learning),OC,2025,161.5,1503,1504,10521,10528,data.txt
+1505,Computer Science And Engineering (Ai And Machine Learning),SC,2025,125.5,1505,1506,10535,10542,data.txt
+1505,Electrical And Electronics Engineering,BC,2025,125.5,1507,1508,10549,10556,data.txt
+1505,Electrical And Electronics Engineering,BCM,2025,135.0,1509,1510,10563,10570,data.txt
+1505,Electrical And Electronics Engineering,MBC,2025,133.5,1511,1512,10577,10584,data.txt
+1505,Electrical And Electronics Engineering,OC,2025,146.0,1513,1514,10591,10598,data.txt
+1505,Electrical And Electronics Engineering,SC,2025,102.5,1515,1516,10605,10612,data.txt
+1505,Electronics And Communication Engineering,BC,2025,142.5,1517,1518,10619,10626,data.txt
+1505,Electronics And Communication Engineering,BCM,2025,156.5,1519,1520,10633,10640,data.txt
+1505,Electronics And Communication Engineering,MBC,2025,142.0,1521,1522,10647,10654,data.txt
+1505,Electronics And Communication Engineering,OC,2025,161.5,1523,1524,10661,10668,data.txt
+1505,Electronics And Communication Engineering,SC,2025,108.5,1525,1526,10675,10682,data.txt
+1505,Information Technology,BC,2025,135.5,1527,1528,10689,10696,data.txt
+1505,Information Technology,BCM,2025,156.0,1529,1530,10703,10710,data.txt
+1505,Information Technology,MBC,2025,142.5,1531,1532,10717,10724,data.txt
+1505,Information Technology,OC,2025,157.0,1533,1534,10731,10738,data.txt
+1505,Information Technology,SC,2025,86.0,1535,1536,10745,10752,data.txt
+1505,Mechanical Engineering,BC,2025,97.5,1537,1538,10759,10766,data.txt
+1505,Mechanical Engineering,BCM,2025,117.0,1539,1540,10773,10780,data.txt
+1505,Mechanical Engineering,MBC,2025,93.0,1541,1542,10787,10794,data.txt
+1505,Mechanical Engineering,OC,2025,124.0,1543,1544,10801,10808,data.txt
+1505,Mechanical Engineering,SC,2025,114.5,1545,1546,10815,10822,data.txt
+2630,Artificial Intelligence And Data Science,BC,2025,144.5,1770,1771,12390,12397,data.txt
+2630,Artificial Intelligence And Data Science,BCM,2025,133.0,1772,1773,12404,12411,data.txt
+2630,Artificial Intelligence And Data Science,MBC,2025,140.0,1774,1775,12418,12425,data.txt
+2630,Artificial Intelligence And Data Science,OC,2025,154.5,1776,1777,12432,12439,data.txt
+2630,Artificial Intelligence And Data Science,SC,2025,104.5,1778,1779,12446,12453,data.txt
+2630,Computer Science And Engineering,BC,2025,146.5,1780,1781,12460,12467,data.txt
+2630,Computer Science And Engineering,MBC,2025,129.0,1782,1783,12474,12481,data.txt
+2630,Computer Science And Engineering,OC,2025,162.5,1784,1785,12488,12495,data.txt
+2630,Computer Science And Engineering,SC,2025,125.0,1786,1787,12502,12509,data.txt
+2630,Electrical And Electronics Engineering,BC,2025,117.0,1788,1789,12516,12523,data.txt
+2630,Electrical And Electronics Engineering,BCM,2025,107.5,1790,1791,12530,12537,data.txt
+2630,Electrical And Electronics Engineering,MBC,2025,100.0,1792,1793,12544,12551,data.txt
+2630,Electrical And Electronics Engineering,OC,2025,130.0,1794,1795,12558,12565,data.txt
+2630,Electrical And Electronics Engineering,SC,2025,89.5,1796,1797,12572,12579,data.txt
+2630,Electronics And Communication Engineering,BC,2025,134.5,1798,1799,12586,12593,data.txt
+2630,Electronics And Communication Engineering,BCM,2025,134.0,1800,1801,12600,12607,data.txt
+2630,Electronics And Communication Engineering,MBC,2025,115.5,1802,1803,12614,12621,data.txt
+2630,Electronics And Communication Engineering,OC,2025,155.0,1804,1805,12628,12635,data.txt
+2630,Electronics And Communication Engineering,SC,2025,104.5,1806,1807,12642,12649,data.txt
+2630,Electronics And Communication Engineering,SCA,2025,95.5,1808,1809,12656,12663,data.txt
+2630,Information Technology,BC,2025,139.0,1810,1811,12670,12677,data.txt
+2630,Information Technology,BCM,2025,146.5,1812,1813,12684,12691,data.txt
+2630,Information Technology,MBC,2025,133.5,1814,1815,12698,12705,data.txt
+2630,Information Technology,OC,2025,148.5,1816,1817,12712,12719,data.txt
+2630,Information Technology,SC,2025,80.5,1818,1819,12726,12733,data.txt
+2630,Mechanical Engineering,BC,2025,86.0,1820,1821,12740,12747,data.txt
+2630,Mechanical Engineering,MBC,2025,84.0,1822,1823,12754,12761,data.txt
+2630,Mechanical Engineering,OC,2025,115.0,1824,1825,12768,12775,data.txt
+2630,Mechanical Engineering,SC,2025,102.5,1826,1827,12782,12789,data.txt
+2621,Aeronautical Engineering,BC,2025,96.0,2894,2895,20258,20265,data.txt
+2621,Aeronautical Engineering,BCM,2025,112.0,2896,2897,20272,20279,data.txt
+2621,Aeronautical Engineering,MBC,2025,108.5,2898,2899,20286,20293,data.txt
+2621,Aeronautical Engineering,OC,2025,125.5,2900,2901,20300,20307,data.txt
+2621,Aeronautical Engineering,SC,2025,84.0,2902,2903,20314,20321,data.txt
+2621,Artificial Intelligence And Data Science,BC,2025,127.0,2904,2905,20328,20335,data.txt
+2621,Artificial Intelligence And Data Science,BCM,2025,136.0,2906,2907,20342,20349,data.txt
+2621,Artificial Intelligence And Data Science,MBC,2025,140.0,2908,2909,20356,20363,data.txt
+2621,Artificial Intelligence And Data Science,OC,2025,149.5,2910,2911,20370,20377,data.txt
+2621,Artificial Intelligence And Data Science,SC,2025,99.5,2912,2913,20384,20391,data.txt
+2621,Artificial Intelligence And Data Science,SCA,2025,146.5,2914,2915,20398,20405,data.txt
+2621,Chemical Engineering,BC,2025,80.0,2916,2917,20412,20419,data.txt
+2621,Chemical Engineering,BCM,2025,113.5,2918,2919,20426,20433,data.txt
+2621,Chemical Engineering,MBC,2025,105.5,2920,2921,20440,20447,data.txt
+2621,Chemical Engineering,OC,2025,120.0,2922,2923,20454,20461,data.txt
+2621,Civil Engineering,BC,2025,85.0,2924,2925,20468,20475,data.txt
+2621,Civil Engineering,BCM,2025,97.0,2926,2927,20482,20489,data.txt
+2621,Civil Engineering,MBC,2025,108.0,2928,2929,20496,20503,data.txt
+2621,Civil Engineering,OC,2025,116.5,2930,2931,20510,20517,data.txt
+2621,Civil Engineering,SC,2025,87.0,2932,2933,20524,20531,data.txt
+2621,Computer Science And Bussiness System,BC,2025,119.5,2934,2935,20538,20545,data.txt
+2621,Computer Science And Bussiness System,BCM,2025,126.0,2936,2937,20552,20559,data.txt
+2621,Computer Science And Bussiness System,MBC,2025,125.5,2938,2939,20566,20573,data.txt
+2621,Computer Science And Bussiness System,OC,2025,132.0,2940,2941,20580,20587,data.txt
+2621,Computer Science And Bussiness System,SC,2025,88.0,2942,2943,20594,20601,data.txt
+2621,Computer Science And Engineering,BC,2025,131.5,2944,2945,20608,20615,data.txt
+2621,Computer Science And Engineering,BCM,2025,141.0,2946,2947,20622,20629,data.txt
+2621,Computer Science And Engineering,MBC,2025,135.5,2948,2949,20636,20643,data.txt
+2621,Computer Science And Engineering,OC,2025,157.5,2950,2951,20650,20657,data.txt
+2621,Computer Science And Engineering,SC,2025,88.0,2952,2953,20664,20671,data.txt
+2621,Computer Science And Engineering,SCA,2025,138.5,2954,2955,20678,20685,data.txt
+2621,Computer Science And Engineering (Ai And Machine Learning),BC,2025,124.5,2956,2957,20692,20699,data.txt
+2621,Computer Science And Engineering (Ai And Machine Learning),BCM,2025,132.5,2958,2959,20706,20713,data.txt
+2621,Computer Science And Engineering (Ai And Machine Learning),MBC,2025,133.5,2960,2961,20720,20727,data.txt
+2621,Computer Science And Engineering (Ai And Machine Learning),OC,2025,143.5,2962,2963,20734,20741,data.txt
+2621,Computer Science And Engineering (Ai And Machine Learning),SC,2025,89.0,2964,2965,20748,20755,data.txt
+2621,Electrical And Electronics Engineering,BC,2025,118.5,2966,2967,20762,20769,data.txt
+2621,Electrical And Electronics Engineering,BCM,2025,119.0,2968,2969,20776,20783,data.txt
+2621,Electrical And Electronics Engineering,MBC,2025,130.0,2970,2971,20790,20797,data.txt
+2621,Electrical And Electronics Engineering,OC,2025,136.5,2972,2973,20804,20811,data.txt
+2621,Electrical And Electronics Engineering,SC,2025,90.5,2974,2975,20818,20825,data.txt
+2621,Electronics And Communication Engineering,BC,2025,129.5,2976,2977,20832,20839,data.txt
+2621,Electronics And Communication Engineering,BCM,2025,138.5,2978,2979,20846,20853,data.txt
+2621,Electronics And Communication Engineering,MBC,2025,139.0,2980,2981,20860,20867,data.txt
+2621,Electronics And Communication Engineering,OC,2025,150.5,2982,2983,20874,20881,data.txt
+2621,Electronics And Communication Engineering,SC,2025,103.5,2984,2985,20888,20895,data.txt
+2621,Electronics And Communication Engineering,SCA,2025,100.5,2986,2987,20902,20909,data.txt
+2621,Information Technology,BC,2025,126.0,2988,2989,20916,20923,data.txt
+2621,Information Technology,BCM,2025,134.0,2990,2991,20930,20937,data.txt
+2621,Information Technology,MBC,2025,135.0,2992,2993,20944,20951,data.txt
+2621,Information Technology,OC,2025,143.5,2994,2995,20958,20965,data.txt
+2621,Information Technology,SC,2025,94.5,2996,2997,20972,20979,data.txt
+2621,Information Technology,SCA,2025,103.0,2998,2999,20986,20993,data.txt
+2621,Mechanical Engineering,BC,2025,97.5,3000,3001,21000,21007,data.txt
+2621,Mechanical Engineering,BCM,2025,100.0,3002,3003,21014,21021,data.txt
+2621,Mechanical Engineering,MBC,2025,109.0,3004,3005,21028,21035,data.txt
+2621,Mechanical Engineering,OC,2025,122.0,3006,3007,21042,21049,data.txt
+2621,Mechanical Engineering,SC,2025,84.5,3008,3009,21056,21063,data.txt
+2621,Mechanical Engineering,SCA,2025,107.0,3010,3011,21070,21077,data.txt
+2621,Mechatronics Engineering,BC,2025,110.0,3012,3013,21084,21091,data.txt
+2621,Mechatronics Engineering,BCM,2025,109.0,3014,3015,21098,21105,data.txt
+2621,Mechatronics Engineering,MBC,2025,118.0,3016,3017,21112,21119,data.txt
+2621,Mechatronics Engineering,OC,2025,127.0,3018,3019,21126,21133,data.txt
+2621,Mechatronics Engineering,SC,2025,94.5,3020,3021,21140,21147,data.txt
+1507,Artificial Intelligence And Data Science,BC,2025,129.5,3241,3242,22687,22694,data.txt
+1507,Artificial Intelligence And Data Science,BCM,2025,109.0,3243,3244,22701,22708,data.txt
+1507,Artificial Intelligence And Data Science,MBC,2025,135.0,3245,3246,22715,22722,data.txt
+1507,Artificial Intelligence And Data Science,OC,2025,148.0,3247,3248,22729,22736,data.txt
+1507,Artificial Intelligence And Data Science,SC,2025,123.0,3249,3250,22743,22750,data.txt
+1507,Artificial Intelligence And Data Science,SCA,2025,105.5,3251,3252,22757,22764,data.txt
+1507,Computer Science And Bussiness System,BC,2025,119.0,3253,3254,22771,22778,data.txt
+1507,Computer Science And Bussiness System,BCM,2025,98.5,3255,3256,22785,22792,data.txt
+1507,Computer Science And Bussiness System,MBC,2025,126.0,3257,3258,22799,22806,data.txt
+1507,Computer Science And Bussiness System,OC,2025,130.0,3259,3260,22813,22820,data.txt
+1507,Computer Science And Bussiness System,SC,2025,96.0,3261,3262,22827,22834,data.txt
+1507,Computer Science And Engineering,BC,2025,125.0,3263,3264,22841,22848,data.txt
+1507,Computer Science And Engineering,BCM,2025,133.0,3265,3266,22855,22862,data.txt
+1507,Computer Science And Engineering,MBC,2025,134.5,3267,3268,22869,22876,data.txt
+1507,Computer Science And Engineering,OC,2025,144.0,3269,3270,22883,22890,data.txt
+1507,Computer Science And Engineering,SC,2025,111.0,3271,3272,22897,22904,data.txt
+1507,Computer Science And Engineering (Cyber Security),BC,2025,122.0,3273,3274,22911,22918,data.txt
+1507,Computer Science And Engineering (Cyber Security),BCM,2025,121.0,3275,3276,22925,22932,data.txt
+1507,Computer Science And Engineering (Cyber Security),MBC,2025,127.5,3277,3278,22939,22946,data.txt
+1507,Computer Science And Engineering (Cyber Security),OC,2025,132.5,3279,3280,22953,22960,data.txt
+1507,Computer Science And Engineering (Cyber Security),SC,2025,97.5,3281,3282,22967,22974,data.txt
+1507,Computer Science And Engineering (Cyber Security),SCA,2025,119.0,3283,3284,22981,22988,data.txt
+1507,Electrical And Electronics Engineering,BC,2025,112.0,3285,3286,22995,23002,data.txt
+1507,Electrical And Electronics Engineering,BCM,2025,94.0,3287,3288,23009,23016,data.txt
+1507,Electrical And Electronics Engineering,MBC,2025,114.5,3289,3290,23023,23030,data.txt
+1507,Electrical And Electronics Engineering,OC,2025,124.5,3291,3292,23037,23044,data.txt
+1507,Electronics And Communication Engineering,BC,2025,129.0,3293,3294,23051,23058,data.txt
+1507,Electronics And Communication Engineering,BCM,2025,114.0,3295,3296,23065,23072,data.txt
+1507,Electronics And Communication Engineering,MBC,2025,133.5,3297,3298,23079,23086,data.txt
+1507,Electronics And Communication Engineering,OC,2025,139.5,3299,3300,23093,23100,data.txt
+1507,Electronics And Communication Engineering,SC,2025,86.5,3301,3302,23107,23114,data.txt
+1507,Information Technology,BC,2025,129.0,3303,3304,23121,23128,data.txt
+1507,Information Technology,BCM,2025,126.5,3305,3306,23135,23142,data.txt
+1507,Information Technology,MBC,2025,133.0,3307,3308,23149,23156,data.txt
+1507,Information Technology,OC,2025,144.5,3309,3310,23163,23170,data.txt
+1507,Information Technology,SC,2025,96.5,3311,3312,23177,23184,data.txt
+1507,Information Technology,SCA,2025,106.0,3313,3314,23191,23198,data.txt
+1507,Mechanical Engineering,BC,2025,92.0,3315,3316,23205,23212,data.txt
+1507,Mechanical Engineering,BCM,2025,90.0,3317,3318,23219,23226,data.txt
+1507,Mechanical Engineering,MBC,2025,105.5,3319,3320,23233,23240,data.txt
+1507,Mechanical Engineering,OC,2025,111.0,3321,3322,23247,23254,data.txt
+2624,Agriculture Engineering,BC,2025,86.0,3338,3339,23366,23373,data.txt
+2624,Agriculture Engineering,MBC,2025,82.0,3340,3341,23380,23387,data.txt
+2624,Agriculture Engineering,OC,2025,116.5,3342,3343,23394,23401,data.txt
+2624,Agriculture Engineering,SC,2025,108.5,3344,3345,23408,23415,data.txt
+2624,Agriculture Engineering,SCA,2025,116.0,3346,3347,23422,23429,data.txt
+2624,Artificial Intelligence And Data Science,BC,2025,92.0,3348,3349,23436,23443,data.txt
+2624,Artificial Intelligence And Data Science,BCM,2025,99.5,3350,3351,23450,23457,data.txt
+2624,Artificial Intelligence And Data Science,MBC,2025,107.0,3352,3353,23464,23471,data.txt
+2624,Artificial Intelligence And Data Science,OC,2025,132.5,3354,3355,23478,23485,data.txt
+2624,Artificial Intelligence And Data Science,SC,2025,92.5,3356,3357,23492,23499,data.txt
+2624,Artificial Intelligence And Data Science,SCA,2025,114.5,3358,3359,23506,23513,data.txt
+2624,Artificial Intelligence And Data Science,ST,2025,119.5,3360,3361,23520,23527,data.txt
+2624,Bio Medical Engineering,BC,2025,89.5,3362,3363,23534,23541,data.txt
+2624,Bio Medical Engineering,BCM,2025,109.0,3364,3365,23548,23555,data.txt
+2624,Bio Medical Engineering,MBC,2025,103.0,3366,3367,23562,23569,data.txt
+2624,Bio Medical Engineering,OC,2025,126.5,3368,3369,23576,23583,data.txt
+2624,Bio Medical Engineering,SC,2025,95.0,3370,3371,23590,23597,data.txt
+2624,Bio Medical Engineering,SCA,2025,123.0,3372,3373,23604,23611,data.txt
+2624,Bio Technology,BC,2025,91.0,3374,3375,23618,23625,data.txt
+2624,Bio Technology,BCM,2025,86.0,3376,3377,23632,23639,data.txt
+2624,Bio Technology,MBC,2025,101.0,3378,3379,23646,23653,data.txt
+2624,Bio Technology,OC,2025,144.0,3380,3381,23660,23667,data.txt
+2624,Bio Technology,SC,2025,119.5,3382,3383,23674,23681,data.txt
+2624,Bio Technology,SCA,2025,138.0,3384,3385,23688,23695,data.txt
+2624,Computer Science And Engineering,BC,2025,91.0,3386,3387,23702,23709,data.txt
+2624,Computer Science And Engineering,MBC,2025,110.0,3388,3389,23716,23723,data.txt
+2624,Computer Science And Engineering,OC,2025,134.5,3390,3391,23730,23737,data.txt
+2624,Computer Science And Engineering,SC,2025,104.5,3392,3393,23744,23751,data.txt
+2624,Computer Science And Engineering,SCA,2025,117.0,3394,3395,23758,23765,data.txt
+2624,Electrical And Electronics Engineering,BC,2025,89.5,3396,3397,23772,23779,data.txt
+2624,Electrical And Electronics Engineering,MBC,2025,106.5,3398,3399,23786,23793,data.txt
+2624,Electrical And Electronics Engineering,OC,2025,134.5,3400,3401,23800,23807,data.txt
+2624,Electrical And Electronics Engineering,SC,2025,99.0,3402,3403,23814,23821,data.txt
+2624,Electrical And Electronics Engineering,SCA,2025,97.0,3404,3405,23828,23835,data.txt
+2624,Electronics And Communication Engineering,BC,2025,102.0,3406,3407,23842,23849,data.txt
+2624,Electronics And Communication Engineering,BCM,2025,107.0,3408,3409,23856,23863,data.txt
+2624,Electronics And Communication Engineering,MBC,2025,110.5,3410,3411,23870,23877,data.txt
+2624,Electronics And Communication Engineering,OC,2025,142.5,3412,3413,23884,23891,data.txt
+2624,Electronics And Communication Engineering,SC,2025,82.0,3414,3415,23898,23905,data.txt
+2624,Electronics And Communication Engineering,SCA,2025,106.5,3416,3417,23912,23919,data.txt
+2624,Electronics And Communication Engineering,ST,2025,123.0,3418,3419,23926,23933,data.txt
+2624,Food Technology,BC,2025,94.5,3420,3421,23940,23947,data.txt
+2624,Food Technology,MBC,2025,91.5,3422,3423,23954,23961,data.txt
+2624,Food Technology,OC,2025,120.5,3424,3425,23968,23975,data.txt
+2624,Food Technology,SC,2025,89.0,3426,3427,23982,23989,data.txt
+2624,Food Technology,SCA,2025,89.0,3428,3429,23996,24003,data.txt
+2624,Information Technology,BC,2025,96.0,3430,3431,24010,24017,data.txt
+2624,Information Technology,MBC,2025,125.5,3432,3433,24024,24031,data.txt
+2624,Information Technology,OC,2025,138.0,3434,3435,24038,24045,data.txt
+2624,Information Technology,SC,2025,101.5,3436,3437,24052,24059,data.txt
+2624,Information Technology,SCA,2025,106.0,3438,3439,24066,24073,data.txt
+2624,Information Technology,ST,2025,132.5,3440,3441,24080,24087,data.txt
+2624,Mechanical Engineering,BC,2025,82.0,3442,3443,24094,24101,data.txt
+2624,Mechanical Engineering,MBC,2025,98.0,3444,3445,24108,24115,data.txt
+2624,Mechanical Engineering,OC,2025,113.0,3446,3447,24122,24129,data.txt
+2624,Mechanical Engineering,SC,2025,93.0,3448,3449,24136,24143,data.txt
+2624,Mechanical Engineering,SCA,2025,109.5,3450,3451,24150,24157,data.txt
+2624,Pharmaceutical Technology,BC,2025,104.5,3452,3453,24164,24171,data.txt
+2624,Pharmaceutical Technology,MBC,2025,83.5,3454,3455,24178,24185,data.txt
+2624,Pharmaceutical Technology,OC,2025,132.0,3456,3457,24192,24199,data.txt
+2624,Pharmaceutical Technology,SC,2025,105.5,3458,3459,24206,24213,data.txt
+2624,Pharmaceutical Technology,SCA,2025,111.5,3460,3461,24220,24227,data.txt
+1520,Artificial Intelligence And Data Science,BC,2025,159.0,5594,5595,39158,39165,data.txt
+1520,Artificial Intelligence And Data Science,BCM,2025,143.5,5596,5597,39172,39179,data.txt
+1520,Artificial Intelligence And Data Science,MBC,2025,151.5,5598,5599,39186,39193,data.txt
+1520,Artificial Intelligence And Data Science,OC,2025,172.5,5600,5601,39200,39207,data.txt
+1520,Artificial Intelligence And Data Science,SC,2025,116.0,5602,5603,39214,39221,data.txt
+1520,Computer Science And Bussiness System,BC,2025,136.5,5604,5605,39228,39235,data.txt
+1520,Computer Science And Bussiness System,MBC,2025,138.0,5606,5607,39242,39249,data.txt
+1520,Computer Science And Bussiness System,OC,2025,146.5,5608,5609,39256,39263,data.txt
+1520,Computer Science And Engineering (Ai And Machine Learning),BC,2025,142.0,5610,5611,39270,39277,data.txt
+1520,Computer Science And Engineering (Ai And Machine Learning),BCM,2025,146.0,5612,5613,39284,39291,data.txt
+1520,Computer Science And Engineering (Ai And Machine Learning),MBC,2025,143.0,5614,5615,39298,39305,data.txt
+1520,Computer Science And Engineering (Ai And Machine Learning),OC,2025,150.5,5616,5617,39312,39319,data.txt
+1520,Computer Science And Engineering (Ai And Machine Learning),SC,2025,85.0,5618,5619,39326,39333,data.txt
+2623,Artificial Intelligence And Data Science,BC,2025,101.5,6533,6534,45731,45738,data.txt
+2623,Artificial Intelligence And Data Science,BCM,2025,121.5,6535,6536,45745,45752,data.txt
+2623,Artificial Intelligence And Data Science,MBC,2025,116.0,6537,6538,45759,45766,data.txt
+2623,Artificial Intelligence And Data Science,OC,2025,138.0,6539,6540,45773,45780,data.txt
+2623,Artificial Intelligence And Data Science,SC,2025,113.5,6541,6542,45787,45794,data.txt
+2623,Artificial Intelligence And Data Science,SCA,2025,130.5,6543,6544,45801,45808,data.txt
+2623,Bio Medical Engineering,BC,2025,81.5,6545,6546,45815,45822,data.txt
+2623,Bio Medical Engineering,BCM,2025,87.5,6547,6548,45829,45836,data.txt
+2623,Bio Medical Engineering,MBC,2025,108.0,6549,6550,45843,45850,data.txt
+2623,Bio Medical Engineering,OC,2025,128.0,6551,6552,45857,45864,data.txt
+2623,Bio Medical Engineering,SC,2025,94.0,6553,6554,45871,45878,data.txt
+2623,Computer Science And Engineering,BC,2025,98.5,6555,6556,45885,45892,data.txt
+2623,Computer Science And Engineering,BCM,2025,103.0,6557,6558,45899,45906,data.txt
+2623,Computer Science And Engineering,MBC,2025,114.0,6559,6560,45913,45920,data.txt
+2623,Computer Science And Engineering,OC,2025,135.0,6561,6562,45927,45934,data.txt
+2623,Computer Science And Engineering,SC,2025,88.5,6563,6564,45941,45948,data.txt
+2623,Electrical And Electronics Engineering,BC,2025,96.0,6565,6566,45955,45962,data.txt
+2623,Electrical And Electronics Engineering,MBC,2025,106.5,6567,6568,45969,45976,data.txt
+2623,Electrical And Electronics Engineering,OC,2025,116.5,6569,6570,45983,45990,data.txt
+2623,Electronics And Communication Engineering,BC,2025,131.5,6571,6572,45997,46004,data.txt
+2623,Electronics And Communication Engineering,BCM,2025,122.5,6573,6574,46011,46018,data.txt
+2623,Electronics And Communication Engineering,MBC,2025,134.5,6575,6576,46025,46032,data.txt
+2623,Electronics And Communication Engineering,OC,2025,155.5,6577,6578,46039,46046,data.txt
+2623,Electronics And Communication Engineering,SC,2025,122.0,6579,6580,46053,46060,data.txt
+2623,Information Technology,BC,2025,93.0,6581,6582,46067,46074,data.txt
+2623,Information Technology,BCM,2025,91.5,6583,6584,46081,46088,data.txt
+2623,Information Technology,MBC,2025,116.5,6585,6586,46095,46102,data.txt
+2623,Information Technology,OC,2025,136.0,6587,6588,46109,46116,data.txt
+2623,Information Technology,SC,2025,99.5,6589,6590,46123,46130,data.txt
+2623,Mechanical Engineering,BC,2025,84.0,6591,6592,46137,46144,data.txt
+2623,Mechanical Engineering,MBC,2025,91.5,6593,6594,46151,46158,data.txt
+2623,Mechanical Engineering,OC,2025,97.5,6595,6596,46165,46172,data.txt
+2632,Bio Medical Engineering,MBC,2025,90.0,6651,6652,46557,46564,data.txt
+2632,Bio Medical Engineering,OC,2025,101.0,6653,6654,46571,46578,data.txt
+2632,Bio Medical Engineering,SC,2025,94.5,6655,6656,46585,46592,data.txt
+2632,Computer Science And Engineering,BC,2025,96.5,6657,6658,46599,46606,data.txt
+2632,Computer Science And Engineering,BCM,2025,93.0,6659,6660,46613,46620,data.txt
+2632,Computer Science And Engineering,MBC,2025,121.0,6661,6662,46627,46634,data.txt
+2632,Computer Science And Engineering,OC,2025,136.0,6663,6664,46641,46648,data.txt
+2632,Computer Science And Engineering,SC,2025,95.0,6665,6666,46655,46662,data.txt
+2632,Computer Science And Engineering,SCA,2025,120.0,6667,6668,46669,46676,data.txt
+2632,Computer Science And Engineering (Artificial Intelligence And Machine Learning),BC,2025,97.5,6669,6670,46683,46690,data.txt
+2632,Computer Science And Engineering (Artificial Intelligence And Machine Learning),BCM,2025,115.0,6671,6672,46697,46704,data.txt
+2632,Computer Science And Engineering (Artificial Intelligence And Machine Learning),MBC,2025,117.5,6673,6674,46711,46718,data.txt
+2632,Computer Science And Engineering (Artificial Intelligence And Machine Learning),OC,2025,130.0,6675,6676,46725,46732,data.txt
+2632,Computer Science And Engineering (Artificial Intelligence And Machine Learning),SC,2025,102.0,6677,6678,46739,46746,data.txt
+2632,Electrical And Electronics Engineering,BC,2025,94.0,6679,6680,46753,46760,data.txt
+2632,Electrical And Electronics Engineering,MBC,2025,107.5,6681,6682,46767,46774,data.txt
+2632,Electrical And Electronics Engineering,OC,2025,124.5,6683,6684,46781,46788,data.txt
+2632,Electrical And Electronics Engineering,SC,2025,91.5,6685,6686,46795,46802,data.txt
+2632,Electronics And Communication Engineering,BC,2025,115.0,6687,6688,46809,46816,data.txt
+2632,Electronics And Communication Engineering,BCM,2025,118.0,6689,6690,46823,46830,data.txt
+2632,Electronics And Communication Engineering,MBC,2025,123.5,6691,6692,46837,46844,data.txt
+2632,Electronics And Communication Engineering,OC,2025,137.0,6693,6694,46851,46858,data.txt
+2632,Electronics And Communication Engineering,SC,2025,90.0,6695,6696,46865,46872,data.txt
+2632,Electronics And Communication Engineering,SCA,2025,93.5,6697,6698,46879,46886,data.txt
+2632,Information Technology,BC,2025,89.0,6699,6700,46893,46900,data.txt
+2632,Information Technology,BCM,2025,105.5,6701,6702,46907,46914,data.txt
+2632,Information Technology,MBC,2025,117.5,6703,6704,46921,46928,data.txt
+2632,Information Technology,OC,2025,133.5,6705,6706,46935,46942,data.txt
+2632,Information Technology,SC,2025,103.5,6707,6708,46949,46956,data.txt
+2632,Information Technology,SCA,2025,111.0,6709,6710,46963,46970,data.txt
+2632,Mechanical Engineering,BC,2025,83.5,6711,6712,46977,46984,data.txt
+2632,Mechanical Engineering,MBC,2025,88.5,6713,6714,46991,46998,data.txt
+2632,Mechanical Engineering,OC,2025,93.0,6715,6716,47005,47012,data.txt
+2632,Mechanical Engineering,SC,2025,83.5,6717,6718,47019,47026,data.txt
+1509,Artificial Intelligence And Data Science,BC,2025,160.5,6904,6905,48328,48335,data.txt
+1509,Artificial Intelligence And Data Science,BCM,2025,161.5,6906,6907,48342,48349,data.txt
+1509,Artificial Intelligence And Data Science,MBC,2025,152.0,6908,6909,48356,48363,data.txt
+1509,Artificial Intelligence And Data Science,OC,2025,169.5,6910,6911,48370,48377,data.txt
+1509,Artificial Intelligence And Data Science,SC,2025,139.5,6912,6913,48384,48391,data.txt
+1509,Civil Engineering,BC,2025,108.5,6914,6915,48398,48405,data.txt
+1509,Civil Engineering,BCM,2025,123.0,6916,6917,48412,48419,data.txt
+1509,Civil Engineering,MBC,2025,115.0,6918,6919,48426,48433,data.txt
+1509,Civil Engineering,OC,2025,135.5,6920,6921,48440,48447,data.txt
+1509,Civil Engineering,SC,2025,105.0,6922,6923,48454,48461,data.txt
+1509,Computer Science And Bussiness System,BC,2025,143.5,6924,6925,48468,48475,data.txt
+1509,Computer Science And Bussiness System,BCM,2025,145.0,6926,6927,48482,48489,data.txt
+1509,Computer Science And Bussiness System,MBC,2025,142.5,6928,6929,48496,48503,data.txt
+1509,Computer Science And Bussiness System,OC,2025,153.5,6930,6931,48510,48517,data.txt
+1509,Computer Science And Bussiness System,SC,2025,134.5,6932,6933,48524,48531,data.txt
+1509,Computer Science And Engineering,BC,2025,153.0,6934,6935,48538,48545,data.txt
+1509,Computer Science And Engineering,BCM,2025,162.0,6936,6937,48552,48559,data.txt
+1509,Computer Science And Engineering,MBC,2025,152.5,6938,6939,48566,48573,data.txt
+1509,Computer Science And Engineering,OC,2025,167.0,6940,6941,48580,48587,data.txt
+1509,Computer Science And Engineering,SC,2025,144.0,6942,6943,48594,48601,data.txt
+1509,Computer Science And Engineering,SCA,2025,106.5,6944,6945,48608,48615,data.txt
+1509,Computer Science And Engineering (Artificial Intelligence And Machine Learning),BC,2025,148.5,6946,6947,48622,48629,data.txt
+1509,Computer Science And Engineering (Artificial Intelligence And Machine Learning),BCM,2025,155.0,6948,6949,48636,48643,data.txt
+1509,Computer Science And Engineering (Artificial Intelligence And Machine Learning),MBC,2025,143.5,6950,6951,48650,48657,data.txt
+1509,Computer Science And Engineering (Artificial Intelligence And Machine Learning),OC,2025,163.5,6952,6953,48664,48671,data.txt
+1509,Computer Science And Engineering (Artificial Intelligence And Machine Learning),SC,2025,134.5,6954,6955,48678,48685,data.txt
+1509,Electrical And Electronics Engineering,BC,2025,133.0,6956,6957,48692,48699,data.txt
+1509,Electrical And Electronics Engineering,BCM,2025,131.5,6958,6959,48706,48713,data.txt
+1509,Electrical And Electronics Engineering,MBC,2025,136.0,6960,6961,48720,48727,data.txt
+1509,Electrical And Electronics Engineering,OC,2025,143.0,6962,6963,48734,48741,data.txt
+1509,Electrical And Electronics Engineering,SC,2025,128.5,6964,6965,48748,48755,data.txt
+1509,Electronics And Communication Engineering,BC,2025,144.0,6966,6967,48762,48769,data.txt
+1509,Electronics And Communication Engineering,BCM,2025,144.5,6968,6969,48776,48783,data.txt
+1509,Electronics And Communication Engineering,MBC,2025,143.5,6970,6971,48790,48797,data.txt
+1509,Electronics And Communication Engineering,OC,2025,154.5,6972,6973,48804,48811,data.txt
+1509,Electronics And Communication Engineering,SC,2025,135.0,6974,6975,48818,48825,data.txt
+1509,Electronics And Communication Engineering,SCA,2025,103.0,6976,6977,48832,48839,data.txt
+1509,Electronics And Instrumentation Engineering,BC,2025,123.0,6978,6979,48846,48853,data.txt
+1509,Electronics And Instrumentation Engineering,BCM,2025,139.0,6980,6981,48860,48867,data.txt
+1509,Electronics And Instrumentation Engineering,MBC,2025,129.5,6982,6983,48874,48881,data.txt
+1509,Electronics And Instrumentation Engineering,OC,2025,143.0,6984,6985,48888,48895,data.txt
+1509,Electronics And Instrumentation Engineering,SC,2025,123.5,6986,6987,48902,48909,data.txt
+1509,Information Technology,BC,2025,145.5,6988,6989,48916,48923,data.txt
+1509,Information Technology,BCM,2025,152.5,6990,6991,48930,48937,data.txt
+1509,Information Technology,MBC,2025,146.0,6992,6993,48944,48951,data.txt
+1509,Information Technology,OC,2025,160.5,6994,6995,48958,48965,data.txt
+1509,Information Technology,SC,2025,138.0,6996,6997,48972,48979,data.txt
+1509,Information Technology,ST,2025,116.5,6998,6999,48986,48993,data.txt
+1509,Mechanical Engineering,BC,2025,111.5,7000,7001,49000,49007,data.txt
+1509,Mechanical Engineering,MBC,2025,121.0,7002,7003,49014,49021,data.txt
+1509,Mechanical Engineering,OC,2025,138.0,7004,7005,49028,49035,data.txt
+1509,Mechanical Engineering,SC,2025,108.5,7006,7007,49042,49049,data.txt
+2628,Artificial Intelligence And Data Science,BC,2025,121.0,8022,8023,56154,56161,data.txt
+2628,Artificial Intelligence And Data Science,BCM,2025,126.0,8024,8025,56168,56175,data.txt
+2628,Artificial Intelligence And Data Science,MBC,2025,139.5,8026,8027,56182,56189,data.txt
+2628,Artificial Intelligence And Data Science,OC,2025,148.5,8028,8029,56196,56203,data.txt
+2628,Artificial Intelligence And Data Science,SC,2025,99.5,8030,8031,56210,56217,data.txt
+2628,Artificial Intelligence And Data Science,SCA,2025,111.5,8032,8033,56224,56231,data.txt
+2628,Bio Medical Engineering,BC,2025,83.0,8034,8035,56238,56245,data.txt
+2628,Bio Medical Engineering,BCM,2025,109.0,8036,8037,56252,56259,data.txt
+2628,Bio Medical Engineering,MBC,2025,91.0,8038,8039,56266,56273,data.txt
+2628,Bio Medical Engineering,OC,2025,114.0,8040,8041,56280,56287,data.txt
+2628,Bio Medical Engineering,SC,2025,89.0,8042,8043,56294,56301,data.txt
+2628,Bio Medical Engineering,SCA,2025,89.5,8044,8045,56308,56315,data.txt
+2628,Computer Science And Engineering,BC,2025,120.0,8046,8047,56322,56329,data.txt
+2628,Computer Science And Engineering,BCM,2025,102.0,8048,8049,56336,56343,data.txt
+2628,Computer Science And Engineering,MBC,2025,131.0,8050,8051,56350,56357,data.txt
+2628,Computer Science And Engineering,OC,2025,146.0,8052,8053,56364,56371,data.txt
+2628,Computer Science And Engineering,SC,2025,84.5,8054,8055,56378,56385,data.txt
+2628,Computer Science And Engineering,SCA,2025,90.0,8056,8057,56392,56399,data.txt
+2628,Computer Science And Engineering (Artificial Intelligence And Machine Learning),BC,2025,130.0,8058,8059,56406,56413,data.txt
+2628,Computer Science And Engineering (Artificial Intelligence And Machine Learning),BCM,2025,104.5,8060,8061,56420,56427,data.txt
+2628,Computer Science And Engineering (Artificial Intelligence And Machine Learning),MBC,2025,128.5,8062,8063,56434,56441,data.txt
+2628,Computer Science And Engineering (Artificial Intelligence And Machine Learning),OC,2025,137.5,8064,8065,56448,56455,data.txt
+2628,Computer Science And Engineering (Artificial Intelligence And Machine Learning),SC,2025,130.0,8066,8067,56462,56469,data.txt
+2628,Computer Science And Engineering (Artificial Intelligence And Machine Learning),ST,2025,136.0,8068,8069,56476,56483,data.txt
+2628,Computer Science And Engineering (Cyber Security),BC,2025,120.5,8070,8071,56490,56497,data.txt
+2628,Computer Science And Engineering (Cyber Security),MBC,2025,125.5,8072,8073,56504,56511,data.txt
+2628,Computer Science And Engineering (Cyber Security),OC,2025,143.0,8074,8075,56518,56525,data.txt
+2628,Computer Science And Engineering (Cyber Security),SC,2025,115.5,8076,8077,56532,56539,data.txt
+2628,Electrical And Electronics Engineering,BC,2025,107.0,8078,8079,56546,56553,data.txt
+2628,Electrical And Electronics Engineering,MBC,2025,116.5,8080,8081,56560,56567,data.txt
+2628,Electrical And Electronics Engineering,OC,2025,124.5,8082,8083,56574,56581,data.txt
+2628,Electrical And Electronics Engineering,SC,2025,95.5,8084,8085,56588,56595,data.txt
+2628,Electrical And Electronics Engineering,ST,2025,117.0,8086,8087,56602,56609,data.txt
+2628,Electronics And Communication Engineering,BC,2025,118.0,8088,8089,56616,56623,data.txt
+2628,Electronics And Communication Engineering,BCM,2025,101.5,8090,8091,56630,56637,data.txt
+2628,Electronics And Communication Engineering,MBC,2025,124.0,8092,8093,56644,56651,data.txt
+2628,Electronics And Communication Engineering,OC,2025,134.5,8094,8095,56658,56665,data.txt
+2628,Electronics And Communication Engineering,SC,2025,106.0,8096,8097,56672,56679,data.txt
+2628,Electronics And Communication Engineering,ST,2025,134.5,8098,8099,56686,56693,data.txt
+2628,Mechanical Engineering,BC,2025,108.0,8100,8101,56700,56707,data.txt
+2628,Mechanical Engineering,MBC,2025,114.0,8102,8103,56714,56721,data.txt
+2628,Mechanical Engineering,OC,2025,119.5,8104,8105,56728,56735,data.txt
+2628,Mechanical Engineering,SC,2025,95.0,8106,8107,56742,56749,data.txt
+2628,Mechanical Engineering,ST,2025,91.5,8108,8109,56756,56763,data.txt
+1510,Artificial Intelligence And Data Science,BC,2025,116.0,8757,8758,61299,61306,data.txt
+1510,Artificial Intelligence And Data Science,BCM,2025,135.5,8759,8760,61313,61320,data.txt
+1510,Artificial Intelligence And Data Science,MBC,2025,132.5,8761,8762,61327,61334,data.txt
+1510,Artificial Intelligence And Data Science,OC,2025,144.5,8763,8764,61341,61348,data.txt
+1510,Artificial Intelligence And Data Science,SC,2025,129.5,8765,8766,61355,61362,data.txt
+1510,Artificial Intelligence And Data Science,SCA,2025,117.0,8767,8768,61369,61376,data.txt
+1510,Civil Engineering,MBC,2025,85.0,8769,8770,61383,61390,data.txt
+1510,Civil Engineering,OC,2025,94.0,8771,8772,61397,61404,data.txt
+1510,Civil Engineering,SC,2025,92.5,8773,8774,61411,61418,data.txt
+1510,Computer Science And Engineering,BC,2025,97.5,8775,8776,61425,61432,data.txt
+1510,Computer Science And Engineering,BCM,2025,107.5,8777,8778,61439,61446,data.txt
+1510,Computer Science And Engineering,MBC,2025,126.5,8779,8780,61453,61460,data.txt
+1510,Computer Science And Engineering,OC,2025,140.0,8781,8782,61467,61474,data.txt
+1510,Computer Science And Engineering,SC,2025,89.0,8783,8784,61481,61488,data.txt
+1510,Electrical And Electronics Engineering,MBC,2025,99.0,8785,8786,61495,61502,data.txt
+1510,Electrical And Electronics Engineering,OC,2025,110.5,8787,8788,61509,61516,data.txt
+1510,Electrical And Electronics Engineering,SC,2025,80.0,8789,8790,61523,61530,data.txt
+1510,Electronics And Communication Engineering,BC,2025,94.5,8791,8792,61537,61544,data.txt
+1510,Electronics And Communication Engineering,BCM,2025,105.0,8793,8794,61551,61558,data.txt
+1510,Electronics And Communication Engineering,MBC,2025,118.5,8795,8796,61565,61572,data.txt
+1510,Electronics And Communication Engineering,OC,2025,130.5,8797,8798,61579,61586,data.txt
+1510,Electronics And Communication Engineering,SC,2025,100.5,8799,8800,61593,61600,data.txt
+1510,Information Technology,BC,2025,107.5,8801,8802,61607,61614,data.txt
+1510,Information Technology,BCM,2025,129.5,8803,8804,61621,61628,data.txt
+1510,Information Technology,MBC,2025,124.0,8805,8806,61635,61642,data.txt
+1510,Information Technology,OC,2025,139.5,8807,8808,61649,61656,data.txt
+1510,Information Technology,SC,2025,91.5,8809,8810,61663,61670,data.txt
+1510,Mechanical Engineering,BC,2025,101.0,8811,8812,61677,61684,data.txt
+1510,Mechanical Engineering,MBC,2025,96.0,8813,8814,61691,61698,data.txt
+1510,Mechanical Engineering,OC,2025,105.0,8815,8816,61705,61712,data.txt
+1510,Mechanical Engineering,SC,2025,101.5,8817,8818,61719,61726,data.txt
+1511,Civil Engineering,OC,2025,95.5,9636,9637,67452,67459,data.txt
+1511,Computer Science And Engineering,OC,2025,107.0,9638,9639,67466,67473,data.txt
+1511,Electrical And Electronics Engineering,OC,2025,156.0,9640,9641,67480,67487,data.txt
+1511,Electronics And Communication Engineering,OC,2025,127.0,9642,9643,67494,67501,data.txt
+1512,Artificial Intelligence And Data Science,BC,2025,117.5,9895,9896,69265,69272,data.txt
+1512,Artificial Intelligence And Data Science,BCM,2025,136.5,9897,9898,69279,69286,data.txt
+1512,Artificial Intelligence And Data Science,MBC,2025,131.0,9899,9900,69293,69300,data.txt
+1512,Artificial Intelligence And Data Science,OC,2025,144.5,9901,9902,69307,69314,data.txt
+1512,Artificial Intelligence And Data Science,SC,2025,120.5,9903,9904,69321,69328,data.txt
+1512,Civil Engineering,OC,2025,87.5,9905,9906,69335,69342,data.txt
+1512,Computer Science And Engineering,BC,2025,132.0,9907,9908,69349,69356,data.txt
+1512,Computer Science And Engineering,BCM,2025,134.5,9909,9910,69363,69370,data.txt
+1512,Computer Science And Engineering,MBC,2025,135.0,9911,9912,69377,69384,data.txt
+1512,Computer Science And Engineering,OC,2025,152.5,9913,9914,69391,69398,data.txt
+1512,Computer Science And Engineering,SC,2025,125.5,9915,9916,69405,69412,data.txt
+1512,Computer Science And Engineering,ST,2025,145.0,9917,9918,69419,69426,data.txt
+1512,Computer Science And Engineering (Ai And Machine Learning),BC,2025,108.5,9919,9920,69433,69440,data.txt
+1512,Computer Science And Engineering (Ai And Machine Learning),BCM,2025,134.0,9921,9922,69447,69454,data.txt
+1512,Computer Science And Engineering (Ai And Machine Learning),MBC,2025,132.0,9923,9924,69461,69468,data.txt
+1512,Computer Science And Engineering (Ai And Machine Learning),OC,2025,139.0,9925,9926,69475,69482,data.txt
+1512,Computer Science And Engineering (Ai And Machine Learning),SC,2025,96.5,9927,9928,69489,69496,data.txt
+1512,Computer Science And Engineering (Cyber Security),BC,2025,114.0,9929,9930,69503,69510,data.txt
+1512,Computer Science And Engineering (Cyber Security),MBC,2025,130.5,9931,9932,69517,69524,data.txt
+1512,Computer Science And Engineering (Cyber Security),OC,2025,139.0,9933,9934,69531,69538,data.txt
+1512,Computer Science And Engineering (Cyber Security),SC,2025,108.0,9935,9936,69545,69552,data.txt
+1512,Electrical And Electronics Engineering,BC,2025,103.5,9937,9938,69559,69566,data.txt
+1512,Electrical And Electronics Engineering,BCM,2025,115.5,9939,9940,69573,69580,data.txt
+1512,Electrical And Electronics Engineering,MBC,2025,121.0,9941,9942,69587,69594,data.txt
+1512,Electrical And Electronics Engineering,OC,2025,129.5,9943,9944,69601,69608,data.txt
+1512,Electrical And Electronics Engineering,SC,2025,104.0,9945,9946,69615,69622,data.txt
+1512,Electronics And Communication Engineering,BC,2025,120.5,9947,9948,69629,69636,data.txt
+1512,Electronics And Communication Engineering,BCM,2025,138.5,9949,9950,69643,69650,data.txt
+1512,Electronics And Communication Engineering,MBC,2025,131.0,9951,9952,69657,69664,data.txt
+1512,Electronics And Communication Engineering,OC,2025,154.5,9953,9954,69671,69678,data.txt
+1512,Electronics And Communication Engineering,SC,2025,121.0,9955,9956,69685,69692,data.txt
+1512,Information Technology,BC,2025,128.5,9957,9958,69699,69706,data.txt
+1512,Information Technology,BCM,2025,137.0,9959,9960,69713,69720,data.txt
+1512,Information Technology,MBC,2025,133.0,9961,9962,69727,69734,data.txt
+1512,Information Technology,OC,2025,152.0,9963,9964,69741,69748,data.txt
+1512,Information Technology,SC,2025,100.5,9965,9966,69755,69762,data.txt
+1512,Mechanical Engineering,BC,2025,87.5,9967,9968,69769,69776,data.txt
+1512,Mechanical Engineering,MBC,2025,96.5,9969,9970,69783,69790,data.txt
+1512,Mechanical Engineering,OC,2025,116.0,9971,9972,69797,69804,data.txt
+2627,Artificial Intelligence And Data Science,BC,2025,118.5,10287,10288,72009,72016,data.txt
+2627,Artificial Intelligence And Data Science,MBC,2025,105.5,10289,10290,72023,72030,data.txt
+2627,Artificial Intelligence And Data Science,OC,2025,124.5,10291,10292,72037,72044,data.txt
+2627,Artificial Intelligence And Data Science,SC,2025,101.5,10293,10294,72051,72058,data.txt
+2627,Artificial Intelligence And Data Science,SCA,2025,120.0,10295,10296,72065,72072,data.txt
+2627,Bio Medical Engineering,BC,2025,86.0,10297,10298,72079,72086,data.txt
+2627,Bio Medical Engineering,MBC,2025,95.0,10299,10300,72093,72100,data.txt
+2627,Bio Medical Engineering,OC,2025,120.5,10301,10302,72107,72114,data.txt
+2627,Bio Medical Engineering,SC,2025,99.5,10303,10304,72121,72128,data.txt
+2627,Bio Medical Engineering,SCA,2025,87.0,10305,10306,72135,72142,data.txt
+2627,Bio Technology,BC,2025,86.0,10307,10308,72149,72156,data.txt
+2627,Bio Technology,MBC,2025,86.0,10309,10310,72163,72170,data.txt
+2627,Bio Technology,OC,2025,107.0,10311,10312,72177,72184,data.txt
+2627,Bio Technology,SC,2025,88.5,10313,10314,72191,72198,data.txt
+2627,Bio Technology,SCA,2025,105.0,10315,10316,72205,72212,data.txt
+2627,Civil Engineering,BC,2025,99.0,10317,10318,72219,72226,data.txt
+2627,Civil Engineering,MBC,2025,87.0,10319,10320,72233,72240,data.txt
+2627,Civil Engineering,OC,2025,118.5,10321,10322,72247,72254,data.txt
+2627,Civil Engineering,SC,2025,97.5,10323,10324,72261,72268,data.txt
+2627,Civil Engineering,SCA,2025,104.5,10325,10326,72275,72282,data.txt
+2627,Computer Science And Engineering,BC,2025,102.5,10327,10328,72289,72296,data.txt
+2627,Computer Science And Engineering,BCM,2025,123.0,10329,10330,72303,72310,data.txt
+2627,Computer Science And Engineering,MBC,2025,93.5,10331,10332,72317,72324,data.txt
+2627,Computer Science And Engineering,OC,2025,133.5,10333,10334,72331,72338,data.txt
+2627,Computer Science And Engineering,SC,2025,83.5,10335,10336,72345,72352,data.txt
+2627,Computer Science And Engineering,SCA,2025,116.5,10337,10338,72359,72366,data.txt
+2627,Electrical And Electronics Engineering,BC,2025,86.5,10339,10340,72373,72380,data.txt
+2627,Electrical And Electronics Engineering,MBC,2025,85.5,10341,10342,72387,72394,data.txt
+2627,Electrical And Electronics Engineering,OC,2025,111.5,10343,10344,72401,72408,data.txt
+2627,Electrical And Electronics Engineering,SC,2025,82.5,10345,10346,72415,72422,data.txt
+2627,Electrical And Electronics Engineering,SCA,2025,102.5,10347,10348,72429,72436,data.txt
+2627,Electronics And Communication Engineering,BC,2025,98.5,10349,10350,72443,72450,data.txt
+2627,Electronics And Communication Engineering,BCM,2025,97.0,10351,10352,72457,72464,data.txt
+2627,Electronics And Communication Engineering,MBC,2025,90.0,10353,10354,72471,72478,data.txt
+2627,Electronics And Communication Engineering,OC,2025,125.5,10355,10356,72485,72492,data.txt
+2627,Electronics And Communication Engineering,SC,2025,96.5,10357,10358,72499,72506,data.txt
+2627,Electronics And Communication Engineering,SCA,2025,98.0,10359,10360,72513,72520,data.txt
+2627,Information Technology,BC,2025,90.5,10361,10362,72527,72534,data.txt
+2627,Information Technology,MBC,2025,94.0,10363,10364,72541,72548,data.txt
+2627,Information Technology,OC,2025,121.5,10365,10366,72555,72562,data.txt
+2627,Information Technology,SC,2025,100.5,10367,10368,72569,72576,data.txt
+2627,Mechanical Engineering,BC,2025,109.0,10369,10370,72583,72590,data.txt
+2627,Mechanical Engineering,MBC,2025,80.5,10371,10372,72597,72604,data.txt
+2627,Mechanical Engineering,OC,2025,112.0,10373,10374,72611,72618,data.txt
+2627,Mechanical Engineering,SC,2025,95.0,10375,10376,72625,72632,data.txt
+2627,Mechanical Engineering,SCA,2025,108.5,10377,10378,72639,72646,data.txt
+2627,Mechanical Engineering,ST,2025,82.5,10379,10380,72653,72660,data.txt
+1513,Artificial Intelligence And Data Science,BC,2025,105.0,11089,11090,77623,77630,data.txt
+1513,Artificial Intelligence And Data Science,BCM,2025,120.0,11091,11092,77637,77644,data.txt
+1513,Artificial Intelligence And Data Science,MBC,2025,110.0,11093,11094,77651,77658,data.txt
+1513,Artificial Intelligence And Data Science,OC,2025,133.0,11095,11096,77665,77672,data.txt
+1513,Artificial Intelligence And Data Science,SC,2025,100.0,11097,11098,77679,77686,data.txt
+1513,Artificial Intelligence And Data Science,SCA,2025,102.0,11099,11100,77693,77700,data.txt
+1513,Computer Science And Bussiness System,BC,2025,93.0,11101,11102,77707,77714,data.txt
+1513,Computer Science And Bussiness System,MBC,2025,97.5,11103,11104,77721,77728,data.txt
+1513,Computer Science And Bussiness System,OC,2025,106.0,11105,11106,77735,77742,data.txt
+1513,Computer Science And Engineering,BC,2025,109.5,11107,11108,77749,77756,data.txt
+1513,Computer Science And Engineering,MBC,2025,112.5,11109,11110,77763,77770,data.txt
+1513,Computer Science And Engineering,OC,2025,144.0,11111,11112,77777,77784,data.txt
+1513,Computer Science And Engineering,SC,2025,86.0,11113,11114,77791,77798,data.txt
+1513,Electronics And Communication Engineering,BC,2025,91.0,11115,11116,77805,77812,data.txt
+1513,Electronics And Communication Engineering,MBC,2025,90.0,11117,11118,77819,77826,data.txt
+1513,Electronics And Communication Engineering,OC,2025,123.0,11119,11120,77833,77840,data.txt
+1513,Information Technology,BC,2025,104.5,11121,11122,77847,77854,data.txt
+1513,Information Technology,MBC,2025,81.5,11123,11124,77861,77868,data.txt
+1513,Information Technology,OC,2025,133.0,11125,11126,77875,77882,data.txt
+1513,Information Technology,SC,2025,131.0,11127,11128,77889,77896,data.txt
+2625,Agriculture Engineering,BC,2025,97.0,13052,13053,91364,91371,data.txt
+2625,Agriculture Engineering,MBC,2025,107.0,13054,13055,91378,91385,data.txt
+2625,Agriculture Engineering,OC,2025,118.5,13056,13057,91392,91399,data.txt
+2625,Agriculture Engineering,SC,2025,104.5,13058,13059,91406,91413,data.txt
+2625,Artificial Intelligence And Data Science,BC,2025,94.5,13060,13061,91420,91427,data.txt
+2625,Artificial Intelligence And Data Science,BCM,2025,111.0,13062,13063,91434,91441,data.txt
+2625,Artificial Intelligence And Data Science,MBC,2025,140.5,13064,13065,91448,91455,data.txt
+2625,Artificial Intelligence And Data Science,OC,2025,144.0,13066,13067,91462,91469,data.txt
+2625,Artificial Intelligence And Data Science,SC,2025,123.0,13068,13069,91476,91483,data.txt
+2625,Artificial Intelligence And Data Science,SCA,2025,95.0,13070,13071,91490,91497,data.txt
+2625,Bio Medical Engineering,BC,2025,120.0,13072,13073,91504,91511,data.txt
+2625,Bio Medical Engineering,BCM,2025,105.0,13074,13075,91518,91525,data.txt
+2625,Bio Medical Engineering,MBC,2025,130.5,13076,13077,91532,91539,data.txt
+2625,Bio Medical Engineering,OC,2025,141.5,13078,13079,91546,91553,data.txt
+2625,Bio Medical Engineering,SC,2025,113.5,13080,13081,91560,91567,data.txt
+2625,Bio Medical Engineering,SCA,2025,129.0,13082,13083,91574,91581,data.txt
+2625,Chemical Engineering,BC,2025,108.5,13084,13085,91588,91595,data.txt
+2625,Chemical Engineering,MBC,2025,113.5,13086,13087,91602,91609,data.txt
+2625,Chemical Engineering,OC,2025,140.5,13088,13089,91616,91623,data.txt
+2625,Chemical Engineering,SC,2025,94.5,13090,13091,91630,91637,data.txt
+2625,Civil Engineering,MBC,2025,119.0,13092,13093,91644,91651,data.txt
+2625,Civil Engineering,OC,2025,135.0,13094,13095,91658,91665,data.txt
+2625,Civil Engineering,SC,2025,105.0,13096,13097,91672,91679,data.txt
+2625,Computer Science And Engineering,BC,2025,87.5,13098,13099,91686,91693,data.txt
+2625,Computer Science And Engineering,BCM,2025,104.5,13100,13101,91700,91707,data.txt
+2625,Computer Science And Engineering,MBC,2025,126.5,13102,13103,91714,91721,data.txt
+2625,Computer Science And Engineering,OC,2025,137.5,13104,13105,91728,91735,data.txt
+2625,Computer Science And Engineering,SC,2025,88.0,13106,13107,91742,91749,data.txt
+2625,Computer Science And Engineering,SCA,2025,118.5,13108,13109,91756,91763,data.txt
+2625,Computer Science And Engineering,ST,2025,111.5,13110,13111,91770,91777,data.txt
+2625,Electrical And Electronics Engineering,BC,2025,97.5,13112,13113,91784,91791,data.txt
+2625,Electrical And Electronics Engineering,BCM,2025,121.5,13114,13115,91798,91805,data.txt
+2625,Electrical And Electronics Engineering,MBC,2025,121.5,13116,13117,91812,91819,data.txt
+2625,Electrical And Electronics Engineering,OC,2025,133.5,13118,13119,91826,91833,data.txt
+2625,Electrical And Electronics Engineering,SC,2025,121.5,13120,13121,91840,91847,data.txt
+2625,Electrical And Electronics Engineering,ST,2025,104.0,13122,13123,91854,91861,data.txt
+2625,Electronics And Communication Engineering,BC,2025,121.0,13124,13125,91868,91875,data.txt
+2625,Electronics And Communication Engineering,MBC,2025,138.0,13126,13127,91882,91889,data.txt
+2625,Electronics And Communication Engineering,OC,2025,144.5,13128,13129,91896,91903,data.txt
+2625,Electronics And Communication Engineering,SC,2025,107.5,13130,13131,91910,91917,data.txt
+2625,Information Technology,BC,2025,91.0,13132,13133,91924,91931,data.txt
+2625,Information Technology,MBC,2025,125.0,13134,13135,91938,91945,data.txt
+2625,Information Technology,OC,2025,136.0,13136,13137,91952,91959,data.txt
+2625,Information Technology,SC,2025,85.0,13138,13139,91966,91973,data.txt
+2625,Information Technology,SCA,2025,123.5,13140,13141,91980,91987,data.txt
+2625,Information Technology,ST,2025,108.0,13142,13143,91994,92001,data.txt
+2625,Mechanical Engineering,BC,2025,99.5,13144,13145,92008,92015,data.txt
+2625,Mechanical Engineering,MBC,2025,107.0,13146,13147,92022,92029,data.txt
+2625,Mechanical Engineering,OC,2025,119.0,13148,13149,92036,92043,data.txt
+2625,Mechanical Engineering,SC,2025,91.0,13150,13151,92050,92057,data.txt
+2625,Mechanical Engineering,SCA,2025,105.0,13152,13153,92064,92071,data.txt
+1517,Agricultural Engineering,OC,2025,111.0,13279,13280,92953,92960,data.txt
+1517,Artificial Intelligence And Data Science,BC,2025,110.0,13281,13282,92967,92974,data.txt
+1517,Artificial Intelligence And Data Science,MBC,2025,127.5,13283,13284,92981,92988,data.txt
+1517,Artificial Intelligence And Data Science,OC,2025,140.0,13285,13286,92995,93002,data.txt
+1517,Artificial Intelligence And Data Science,SC,2025,119.0,13287,13288,93009,93016,data.txt
+1517,Artificial Intelligence And Data Science,SCA,2025,94.5,13289,13290,93023,93030,data.txt
+1517,Civil Engineering,OC,2025,85.0,13291,13292,93037,93044,data.txt
+1517,Computer Science And Engineering,BC,2025,94.5,13293,13294,93051,93058,data.txt
+1517,Computer Science And Engineering,BCM,2025,87.0,13295,13296,93065,93072,data.txt
+1517,Computer Science And Engineering,MBC,2025,91.0,13297,13298,93079,93086,data.txt
+1517,Computer Science And Engineering,OC,2025,115.5,13299,13300,93093,93100,data.txt
+1517,Computer Science And Engineering,SC,2025,85.0,13301,13302,93107,93114,data.txt
+1517,Electrical And Electronics Engineering,OC,2025,127.5,13303,13304,93121,93128,data.txt
+1517,Electronics And Communication Engineering,MBC,2025,94.0,13305,13306,93135,93142,data.txt
+1517,Electronics And Communication Engineering,OC,2025,111.5,13307,13308,93149,93156,data.txt
+1517,Electronics And Communication Engineering,SC,2025,92.5,13309,13310,93163,93170,data.txt
+1517,Information Technology,BC,2025,111.5,13311,13312,93177,93184,data.txt
+1517,Information Technology,BCM,2025,126.0,13313,13314,93191,93198,data.txt
+1517,Information Technology,MBC,2025,112.0,13315,13316,93205,93212,data.txt
+1517,Information Technology,OC,2025,134.5,13317,13318,93219,93226,data.txt
+1517,Information Technology,SC,2025,118.5,13319,13320,93233,93240,data.txt
+1517,Mechanical Engineering,OC,2025,92.0,13321,13322,93247,93254,data.txt
+1518,Civil Engineering,OC,2025,88.5,13323,13324,93261,93268,data.txt
+1518,Computer Science And Engineering,BC,2025,103.5,13325,13326,93275,93282,data.txt
+1518,Computer Science And Engineering,MBC,2025,101.0,13327,13328,93289,93296,data.txt
+1518,Computer Science And Engineering,OC,2025,119.0,13329,13330,93303,93310,data.txt
+1518,Computer Science And Engineering,SC,2025,94.0,13331,13332,93317,93324,data.txt
+1518,Computer Science And Engineering,SCA,2025,118.5,13333,13334,93331,93338,data.txt
+1518,Computer Science And Engineering (Artificial Intelligence And Machine Learning),BC,2025,92.0,13335,13336,93345,93352,data.txt
+1518,Computer Science And Engineering (Artificial Intelligence And Machine Learning),MBC,2025,99.0,13337,13338,93359,93366,data.txt
+1518,Computer Science And Engineering (Artificial Intelligence And Machine Learning),OC,2025,115.0,13339,13340,93373,93380,data.txt
+1518,Computer Science And Engineering (Artificial Intelligence And Machine Learning),SC,2025,103.0,13341,13342,93387,93394,data.txt
+1518,Electrical And Electronics Engineering,MBC,2025,86.5,13343,13344,93401,93408,data.txt
+1518,Electrical And Electronics Engineering,OC,2025,95.0,13345,13346,93415,93422,data.txt
+1518,Electrical And Electronics Engineering,SC,2025,89.5,13347,13348,93429,93436,data.txt
+1518,Electronics And Communication Engineering,BC,2025,104.0,13349,13350,93443,93450,data.txt
+1518,Electronics And Communication Engineering,BCM,2025,95.5,13351,13352,93457,93464,data.txt
+1518,Electronics And Communication Engineering,MBC,2025,88.5,13353,13354,93471,93478,data.txt
+1518,Electronics And Communication Engineering,OC,2025,118.5,13355,13356,93485,93492,data.txt
+1518,Electronics And Communication Engineering,SC,2025,89.5,13357,13358,93499,93506,data.txt
+1518,Information Technology,BC,2025,95.0,13359,13360,93513,93520,data.txt
+1518,Information Technology,BCM,2025,120.5,13361,13362,93527,93534,data.txt
+1518,Information Technology,MBC,2025,109.0,13363,13364,93541,93548,data.txt
+1518,Information Technology,OC,2025,124.5,13365,13366,93555,93562,data.txt
+1518,Information Technology,SC,2025,106.5,13367,13368,93569,93576,data.txt
+1518,Information Technology,SCA,2025,92.0,13369,13370,93583,93590,data.txt
+1518,Mechanical Engineering,OC,2025,93.5,13371,13372,93597,93604,data.txt
+2622,Artificial Intelligence And Data Science,BC,2025,159.0,14324,14325,100268,100275,data.txt
+2622,Artificial Intelligence And Data Science,BCM,2025,157.0,14326,14327,100282,100289,data.txt
+2622,Artificial Intelligence And Data Science,MBC,2025,152.0,14328,14329,100296,100303,data.txt
+2622,Artificial Intelligence And Data Science,OC,2025,166.5,14330,14331,100310,100317,data.txt
+2622,Artificial Intelligence And Data Science,SC,2025,105.0,14332,14333,100324,100331,data.txt
+2622,Artificial Intelligence And Data Science,SCA,2025,115.5,14334,14335,100338,100345,data.txt
+2622,Artificial Intelligence And Data Science,ST,2025,145.0,14336,14337,100352,100359,data.txt
+2622,Bio Medical Engineering,BC,2025,144.0,14338,14339,100366,100373,data.txt
+2622,Bio Medical Engineering,BCM,2025,134.5,14340,14341,100380,100387,data.txt
+2622,Bio Medical Engineering,MBC,2025,137.5,14342,14343,100394,100401,data.txt
+2622,Bio Medical Engineering,OC,2025,151.0,14344,14345,100408,100415,data.txt
+2622,Bio Medical Engineering,SC,2025,116.0,14346,14347,100422,100429,data.txt
+2622,Bio Medical Engineering,SCA,2025,113.5,14348,14349,100436,100443,data.txt
+2622,Bio Technology,BC,2025,144.0,14350,14351,100450,100457,data.txt
+2622,Bio Technology,BCM,2025,115.0,14352,14353,100464,100471,data.txt
+2622,Bio Technology,MBC,2025,138.5,14354,14355,100478,100485,data.txt
+2622,Bio Technology,OC,2025,160.5,14356,14357,100492,100499,data.txt
+2622,Bio Technology,SC,2025,134.5,14358,14359,100506,100513,data.txt
+2622,Chemical Engineering,BC,2025,147.0,14360,14361,100520,100527,data.txt
+2622,Chemical Engineering,BCM,2025,137.5,14362,14363,100534,100541,data.txt
+2622,Chemical Engineering,MBC,2025,139.5,14364,14365,100548,100555,data.txt
+2622,Chemical Engineering,OC,2025,157.0,14366,14367,100562,100569,data.txt
+2622,Chemical Engineering,SC,2025,125.5,14368,14369,100576,100583,data.txt
+2622,Chemical Engineering,SCA,2025,111.0,14370,14371,100590,100597,data.txt
+2622,Civil Engineering,BC,2025,137.5,14372,14373,100604,100611,data.txt
+2622,Civil Engineering,MBC,2025,140.0,14374,14375,100618,100625,data.txt
+2622,Civil Engineering,OC,2025,144.5,14376,14377,100632,100639,data.txt
+2622,Civil Engineering,SC,2025,120.0,14378,14379,100646,100653,data.txt
+2622,Computer And Communication Engineering,BC,2025,158.0,14380,14381,100660,100667,data.txt
+2622,Computer And Communication Engineering,BCM,2025,136.5,14382,14383,100674,100681,data.txt
+2622,Computer And Communication Engineering,MBC,2025,146.5,14384,14385,100688,100695,data.txt
+2622,Computer And Communication Engineering,OC,2025,165.0,14386,14387,100702,100709,data.txt
+2622,Computer And Communication Engineering,SC,2025,121.0,14388,14389,100716,100723,data.txt
+2622,Computer And Communication Engineering,SCA,2025,121.5,14390,14391,100730,100737,data.txt
+2622,Computer Science And Bussiness System,BC,2025,157.0,14392,14393,100744,100751,data.txt
+2622,Computer Science And Bussiness System,BCM,2025,157.0,14394,14395,100758,100765,data.txt
+2622,Computer Science And Bussiness System,MBC,2025,148.0,14396,14397,100772,100779,data.txt
+2622,Computer Science And Bussiness System,OC,2025,161.5,14398,14399,100786,100793,data.txt
+2622,Computer Science And Bussiness System,SC,2025,106.0,14400,14401,100800,100807,data.txt
+2622,Computer Science And Bussiness System,SCA,2025,139.5,14402,14403,100814,100821,data.txt
+2622,Computer Science And Engineering,BC,2025,173.0,14404,14405,100828,100835,data.txt
+2622,Computer Science And Engineering,BCM,2025,166.5,14406,14407,100842,100849,data.txt
+2622,Computer Science And Engineering,MBC,2025,162.5,14408,14409,100856,100863,data.txt
+2622,Computer Science And Engineering,OC,2025,179.0,14410,14411,100870,100877,data.txt
+2622,Computer Science And Engineering,SC,2025,118.5,14412,14413,100884,100891,data.txt
+2622,Computer Science And Engineering,SCA,2025,127.5,14414,14415,100898,100905,data.txt
+2622,Computer Science And Engineering (Artificial Intelligence And Machine Learning),BC,2025,163.0,14416,14417,100912,100919,data.txt
+2622,Computer Science And Engineering (Artificial Intelligence And Machine Learning),BCM,2025,144.5,14418,14419,100926,100933,data.txt
+2622,Computer Science And Engineering (Artificial Intelligence And Machine Learning),MBC,2025,149.5,14420,14421,100940,100947,data.txt
+2622,Computer Science And Engineering (Artificial Intelligence And Machine Learning),OC,2025,171.0,14422,14423,100954,100961,data.txt
+2622,Computer Science And Engineering (Artificial Intelligence And Machine Learning),SC,2025,107.5,14424,14425,100968,100975,data.txt
+2622,Computer Science And Engineering (Artificial Intelligence And Machine Learning),SCA,2025,111.0,14426,14427,100982,100989,data.txt
+2622,Computer Science And Engineering (Artificial Intelligence And Machine Learning),ST,2025,133.0,14428,14429,100996,101003,data.txt
+2622,Electrical And Electronics Engineering,BC,2025,154.5,14430,14431,101010,101017,data.txt
+2622,Electrical And Electronics Engineering,BCM,2025,167.0,14432,14433,101024,101031,data.txt
+2622,Electrical And Electronics Engineering,MBC,2025,142.5,14434,14435,101038,101045,data.txt
+2622,Electrical And Electronics Engineering,OC,2025,161.5,14436,14437,101052,101059,data.txt
+2622,Electrical And Electronics Engineering,SC,2025,105.0,14438,14439,101066,101073,data.txt
+2622,Electrical And Electronics Engineering,SCA,2025,130.0,14440,14441,101080,101087,data.txt
+2622,Electronics And Communication Engineering,BC,2025,162.0,14442,14443,101094,101101,data.txt
+2622,Electronics And Communication Engineering,BCM,2025,145.0,14444,14445,101108,101115,data.txt
+2622,Electronics And Communication Engineering,MBC,2025,149.0,14446,14447,101122,101129,data.txt
+2622,Electronics And Communication Engineering,OC,2025,172.5,14448,14449,101136,101143,data.txt
+2622,Electronics And Communication Engineering,SC,2025,104.5,14450,14451,101150,101157,data.txt
+2622,Electronics And Communication Engineering,SCA,2025,128.5,14452,14453,101164,101171,data.txt
+2622,Electronics And Communication Engineering,ST,2025,118.0,14454,14455,101178,101185,data.txt
+2622,Information Technology,BC,2025,166.0,14456,14457,101192,101199,data.txt
+2622,Information Technology,BCM,2025,156.5,14458,14459,101206,101213,data.txt
+2622,Information Technology,MBC,2025,156.5,14460,14461,101220,101227,data.txt
+2622,Information Technology,OC,2025,173.5,14462,14463,101234,101241,data.txt
+2622,Information Technology,SC,2025,106.0,14464,14465,101248,101255,data.txt
+2622,Information Technology,SCA,2025,107.5,14466,14467,101262,101269,data.txt
+2622,Information Technology,ST,2025,99.5,14468,14469,101276,101283,data.txt
+2622,Mechanical Engineering,BC,2025,143.5,14470,14471,101290,101297,data.txt
+2622,Mechanical Engineering,BCM,2025,117.5,14472,14473,101304,101311,data.txt
+2622,Mechanical Engineering,MBC,2025,143.0,14474,14475,101318,101325,data.txt
+2622,Mechanical Engineering,OC,2025,152.0,14476,14477,101332,101339,data.txt
+2622,Mechanical Engineering,SC,2025,108.0,14478,14479,101346,101353,data.txt
+2622,Mechanical Engineering,SCA,2025,150.0,14480,14481,101360,101367,data.txt
+2633,Artificial Intelligence And Data Science,OC,2025,102.0,14900,14901,104300,104307,data.txt
+2633,Computer Science And Engineering,OC,2025,95.0,14902,14903,104314,104321,data.txt
+2633,Electronics And Communication Engineering,OC,2025,103.5,14904,14905,104328,104335,data.txt
+2620,Computer Science And Engineering,BC,2025,136.5,14943,14944,104601,104608,data.txt
+2620,Computer Science And Engineering,BCM,2025,139.5,14945,14946,104615,104622,data.txt
+2620,Computer Science And Engineering,MBC,2025,142.0,14947,14948,104629,104636,data.txt
+2620,Computer Science And Engineering,OC,2025,163.5,14949,14950,104643,104650,data.txt
+2620,Computer Science And Engineering,SC,2025,98.5,14951,14952,104657,104664,data.txt
+2620,Computer Science And Engineering,SCA,2025,127.0,14953,14954,104671,104678,data.txt
+2620,Electrical And Electronics Engineering,BC,2025,123.5,14962,14963,104734,104741,data.txt
+2620,Electrical And Electronics Engineering,BCM,2025,126.0,14964,14965,104748,104755,data.txt
+2620,Electrical And Electronics Engineering,MBC,2025,130.0,14966,14967,104762,104769,data.txt
+2620,Electrical And Electronics Engineering,OC,2025,140.5,14968,14969,104776,104783,data.txt
+2620,Electrical And Electronics Engineering,SC,2025,114.0,14970,14971,104790,104797,data.txt
+2620,Electrical And Electronics Engineering,SCA,2025,137.0,14972,14973,104804,104811,data.txt
+2620,Electronics And Communication Engineering,BC,2025,127.0,14974,14975,104818,104825,data.txt
+2620,Electronics And Communication Engineering,BCM,2025,136.5,14976,14977,104832,104839,data.txt
+2620,Electronics And Communication Engineering,MBC,2025,139.5,14978,14979,104846,104853,data.txt
+2620,Electronics And Communication Engineering,OC,2025,154.0,14980,14981,104860,104867,data.txt
+2620,Electronics And Communication Engineering,SC,2025,120.5,14982,14983,104874,104881,data.txt
+2620,Electronics And Communication Engineering,SCA,2025,136.0,14984,14985,104888,104895,data.txt
+2620,Electronics And Communication Engineering,ST,2025,119.5,14986,14987,104902,104909,data.txt
+2620,Information Technology,BC,2025,134.5,14988,14989,104916,104923,data.txt
+2620,Information Technology,BCM,2025,134.5,14990,14991,104930,104937,data.txt
+2620,Information Technology,MBC,2025,142.5,14992,14993,104944,104951,data.txt
+2620,Information Technology,OC,2025,159.5,14994,14995,104958,104965,data.txt
+2620,Information Technology,SC,2025,98.5,14996,14997,104972,104979,data.txt
+2620,Information Technology,SCA,2025,118.0,14998,14999,104986,104993,data.txt
