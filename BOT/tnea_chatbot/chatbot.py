@@ -5131,6 +5131,38 @@ def process_message(
             assistant_message,
         ]
 
+    def _answer_via_rag() -> Tuple[str, List[Dict]]:
+        try:
+            from knowledge_service import RAGKnowledgeService
+
+            rag_service = RAGKnowledgeService()
+            rag_response = rag_service.answer_response(
+                query=user_message,
+                context={"chat_history": chat_history},
+            )
+            evidence = [
+                {
+                    "document_id": c.document_id,
+                    "document_title": c.document_title,
+                    "publisher": c.publisher,
+                    "admission_year": c.admission_year,
+                    "page_start": c.page_start,
+                    "page_end": c.page_end,
+                    "section_title": c.section_title,
+                    "source_url": c.source_url,
+                    "verification_status": c.verification_status,
+                    "active_status": c.active_status,
+                }
+                for c in rag_response.citations
+            ]
+            state["_last_rag_evidence"] = evidence
+            return done(rag_response.answer_markdown)
+        except Exception as exc:
+            return done(
+                "The TNEA document knowledge service is temporarily unavailable "
+                f"({type(exc).__name__}). Structured college recommendations remain available."
+            )
+
     text_l = user_message.lower().strip()
     intent = detect_intent(user_message)
 
@@ -5204,7 +5236,17 @@ def process_message(
         return done(followup.clarification or "Please clarify your previous reference.")
 
     explicit_year = extract_admission_year(user_message)
-    if explicit_year and explicit_year not in DATASET_ADMISSION_YEARS:
+    is_pure_rag_knowledge = routed.intent in {
+        "DOCUMENT_REQUIREMENT_QUERY",
+        "COUNSELLING_PROCEDURE_QUERY",
+        "GENERAL_TNEA_QUESTION",
+    } or (
+        routed.intent == "ELIGIBILITY_QUERY"
+        and not re.search(r"\b(?:can\s+i\s+get|cutoff|college|colleges)\b", text_l)
+        and not extract_target_college_query(user_message)
+        and not extract_college_code(user_message)
+    )
+    if explicit_year and explicit_year not in DATASET_ADMISSION_YEARS and not is_pure_rag_knowledge:
         years = ", ".join(DATASET_ADMISSION_YEARS) or "none"
         return done(
             f"The local cutoff dataset contains {years} data only. "
@@ -5724,6 +5766,19 @@ def process_message(
         else:
             return done(format_unsupported_info_response(unsupported_topics, combined_mode=False))
 
+    rag_intents = {
+        "ELIGIBILITY_QUERY",
+        "COUNSELLING_PROCEDURE_QUERY",
+        "DOCUMENT_REQUIREMENT_QUERY",
+        "GENERAL_TNEA_QUESTION",
+        "FOLLOW_UP_QUERY",
+    }
+    is_rag_policy_query = (
+        routed.intent in rag_intents
+        and not _is_branch_comparison_question(user_message)
+        and not is_academic_comparison
+    )
+
     is_recommendation_question = any(re.search(p, text_l) for p in _REC_PATTERNS)
     if (
         intent in {"general", "knowledge"}
@@ -5737,6 +5792,8 @@ def process_message(
         and not extract_unsupported_branch_request(user_message)
         and not extract_ambiguous_branch_request(user_message)
     ):
+        if is_rag_policy_query:
+            return _answer_via_rag()
         return done(
             ask_openrouter(
                 user_message,
@@ -6275,8 +6332,10 @@ def process_message(
     )
     has_gen = is_general_question(user_message)
 
-    # Pure general question → OpenRouter
+    # Pure general question → RAG for TNEA policy/docs/procedures, else OpenRouter
     if has_gen and not has_rec and not newly_set and intent not in ("college_lookup", "compare", "explain"):
+        if is_rag_policy_query:
+            return _answer_via_rag()
         response = ask_openrouter(
             user_message, state,
             "The user is asking a general TNEA knowledge / educational / career question. "
@@ -6386,44 +6445,8 @@ def process_message(
         return done(resp)
 
     # ── GROUNDED RAG FALLBACK / GENERAL TNEA KNOWLEDGE ──────────────
-    rag_intents = {
-        "ELIGIBILITY_QUERY",
-        "COUNSELLING_PROCEDURE_QUERY",
-        "DOCUMENT_REQUIREMENT_QUERY",
-        "GENERAL_TNEA_QUESTION",
-        "FOLLOW_UP_QUERY",
-    }
     if routed.intent in rag_intents:
-        try:
-            from knowledge_service import RAGKnowledgeService
-
-            rag_service = RAGKnowledgeService()
-            rag_response = rag_service.answer_response(
-                query=user_message,
-                context={"chat_history": chat_history},
-            )
-            evidence = [
-                {
-                    "document_id": c.document_id,
-                    "document_title": c.document_title,
-                    "publisher": c.publisher,
-                    "admission_year": c.admission_year,
-                    "page_start": c.page_start,
-                    "page_end": c.page_end,
-                    "section_title": c.section_title,
-                    "source_url": c.source_url,
-                    "verification_status": c.verification_status,
-                    "active_status": c.active_status,
-                }
-                for c in rag_response.citations
-            ]
-            state["_last_rag_evidence"] = evidence
-            return done(rag_response.answer_markdown)
-        except Exception as exc:
-            return done(
-                "The TNEA document knowledge service is temporarily unavailable "
-                f"({type(exc).__name__}). Structured college recommendations remain available."
-            )
+        return _answer_via_rag()
 
     # ── FALLBACK → OPENROUTER ────────────────────────────────────
     response = ask_openrouter(

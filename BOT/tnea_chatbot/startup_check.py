@@ -83,7 +83,9 @@ def ensure_persistent_indexes(config=None, pipeline=None) -> Dict[str, object]:
         finally:
             lexical_store.close()
 
-        if vector_count > 0 and lexical_count > 0:
+        manifest = cfg.knowledge_base_dir / "source_manifest.csv"
+        init_marker = cfg.ingestion_state_path.with_suffix(".complete")
+        if vector_count > 0 and lexical_count > 0 and (init_marker.exists() or not manifest.exists()):
             return {
                 "rag_ready": True,
                 "action": "REUSED",
@@ -91,7 +93,23 @@ def ensure_persistent_indexes(config=None, pipeline=None) -> Dict[str, object]:
                 "lexical_count": lexical_count,
             }
 
-        manifest = cfg.knowledge_base_dir / "source_manifest.csv"
+        if vector_count > 0 and lexical_count > 0 and cfg.ingestion_state_path.exists():
+            try:
+                from rag.ingestion import load_manifest
+
+                state_data = json.loads(cfg.ingestion_state_path.read_text(encoding="utf-8"))
+                manifest_ids = {r.document_id for r in load_manifest(manifest)}
+                if manifest_ids and manifest_ids.issubset(set(state_data.keys())):
+                    init_marker.write_text("ok", encoding="utf-8")
+                    return {
+                        "rag_ready": True,
+                        "action": "REUSED",
+                        "vector_count": vector_count,
+                        "lexical_count": lexical_count,
+                    }
+            except Exception:
+                pass
+
         if not manifest.exists():
             return {
                 "rag_ready": False,
@@ -105,9 +123,12 @@ def ensure_persistent_indexes(config=None, pipeline=None) -> Dict[str, object]:
                 from rag.ingestion import IngestionPipeline
 
                 pipeline = IngestionPipeline(cfg)
-            # One-sided corruption or a new disk mount requires rebuilding both
-            # stores even if ingestion state says the content was previously indexed.
-            results = pipeline.ingest_manifest(manifest_path=manifest, force=True)
+            # If both stores already have chunks (e.g. interrupted startup), resume
+            # incrementally without duplicating; if either store is empty, force rebuild both.
+            force_rebuild = (vector_count == 0 or lexical_count == 0)
+            if init_marker.exists():
+                init_marker.unlink(missing_ok=True)
+            results = pipeline.ingest_manifest(manifest_path=manifest, force=force_rebuild)
             vector_store = ChromaVectorStore(cfg)
             lexical_store = LexicalRetriever(cfg)
             try:
@@ -115,8 +136,11 @@ def ensure_persistent_indexes(config=None, pipeline=None) -> Dict[str, object]:
                 final_lexical_count = lexical_store.count()
             finally:
                 lexical_store.close()
+            rag_ok = final_vector_count > 0 and final_lexical_count > 0
+            if rag_ok:
+                init_marker.write_text("ok", encoding="utf-8")
             return {
-                "rag_ready": final_vector_count > 0 and final_lexical_count > 0,
+                "rag_ready": rag_ok,
                 "action": "INITIALIZED",
                 "vector_count": final_vector_count,
                 "lexical_count": final_lexical_count,

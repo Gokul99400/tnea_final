@@ -438,6 +438,7 @@ class IngestionPipeline:
                 "status": action,
                 "last_ingested_at": datetime.now(timezone.utc).isoformat(),
             }
+            self._save_state(state)
             hash_to_doc_id[actual_sha] = rec.document_id
 
             results.append(
