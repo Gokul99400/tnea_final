@@ -1,345 +1,375 @@
-# Saathi — TNEA Engineering College Counselling Chatbot
+# Saathi – AI-Powered TNEA Engineering College Counselling Assistant
 
-A chat assistant that helps Tamil Nadu students (TNEA — *Tamil Nadu Engineering Admissions*) shortlist engineering colleges from **real 2025 closing-cutoff data**. Type your cutoff (or your Maths / Physics / Chemistry marks), your community, and optionally a district or branch, and it returns **Reach / Good Chance / Safe** college lists.
+An intelligent counselling assistant designed to help students explore engineering college options through their TNEA cutoff marks, community, preferred branch and district.
 
-Built with **Python + Streamlit**, with an optional LLM (via **OpenRouter**) used *only* for general questions.
-
-> **Design rule:** the LLM never picks or ranks colleges. All filtering, ranking, tiering, comparison and cutoff maths is plain, deterministic Python over the local dataset. The app works for every data question even if no API key is configured.
+Saathi combines a dataset-driven college recommendation engine with conversational AI and Retrieval-Augmented Generation (RAG) to make engineering counselling information easier to access and understand.
 
 ---
 
-## Contents
+## About the Project
 
-1. [Features](#features)
-2. [Quick start](#quick-start)
-3. [Configuration](#configuration)
-4. [How to use it (example chats)](#how-to-use-it)
-5. [How it works](#how-it-works)
-6. [The recommendation logic](#the-recommendation-logic)
-7. [The dataset](#the-dataset)
-8. [Project layout](#project-layout)
-9. [Testing](#testing)
-10. [FAQ / Q&A](#faq--qa)
-11. [Known limitations](#known-limitations)
-12. [Security & privacy](#security--privacy)
-13. [Changelog](#changelog)
+Choosing an engineering college through TNEA counselling can be challenging. Students need to compare cutoff marks, communities, branches, districts and college options before making informed decisions.
+
+**Saathi** aims to simplify this process by allowing students to interact with a conversational assistant instead of manually searching through large datasets and documents.
+
+Students can enter their academic marks, calculate their TNEA cutoff and explore matching engineering colleges using available historical counselling data.
+
+## Key Features
+
+### 1. TNEA Cutoff Calculator
+
+Automatically calculates the engineering cutoff based on Mathematics, Physics and Chemistry marks.
+
+**Formula:**
+
+```text
+TNEA Cutoff = Mathematics + (Physics / 2) + (Chemistry / 2)
+```
+
+Example:
+
+| Subject | Marks |
+|---|---:|
+| Mathematics | 71 |
+| Physics | 88 |
+| Chemistry | 69 |
+| **Calculated Cutoff** | **149.5 / 200** |
+
+### 2. Intelligent College Recommendations
+
+Finds matching engineering colleges based on:
+
+- TNEA cutoff marks
+- Community category (OC, BC, BCM, MBC, SC, SCA, ST)
+- Preferred engineering branch
+- District preference
+- Available historical cutoff records
+
+Recommendations are generated using the project's dataset-driven filtering and ranking engine.
+
+### 3. Conversational AI Assistant
+
+Interact with Saathi using natural-language questions.
+
+Example questions:
+
+- Find colleges for Chemical Engineering in Chennai.
+- My cutoff is 149.5 and my community is BC.
+- Show engineering colleges near Chennai.
+- Compare available college options.
+- Explain the TNEA counselling process.
+
+The assistant is designed to maintain relevant information across follow-up questions.
+
+### 4. RAG-Based Knowledge Assistant
+
+Uses Retrieval-Augmented Generation to retrieve relevant information from the available knowledge-base documents.
+
+Features include:
+
+- Document ingestion and processing
+- Text chunking
+- Semantic retrieval
+- BM25 lexical retrieval
+- Hybrid document retrieval
+- Context-based answer generation
+- Source citations
+
+### 5. College Comparison
+
+Helps students explore and compare college options using available college and branch information.
+
+### 6. Document-Based Question Answering
+
+Allows students to ask questions about supported counselling documents and retrieve relevant information from the knowledge base.
 
 ---
 
-## Features
+## Technology Stack
 
-| Feature | Example input |
+| Component | Technologies |
 |---|---|
-| Cutoff calculator (200-mark scale) | `Maths = 57, Physics = 69, Chemistry = 70` |
-| Tiered recommendations | `160 BC CSE Chennai` |
-| Community filter (OC, BC, BCM, MBC, SC, SCA, ST) | `BC`, `backward class`, `most backward class` |
-| District filter (all 38 districts, many aliases / typos) | `Coimbatore`, `CBE`, `trichy`, `villupuram` |
-| Branch filter (25+ branch groups) | `CSE`, `AI & DS`, `ECE`, `mechanical` |
-| Ownership filter | `government`, `government aided`, `private` / `self financing` |
-| Autonomous filter | `autonomous`, `non autonomous` |
-| College lookup by code or alias | `college code 2347`, `tell me about SSN` |
-| Eligibility check for one college | `Can I get RIT with 126.5?` |
-| College comparison | `compare SVCE and SRM Valliammai` |
-| Explain a recommendation | `why this college?` |
-| Pagination | `more` |
-| General TNEA Q&A (LLM) | `how is cutoff calculated?`, `what is choice filling?` |
-| Counselling-process guide (no LLM) | `explain the TNEA counselling process` |
-| State control | `clear filters`, `reset` |
+| Programming Language | Python |
+| Frontend | Streamlit |
+| Data Processing | Pandas, NumPy |
+| Recommendation Engine | Python, Pandas |
+| Conversational AI | OpenAI-compatible API / OpenRouter integration |
+| Vector Database | ChromaDB |
+| Semantic Embeddings | Sentence Transformers |
+| Lexical Retrieval | BM25 |
+| Document Processing | PyMuPDF, Python-Docx |
+| Testing | Python Unittest |
+| Deployment | Docker, Render |
+| Version Control | Git, GitHub |
 
 ---
 
-## Quick start
+## System Architecture
 
-Requires **Python 3.9+**.
+```text
+                  STUDENT
+                     |
+                     v
+             STREAMLIT FRONTEND
+                     |
+                     v
+           CONVERSATION MANAGEMENT
+                     |
+          +----------+----------+
+          |                     |
+          v                     v
+   CUTOFF CALCULATOR      QUERY ROUTER
+          |                     |
+          v                     v
+   STUDENT PROFILE       KNOWLEDGE ASSISTANT
+          |                     |
+          v              +------+------+
+   RECOMMENDATION        |             |
+      ENGINE             v             v
+          |           CHROMADB       BM25
+          |              |             |
+          |              +------+------+
+          |                     |
+          v                     v
+   COLLEGE RESULTS       RETRIEVED CONTEXT
+          |                     |
+          |                     v
+          |                AI GENERATION
+          |                     |
+          +----------+----------+
+                     |
+                     v
+                STUDENT RESPONSE
+```
+
+---
+
+## Project Structure
+
+The main application is located inside `BOT/tnea_chatbot`.
+
+```text
+tnea_final/
+│
+├── README.md
+│
+└── BOT/
+    └── tnea_chatbot/
+        │
+        ├── app.py
+        ├── chatbot.py
+        ├── recommendation_engine.py
+        ├── college_data_service.py
+        ├── conversation_state.py
+        ├── conversation_router.py
+        ├── entity_extractor.py
+        ├── followup_resolver.py
+        ├── slot_filling.py
+        ├── knowledge_service.py
+        │
+        ├── data.txt
+        ├── data_cleaned.txt
+        ├── college_master.csv
+        ├── college_branch_mapping.csv
+        │
+        ├── knowledge_base/
+        ├── rag/
+        ├── .streamlit/
+        │
+        ├── requirements.txt
+        ├── .env.example
+        ├── Dockerfile
+        └── render.yaml
+```
+
+Additional tests, reports and deployment documentation are maintained within the project directory.
+
+---
+
+## Installation and Setup
+
+### Prerequisites
+
+Install the following before running the project:
+
+- Python 3.10 or a compatible version supported by the project dependencies
+- Git
+- Visual Studio Code (recommended)
+
+### Step 1: Clone the Repository
 
 ```bash
-cd tnea_chatbot
-python -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+git clone https://github.com/Gokul99400/tnea_final.git
+```
 
-cp .env.example .env              # then edit .env (API key is optional, see below)
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd tnea_final/BOT/tnea_chatbot
+```
+
+### Step 3: Create a Virtual Environment
+
+**Windows:**
+
+```powershell
+python -m venv .venv
+```
+
+Activate it:
+
+```powershell
+.\.venv\Scripts\activate
+```
+
+### Step 4: Install Dependencies
+
+```bash
+python -m pip install --upgrade pip setuptools wheel
+```
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 5: Configure Environment Variables
+
+Create a local `.env` file using the provided example:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure the required API credentials and application settings inside `.env`, using the variable names documented in `.env.example`.
+
+**Important:** Never upload `.env` or API credentials to GitHub.
+
+### Step 6: Run the Application
+
+```bash
 streamlit run app.py
 ```
 
-Streamlit opens at <http://localhost:8501>.
+Open the application in your browser:
 
-**Do I need an API key?** Not for colleges, cutoffs, comparisons, eligibility or the counselling guide — those are all local. A key is only needed for open-ended general questions (e.g. "CSE vs ECE — which is better?"). Without a key those questions get a friendly "API key not configured" message.
-
----
-
-## Configuration
-
-Set in `.env` (see `.env.example`) or as real environment variables.
-
-| Variable | Default | Purpose |
-|---|---|---|
-| `OPENROUTER_API_KEY` | *(empty)* | OpenRouter key. Optional. Enables LLM answers for general questions. |
-| `OPENROUTER_MODEL` | `openai/gpt-4o-mini` | Any model id available on OpenRouter. |
-| `TNEA_DATA_FILE` | `data.txt` | Path to the dataset (absolute, or relative to `chatbot.py`). |
-| `TNEA_DEBUG` | `0` | Set `1` to show a "Developer Debug" expander (intent, filters, result count) under each answer. |
-
-Tunables in code (`chatbot.py`): `MAX_HISTORY = 20` (turns sent to the LLM) and `REACH_BAND = 5` (marks above the student's cutoff that still count as "Reach").
-
----
-
-## How to use it
-
-Everything can be given in one message, or step by step — the bot remembers cutoff, category, district, branch and ownership across the conversation.
-
-**One-shot**
-```
-You : 160 BC CSE Chennai
-Bot : 🎯 Reach / 🟢 Good Chance / 🔵 Safe tables for BC, CSE-family branches, Chennai
-```
-
-**Step by step**
-```
-You : 160                -> assumes OC (and tells you), shows results; say "BC" to switch
-You : BC                 -> re-runs with Backward Class
-You : Coimbatore         -> adds the district filter
-You : ECE                -> adds the branch filter
-You : more               -> next batch (never repeats colleges already shown)
-You : why this college?  -> margin breakdown for the top result
-```
-
-**Marks instead of cutoff**
-```
-You : My Maths is 57, Physics is 69, Chemistry is 70
-Bot : Cutoff = 57 + 69/2 + 70/2 = 126.5 / 200   (saved for later questions)
-You : What is my cutoff?  -> answers 126.5 from saved marks
-```
-
-**Colleges**
-```
-college code 2347
-compare 1413 and 2347
-Can I get RIT with 126.5?
-show all branches in SSN
-```
-
-**Other**: `top 5 colleges in Madurai`, `government colleges for MBC in Salem`, `clear filters` (keeps cutoff + category), `reset` (wipes everything).
-
----
-
-## How it works
-
-```
-User message
-   │
-   ▼
-detect_intent()            deterministic regex router (chatbot.py)
-   │
-   ├── reset / clear_filters / greeting / help
-   ├── college_details / branches / lookup / eligibility / compare / explain
-   ├── PCM marks  ──► calculate_tnea_cutoff()
-   ├── counselling / cutoff-formula guides  (static text, no LLM)
-   ├── recommendation ──► extract_* (cutoff, category, district, branch, ownership)
-   │                         ──► filter_and_rank()  ──► build_tiered_response()
-   └── general knowledge / fallback ──► ask_openrouter()   (LLM, no college data)
-```
-
-* **Python (`chatbot.py`)** owns state, parsing, filtering, ranking, tiers, comparison, explanations and every table.
-* **OpenRouter** is used only for general/educational questions and for adding a short prose answer to *mixed* questions. When it is used, the system prompt forbids inventing colleges, cutoffs, fees, seats or placements, and forbids using any cutoff formula other than the verified one.
-* The full dataset is loaded once at import and **never sent to the LLM**.
-
-State is a plain dict (`new_state()`): cutoff, maths/physics/chemistry, category, district, branch, ownership, autonomous, page size, `_shown_codes` (for pagination) and `last_recommendations` (for "why this college?"). Streamlit keeps it in `st.session_state`.
-
-> `chatbot.py` also contains `process_current_query()`, a second, stateless-per-message router (profile kept separate from per-question filters). `app.py` uses `process_message()`; the alternate router is exercised by `test_query_engine.py`.
-
----
-
-## The recommendation logic
-
-`filter_and_rank()` applies, in order: district → branch → ownership → autonomous → **community (exact match; defaults to OC if none given)** → cutoff, then sorts by closing cutoff **descending** (closest to your score first) and keeps **one row per college** (the best-matching branch).
-
-Chance labels (`chance_label`), where `diff = your cutoff − college closing cutoff`:
-
-| Label | Condition | Shown in tier |
-|---|---|---|
-| 🎯 Reach | `diff < 0` (up to `REACH_BAND` = 5 marks above you) | Reach (max 3 rows) |
-| 🟡 Moderate | `0 ≤ diff < 4` | Good Chance (max 7 rows) |
-| 🟢 Good | `4 ≤ diff < 10` | Good Chance |
-| 🔵 Safe | `diff ≥ 10` | Safe Options (max 12 rows) |
-
-Example: cutoff 160, BC → Reach colleges close at 161–165; Good Chance 151–160; Safe ≤ 150.
-
-All of this is a **historical estimate from one year's closing cutoffs**, not a prediction or guarantee.
-
-**Cutoff formula** (`calculate_tnea_cutoff`): `Maths + Physics/2 + Chemistry/2`, out of 200. Each subject mark must be 0–100. The bot never averages the three marks.
-
-**Community normalisation**: the data's `MBC/DNC` is stored as `MBC`; user input such as `dnc`, `mbc/dnc`, `most backward class` also maps to `MBC`.
-
-**College ownership** (Government / Government Aided / Self Financing) is *inferred from the college name* (`_type_from_name`) because the dataset has no ownership column.
-
----
-
-## The dataset
-
-`data.txt` — TNEA **2025** closing cutoff marks. Blocks are separated by `---`:
-
-```
-College Code: 2347
-College Name and Location: A V S College Of Technology, Attur Main Road, ... Salem-636106.
-District: Salem
-Branch: Agriculture Engineering
-Admission Year: 2025
-Community: OC
-Closing Cutoff Mark: 108.5
----
-```
-
-Current file: **14,998 records · 397 colleges · 38 districts · 7 communities**, all year 2025, zero missing/invalid fields (checked by `validate_data()`).
-
-To use newer data keep the same field names, or adjust `parse_records()`.
-
----
-
-## Project layout
-
-```
-tnea_chatbot/
-├── app.py                      Streamlit UI (dark theme, chat, optional debug panel)
-├── chatbot.py                  All logic: parsing, filters, tiers, comparison, LLM call
-├── data.txt                    2025 cutoff dataset
-├── requirements.txt            streamlit, openai, python-dotenv
-├── .env.example                Template for configuration
-├── .gitignore
-├── tnea_questions_dataset.csv  1,200 test questions with expected filter values
-├── test_results.csv            Last output of test_harness.py
-├── test_harness.py             Runs the 1,200-question pipeline test
-├── test_cutoff.py              Cutoff formula + PCM chat flow
-├── test_query_engine.py        Per-message query router / intent tests
-└── test_viluppuram_bug.py      Regression tests (district spelling, college eligibility)
+```text
+http://localhost:8501
 ```
 
 ---
 
-## Testing
+## Running Tests
 
-All tests run offline — no API key needed.
+Run the project test suite:
 
 ```bash
-cd tnea_chatbot
-python test_harness.py            # 1,200 questions; flags: --limit N --verbose --fail-only --out file.csv
-python test_cutoff.py
-python test_query_engine.py
-python test_viluppuram_bug.py
+python -m unittest discover -v
 ```
 
-Status at last run: harness **1,200 / 1,200 pass**; the three unit suites pass.
+Run Python compilation checks:
 
-The harness checks that cutoff, category, district, branch and ownership are *extracted* correctly and that the filter returns the expected number of matches — it does not call the LLM.
+```bash
+python -m compileall -q .
+```
 
----
+For the chatbot evaluation harness, run:
 
-## FAQ / Q&A
+```bash
+python -u test_harness.py
+```
 
-**What does the app actually do?**
-It turns a student's cutoff + community (+ optional district/branch/college type) into a ranked, tiered shortlist from TNEA 2025 closing cutoffs, and can look up, compare and explain colleges.
-
-**Does it use AI to recommend colleges?**
-No. Recommendations are produced by Python filters over `data.txt`. The LLM only answers general questions and adds explanatory prose.
-
-**Does it work without an OpenRouter key?**
-Yes, for everything data-related. Only open-ended general questions need the key.
-
-**How is the cutoff calculated?**
-`Maths + Physics/2 + Chemistry/2` out of 200 (e.g. 57, 69, 70 → 126.5). Implemented in `calculate_tnea_cutoff()`.
-
-**What if I ask for colleges without giving a cutoff?**
-You get a general "Top Colleges" list for your filters, ranked by **OC** closing cutoff (a browse list, not personalised). Add your cutoff and community for tiered, personalised results.
-
-**What if I don't give my community?**
-It assumes **OC** and prints a note saying so. Give your community (`BC`, `MBC`…) and results are recomputed.
-
-**Which communities are supported?**
-OC, BC, BCM, MBC (incl. MBC/DNC), SC, SCA, ST.
-
-**What do Reach / Good / Safe mean?**
-Reach: the college's last closing cutoff is 1–5 marks above yours. Good: your cutoff is up to 10 marks above the closing cutoff. Safe: 10+ marks above. See [The recommendation logic](#the-recommendation-logic).
-
-**Why do I see only one row per college?**
-Results are de-duplicated by college code; each college appears once with its best-matching branch for your filters. Ask `show all branches in <college>` for every branch.
-
-**What does `more` do?**
-Shows the next colleges you haven't seen yet. It tracks displayed college codes, so there are no repeats or gaps.
-
-**How are districts matched?**
-Through an alias table (`DISTRICT_ALIASES`): official names, short forms (CBE, Trichy, Nellai), old names (Madras, Tuticorin) and common typos, plus a fuzzy fallback.
-
-**How are branches matched?**
-`BRANCH_MAP` maps user words to a group (e.g. `CSE`) and to keywords found in the data's branch names (so `CSE` also matches *Computer Science and Engineering (AI and ML)*, *Cyber Security*, etc.). A lone `AI` means AI & DS.
-
-**How does it know if a college is Government / Aided / Private?**
-From keywords in the college name. This is a heuristic; the dataset has no ownership field.
-
-**Which year's data is this?**
-TNEA 2025 closing cutoffs (14,998 college × branch × community records).
-
-**Can it tell me fees, placements, hostels or seat counts?**
-No — that data isn't in the dataset and the bot is instructed never to invent it. Check official college/TNEA sources.
-
-**Can it tell me counselling dates?**
-No. It explains the general process and points to <https://www.tneaonline.org> for official dates.
-
-**How do I add or update college data?**
-Replace/append blocks in `data.txt` using the same fields, restart the app, and run the tests. `validate_data()` reports missing/invalid fields.
-
-**How do I change the LLM?**
-Set `OPENROUTER_MODEL` (e.g. `anthropic/claude-3.5-sonnet`). To use a different provider, change the `OpenAI(base_url=..., api_key=...)` client at the top of `chatbot.py`.
-
-**How do I add a district alias or branch?**
-Add to `DISTRICT_ALIASES` or `BRANCH_MAP` in `chatbot.py` (each branch has `user` aliases for matching input and `data` keywords for matching records), then add a case to the tests.
-
-**How do I add a college nickname (e.g. "ssn")?**
-Add it to `EXPLICIT_COLLEGE_ALIASES` with the college code(s). Names are also resolved by fuzzy matching and auto-generated acronyms.
-
-**The bot says "OpenRouter API key is not configured".**
-You asked something that needs the LLM and no key is set. Add `OPENROUTER_API_KEY` to `.env`, restart Streamlit.
-
-**"I couldn't find college code …"**
-The code isn't in `data.txt` (the dataset covers 397 colleges). Check the code or search by name.
-
-**How do I deploy it?**
-Any host that runs Streamlit (Streamlit Community Cloud, a VM, Docker). Set the environment variables as secrets; keep `.env` out of git.
-
-**How do I see why the bot answered the way it did?**
-Set `TNEA_DEBUG=1`. A "Developer Debug" expander shows the detected intent, active filters and result count.
-
-**Is student data stored?**
-No server-side storage. Conversation state lives in the Streamlit session; only recent chat turns are sent to OpenRouter for general questions, never the dataset.
+Use the test files and evaluation scripts included in the project for additional component-specific validation.
 
 ---
 
-## Known limitations
+## Dataset and Data Limitations
 
-* Based on **one year** of single closing-cutoff values per (college, branch, community); no round-wise data, seat matrix, or trends.
-* No special reservations (7.5 % government-school quota, sports, ex-servicemen, differently-abled) — only the seven community categories.
-* College ownership is inferred from names.
-* Intent detection is regex-based: unusual phrasing may fall through to the LLM (or to a "not configured" message if no key is set).
-* Admission outcomes depend on the year's competition and seat availability — treat results as guidance, not a guarantee.
+The recommendation engine uses the available TNEA counselling dataset.
+
+**Current data coverage and limitations:**
+
+- The available cutoff dataset contains 2025 admission records.
+- 2026 cutoff records are not currently available in the dataset.
+- The official provenance of the 2025 cutoff data has not been independently verified.
+- College ownership and autonomous status are not independently verified for every college.
+- Some document sources, including the 2026 B.Arch. brochure, require further OCR processing.
+
+Therefore, historical cutoff values should be treated as reference information and not as guaranteed admission predictions.
+
+Recommendations depend on the availability and accuracy of the underlying dataset.
 
 ---
 
-## Security & privacy
+## Deployment
 
-* `.env` is git-ignored; commit only `.env.example`. Never commit a real key.
-* The dataset is local and never sent to the LLM; the LLM receives only the user's question, recent chat turns and the student's filters.
-* The Developer Debug panel is off by default.
+The project includes Docker-based deployment configuration for Render.
+
+Main deployment files:
+
+- `Dockerfile`
+- `render.yaml`
+- `start_production.py`
+- `startup_check.py`
+- `DEPLOYMENT_GUIDE.md`
+
+The application requires persistent storage for the ChromaDB and BM25 indexes.
+
+Deployment configuration and cloud environment variables must be configured before production use.
+
+**Deployment status:** Public deployment is under troubleshooting. The Render URL should not be considered a stable live demo until HTTP and WebSocket connectivity have been verified.
 
 ---
 
-## Changelog
+## Security
 
-**Latest update**
-* Fixed: `What is my cutoff?` now answers from the saved marks instead of calling the LLM (and asks for marks if none are saved).
-* Fixed: `more` after a tiered result no longer repeats or skips colleges (pagination now tracks shown college codes).
-* Fixed: Developer Debug panel showed empty fields because of key mismatches; it now renders whatever the bot recorded and is opt-in via `TNEA_DEBUG`.
-* Fixed: removed the `skct` alias, which pointed to a college code that is not in the dataset.
-* Added: `.env.example`, pinned minimum dependency versions, full README (the previous READMEs were UTF-16 / empty).
-* Removed: scratch scripts (`_probe.py`, `_scan.py`) and committed `__pycache__`.
+- Keep API keys in environment variables.
+- Never commit `.env` files.
+- Validate uploaded documents.
+- Avoid exposing student information in logs.
+- Keep dependencies updated and reviewed.
+- Use secure secret management for production deployment.
 
-## License
+---
 
-MIT
+## Future Enhancements
+
+- Integration of verified and updated TNEA cutoff datasets.
+- Improved college and branch matching.
+- Better multilingual conversational support.
+- More comprehensive college information.
+- Advanced college comparison and filtering.
+- Improved PDF extraction and document understanding.
+- Production monitoring and reliability improvements.
+- Enhanced student counselling experience.
+
+---
+
+## Project Objective
+
+The main objective of Saathi is to make engineering college counselling more accessible through conversational AI, structured datasets and intelligent retrieval systems.
+
+The project aims to help students understand their available options and make better-informed decisions during the TNEA counselling process.
+
+---
+
+## Author
+
+**Gokul Kumar**
+
+Computer Science and Engineering – Artificial Intelligence and Machine Learning
+
+Sri Venkateswaraa College of Technology
+
+GitHub: [Gokul99400](https://github.com/Gokul99400)
+
+Portfolio: [View Portfolio](https://gokul99400.github.io/portfolio/#contact)
+
+---
+
+## Disclaimer
+
+Saathi is an educational project intended to assist students in exploring TNEA counselling information.
+
+It is not an official Anna University or TNEA counselling platform. All recommendations depend on available dataset records and should be independently verified using official counselling sources before making admission decisions.
+
+**Built with Python, AI and a goal of making engineering counselling easier for students.**
