@@ -39,6 +39,7 @@ from college_data_service import (
     NEARBY_DISTRICTS,
     get_nearby_districts,
     load_college_info,
+    verified_official_website,
 )
 from recommendation_engine import (
     build_recommendation_response,
@@ -640,7 +641,7 @@ BRANCH_MAP: Dict[str, Dict[str, List[str]]] = {
     # ── Category 5: Chemical, Bio & Textile Streams ─────────────
     "BIOTECH": {
         "user": [
-            "biotechnology", "bio technology", "biotech",
+            "biotechnology", "bio technology", "biotech", "bio tech", "bio",
         ],
         "exact_raw": [
             "Bio Technology",
@@ -661,7 +662,9 @@ BRANCH_MAP: Dict[str, Dict[str, List[str]]] = {
     },
     "CHEMICAL": {
         "user": [
-            "chemical engineering", "chemical", "chem",
+            "chemical engineering", "chemical", "chem", "chemical engineer",
+            "chemical engg", "chemical eng.", "chemcical enginerring",
+            "chemical enginerring", "chemcial engg", "chemcal engineering",
         ],
         "exact_raw": [
             "Chemical Engineering",
@@ -1057,7 +1060,19 @@ def normalize_district(value) -> Optional[str]:
     val_l = str(value).strip().lower()
     if val_l in {"any", "all", "all districts", "none", ""}:
         return None
-    return DISTRICT_ALIASES.get(val_l, None)
+    if val_l in DISTRICT_ALIASES:
+        return DISTRICT_ALIASES[val_l]
+    close = difflib.get_close_matches(val_l, DISTRICT_ALIASES, n=2, cutoff=0.72)
+    if not close:
+        return None
+    best_canonical = DISTRICT_ALIASES[close[0]]
+    best_score = difflib.SequenceMatcher(None, val_l, close[0]).ratio()
+    if len(close) > 1:
+        next_canonical = DISTRICT_ALIASES[close[1]]
+        next_score = difflib.SequenceMatcher(None, val_l, close[1]).ratio()
+        if next_canonical != best_canonical and best_score - next_score < 0.06:
+            return None
+    return best_canonical
 
 
 def district_matches(record_district: Optional[str], requested: Optional[str]) -> bool:
@@ -1883,7 +1898,7 @@ def extract_districts(text: str) -> List[str]:
         for w in clean_words:
             if w in stop_dist:
                 continue
-            close = difflib.get_close_matches(w, list(DISTRICT_ALIASES.keys()), n=1, cutoff=0.80)
+            close = difflib.get_close_matches(w, list(DISTRICT_ALIASES.keys()), n=1, cutoff=0.72)
             if close:
                 found.append((0, DISTRICT_ALIASES[close[0]]))
                 break
@@ -1977,7 +1992,9 @@ def extract_branch(text: str) -> Optional[str]:
         if "_" in branch:
             aliases.append(branch.lower())
         for alias in sorted(set(aliases), key=len, reverse=True):
-            if alias in {"it", "me", "in", "ai", "ds", "bio"}:
+            if alias in {"it", "me", "in", "ai", "ds"}:
+                continue
+            if alias == "bio" and re.search(r"\bbio[\s-]?data\b", text_l):
                 continue
             alias_clean = _clean_for_branch_match(alias)
             if not alias_clean:
@@ -2156,6 +2173,8 @@ def extract_unsupported_branch_request(text: str) -> Optional[str]:
     ) and not re.match(r"^\s*(?:what|which|how|why|when|where|explain|tell\s+me\s+about|is|are|can\s+i\s+get)\b", text, re.IGNORECASE):
         residual = _strip_known_non_branch_tokens(text)
         if residual and len(residual) >= 3 and not re.search(r"\b(?:what|which|how|why|when|where|compare|versus|vs|hello|hi|help|more|next|reset|clear)\b", residual, re.IGNORECASE):
+            if normalize_district(residual) is not None:
+                return None
             if suggest_branch_spelling(residual):
                 return residual
     return None
@@ -2479,7 +2498,9 @@ def extract_branches(text: str) -> List[str]:
         if "_" in branch:
             aliases.append(branch.lower())
         for alias in sorted(set(aliases), key=len, reverse=True):
-            if alias in {"it", "me", "in", "ai", "ds", "bio"}:
+            if alias in {"it", "me", "in", "ai", "ds"}:
+                continue
+            if alias == "bio" and re.search(r"\bbio[\s-]?data\b", text_l):
                 continue
             alias_clean = _clean_for_branch_match(alias)
             if not alias_clean:
@@ -3432,6 +3453,52 @@ def chance_label(student_cutoff: Optional[float], rec_cutoff: Optional[float]) -
     return "Historical reference"
 
 
+def _recommendation_no_match_diagnosis(profile: Dict) -> str:
+    """Explain which preserved filters exclude otherwise relevant 2025 records."""
+    records = filter_by_admission_year(ALL_RECORDS, profile.get("admission_year"))
+    records = filter_by_community(records, profile.get("community"))
+    branches = profile.get("branch_preferences") or []
+    if branches:
+        records = filter_by_branch(records, branches, branch_matches)
+
+    branch_records = records
+    districts = profile.get("district_preferences") or []
+    if districts:
+        records = filter_by_district(records, districts, district_matches)
+        if not records and branch_records:
+            branch_label = _display_branches(branches) if branches else "the selected branch"
+            district_label = ", ".join(districts)
+            return (
+                f"I recognized **{branch_label}** and kept your community filter, but the "
+                f"{profile.get('admission_year') or '2025'} dataset has no matching records in "
+                f"**{district_label}**. Broaden the district search (for example, `any district`) "
+                "or choose another branch; your cutoff and community will remain unchanged."
+            )
+
+    if records and profile.get("cutoff") is not None:
+        historical_cutoffs = sorted(
+            float(record["cutoff"])
+            for record in records
+            if record.get("cutoff") is not None
+        )
+        if historical_cutoffs and not any(
+            float(record["cutoff"]) <= float(profile["cutoff"])
+            for record in records
+            if record.get("cutoff") is not None
+        ):
+            branch_label = _display_branches(branches) if branches else "all branches"
+            district_label = ", ".join(districts) if districts else "all districts"
+            low, high = historical_cutoffs[0], historical_cutoffs[-1]
+            return (
+                f"I recognized **{branch_label}** in **{district_label}** for community "
+                f"**{profile.get('community')}**, but the historical closing cutoffs in the matching "
+                f"records range from **{low:g} to {high:g}**. They are all above your "
+                f"**{float(profile['cutoff']):g}** cutoff. These 2025 values are historical references, "
+                "not admission guarantees. Check your cutoff or broaden only the district or branch filter."
+            )
+    return ""
+
+
 # ================================================================
 # FORMAT: TIERED RECOMMENDATION  (the main personalized response)
 # ================================================================
@@ -3458,6 +3525,7 @@ def build_tiered_response(state: Dict) -> Tuple[str, List[Dict]]:
         "branch_preferences": state.get("branches") or ([state["branch"]] if state.get("branch") and not is_any(state.get("branch")) else []),
         "ownership": state.get("ownership"),
         "autonomous": state.get("autonomous"),
+        "admission_year": state.get("admission_year") or DEFAULT_DATA_ADMISSION_YEAR,
     }
     recommendations = filter_and_rank(state, limit=9999)
     ownership = state.get("ownership") or state.get("college_type")
@@ -3508,6 +3576,10 @@ def build_tiered_response(state: Dict) -> Tuple[str, List[Dict]]:
     if not profile["community"]:
         return _no_results_msg(state), recommendations
     response = build_recommendation_response(profile, recommendations, limit=state.get("limit", 10))
+    if not recommendations:
+        diagnosis = _recommendation_no_match_diagnosis(profile)
+        if diagnosis:
+            response += "\n\n" + diagnosis
     state["_shown_codes"] = {row.get("code") for row in recommendations[:state.get("limit", 10)]}
     return response, recommendations[:state.get("limit", 10)]
 
@@ -3815,21 +3887,29 @@ def generate_recommendation_table(
         f"**Cutoff:** {f'{sc:g}' if sc else 'N/A'} | **Category:** {cat_str} | "
         f"**District:** {dist_d} | **Branch:** {branch_d}",
         "",
-        "| # | College | District | Branch | Cutoff | Chance |",
-        "|--:|:--------|:---------|:-------|-------:|:-------|",
+        "| # | Code | College | District | Branch | Cutoff | Chance | Official Website |",
+        "|--:|:-----|:--------|:---------|:-------|-------:|:-------|:-----------------|",
     ]
     for i, rec in enumerate(records, start_offset + 1):
         co = rec.get("cutoff")
+        code = str(rec.get("code") or "N/A")
+        info = COLLEGE_INFO.get(code, {}) if code != "N/A" else {}
+        url = verified_official_website(info)
+        site_cell = (
+            f"[Visit Website]({url})"
+            if url
+            else "Official website not verified"
+        )
         lines.append(
-            f"| {i} | {_short_name(rec.get('name', '?'))} | "
+            f"| {i} | `{code}` | {_short_name(rec.get('name', '?'))} | "
             f"{rec.get('district', '?')} | {rec.get('branch', '?')} | "
-            f"{f'{co:g}' if co is not None else 'N/A'} | {chance_label(sc, co)} |"
+            f"{f'{co:g}' if co is not None else 'N/A'} | {chance_label(sc, co)} | {site_cell} |"
         )
     lines += [
         "",
         "> ⚠️ *Historical TNEA 2025 data. Not an admission guarantee.*",
         "",
-        "Type **`more`** for the next batch.",
+        "Type `college 1`, `college 2`, or a college code for full details, or type **`more`** for the next batch.",
     ]
     return "\n".join(lines)
 
@@ -3888,22 +3968,30 @@ def build_general_recommendation_response(
         "",
         "*General browse list ranked by historical OC closing cutoff mark (TNEA 2025) — not a placement/facility ranking or admission guarantee.*",
         "",
-        "| # | College | District | Branch | OC Cutoff |",
-        "|--:|:--------|:---------|:-------|----------:|",
+        "| # | Code | College | District | Branch | OC Cutoff | Official Website |",
+        "|--:|:-----|:--------|:---------|:-------|----------:|:-----------------|",
     ]
     for i, rec in enumerate(records, start_offset + 1):
         co = rec.get("cutoff")
+        code = str(rec.get("code") or "N/A")
+        info = COLLEGE_INFO.get(code, {}) if code != "N/A" else {}
+        url = verified_official_website(info)
+        site_cell = (
+            f"[Visit Website]({url})"
+            if url
+            else "Official website not verified"
+        )
         lines.append(
-            f"| {i} | {_short_name(rec.get('name', '?'))} | "
+            f"| {i} | `{code}` | {_short_name(rec.get('name', '?'))} | "
             f"{rec.get('district', '?')} | {rec.get('branch', '?')} | "
-            f"{f'{co:g}' if co is not None else 'N/A'} |"
+            f"{f'{co:g}' if co is not None else 'N/A'} | {site_cell} |"
         )
     lines += [
         "",
         "> ⚠️ *Historical TNEA 2025 OC closing cutoffs for general browsing only. Actual admission depends on your community, rank, and seat availability.*",
         "",
-        "For personalised chances, tell me your cutoff and community category.",
-        "Example: `160 BC CSE Chennai`",
+        "Type `college 1`, `college 2`, or a college code to view full details (including address & official website).",
+        "For personalised chances, tell me your cutoff and community category (e.g. `160 BC CSE Chennai`).",
         "",
         "Type **`more`** for the next batch.",
     ]
@@ -4529,6 +4617,43 @@ def is_general_question(text: str) -> bool:
     return has_starter or (has_topic and not has_rec)
 
 
+_ORDINAL_COLLEGE_MAP = {
+    "first": 1, "1st": 1,
+    "second": 2, "2nd": 2,
+    "third": 3, "3rd": 3,
+    "fourth": 4, "4th": 4,
+    "fifth": 5, "5th": 5,
+    "sixth": 6, "6th": 6,
+    "seventh": 7, "7th": 7,
+    "eighth": 8, "8th": 8,
+    "ninth": 9, "9th": 9,
+    "tenth": 10, "10th": 10,
+}
+
+
+def _extract_displayed_college_index(text: str) -> Optional[int]:
+    """Extract a 1-based list selection such as 'college 2', 'college #5', or 'second college'."""
+    t = (text or "").lower().strip()
+    if not t or re.search(r"\b(?:compare|vs\.?|versus|cutoff|code)\b", t):
+        return None
+    m = re.search(
+        r"\b(?:college|option|result)\s*(?:number|no\.?)?\s*#?\s*([1-9]\d?)\b"
+        r"|(?:^|\s)#([1-9]\d?)\b",
+        t,
+    )
+    if m:
+        num = m.group(1) or m.group(2)
+        return int(num)
+    m_ord = re.search(
+        r"\b(first|1st|second|2nd|third|3rd|fourth|4th|fifth|5th|sixth|6th|seventh|7th|eighth|8th|ninth|9th|tenth|10th)"
+        r"\s+(?:college|option|result)\b",
+        t,
+    )
+    if m_ord:
+        return _ORDINAL_COLLEGE_MAP[m_ord.group(1)]
+    return None
+
+
 def detect_intent(text: str) -> str:
     """Deterministic intent router. Returns a single intent string."""
     text_l = text.lower().strip()
@@ -4622,7 +4747,11 @@ def detect_intent(text: str) -> str:
     if (extract_district(text_l) or extract_branch(text_l)) and (extract_cutoff(text_l) is not None or any(k in text_l for k in ["can i get", "eligible", "eligibility", "chance", "chances", "available", "options"])):
         return "branch_eligibility_search"
 
-    if re.search(r"college\s+(?:code\s+)?\d{3,6}", text_l):
+    if re.search(r"college\s+code\s+\d{3,6}", text_l):
+        return "college_lookup"
+    if _extract_displayed_college_index(text) is not None:
+        return "select_recommendation"
+    if re.search(r"college\s+\d{3,6}", text_l):
         return "college_lookup"
     if re.search(r"\bcode\s*[:#]?\s*\d{3,6}\b", text_l):
         return "college_lookup"
@@ -5803,6 +5932,25 @@ def process_message(
             )
         )
 
+    # ── SELECT COLLEGE FROM LAST RECOMMENDATIONS ("college 1", "college 5") ──
+    if intent == "select_recommendation":
+        idx = _extract_displayed_college_index(user_message)
+        recs = state.get("last_recommendations") or []
+        if idx is not None and recs:
+            if 1 <= idx <= len(recs):
+                chosen = recs[idx - 1]
+                c_code = str(chosen.get("code", ""))
+                state["selected_college"] = c_code
+                return done(format_college_detail(find_by_code(c_code)))
+            return done(
+                f"College **{idx}** is outside the current recommendation list (1 to {len(recs)}). "
+                f"Choose a number from **1 to {len(recs)}**, or type **`more`** for additional colleges."
+            )
+        return done(
+            "No recommendation list is currently displayed. Share your cutoff, community, district, or branch first, "
+            "or look up a college by its TNEA code (for example, `college code 1211`)."
+        )
+
     # ── COLLEGE DETAILS & BRANCHES ────────────────────────────────
     if intent in ("college_branch_search", "college_details"):
         target = extract_target_college_query(user_message) or user_message
@@ -6257,12 +6405,13 @@ def process_message(
                 return done(
                     f"I couldn't find **{_display_branch(requested_branch)}** colleges in "
                     f"**{state.get('district')}** in the current TNEA dataset. This branch appears in: "
-                    f"{options}. Would you like to change the district? Your current cutoff and category are retained."
+                    f"{options}. Broaden the district search or choose a listed district. "
+                    "Your current cutoff, community, and branch are retained."
                 )
 
-    # Clear old branch if user explicitly asks for general engineering colleges / any branch
+    # Clear old branch only when the user explicitly asks for any/all/no branch
     if districts and not branches:
-        if any(kw in text_l for kw in ["engineering colleges", "all colleges", "any branch", "all branches"]):
+        if any(kw in text_l for kw in ["any branch", "all branches", "no branch", "clear branch", "remove branch"]):
             state["branch"] = None
             state["branches"] = []
 

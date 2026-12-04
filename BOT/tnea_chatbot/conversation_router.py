@@ -89,7 +89,7 @@ def route_conversation(text: str, context: Optional[Dict] = None) -> RoutedInten
         return RoutedIntent("COLLEGE_SEARCH", 0.98, entities, "structured college search")
 
     if "branches" in entities:
-        if re.search(r"\b(?:change|add|remove|prefer|want|interested|show|cse|ece|eee|it)\b", low):
+        if re.search(r"\b(?:change|add|remove|prefer|want|interested|show|department|dept|branch|branches|cse|ece|eee|it)\b", low):
             return RoutedIntent("BRANCH_SELECTION", 0.94, entities, "branch selection")
     if "district" in entities:
         if re.search(r"\b(?:change|add|prefer|want|in|at|near)\b", low):

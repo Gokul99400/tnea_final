@@ -51,7 +51,9 @@ Built with **Python + Streamlit**, with an optional LLM (via **OpenRouter**) use
 
 The guided Streamlit flow asks one question at a time and skips preferences already supplied. Cutoff and community are required for personalized recommendations; district, branch, college type, and priorities can be set to **Any** or skipped. Students who do not know their cutoff can enter Tamil Nadu State Board subject marks; marks are calculated with `Maths + Physics/2 + Chemistry/2`. Other boards require the student's official normalized TNEA cutoff because board maxima are not in the local data. Review and confirm the collected profile before searching. Recommendations come from local TNEA closing-cutoff records and show up to three colleges at a time. Select a recommendation by its number, name, or code to view the college profile and category-wise cutoff history.
 
-The available dataset contains college name/address, district, branch, admission year, community, and historical closing cutoff only. Placement figures, hostel and campus facilities, faculty, official websites, and contact details are shown as **Data not available** unless additional verified records are added. College ownership is inferred from the college name; it is not a dataset field. Preferences unsupported by the records are remembered but do not change ranking.
+The results view presents a student search summary and structured college cards. Students can search by college name, filter by district and branch, set a cutoff range, sort by historical closing cutoff, page through results, open full profiles, and compare selected colleges. Chat follow-ups such as `college 2` refer to the current recommendation list; profile details include the TNEA-listed branches and historical category cutoffs.
+
+The cutoff dataset contains 2025 college, address, district, branch, community, and historical closing-cutoff records. Cutoffs are historical references, not guaranteed admission chances. Metadata in `college_info.json` is keyed by TNEA college code. Official website links are shown only when the website URL has a verified flag and matching source evidence; currently, verified links are retained for codes `1`, `2006`, and `1315`. Other websites are shown as **Official website not verified**. Ownership, autonomous status, contact details, fees, hostel information, and placement figures are shown only when their individual verification flags are true; otherwise they are unavailable. The 2026 official-resource index is a reference for current TNEA resources, not proof of a college's own website or of its 2025 historical cutoffs.
 
 ---
 
@@ -185,7 +187,7 @@ All of this is a **historical estimate from one year's closing cutoffs**, not a 
 
 **Community normalisation**: the data's `MBC/DNC` is stored as `MBC`; user input such as `dnc`, `mbc/dnc`, `most backward class` also maps to `MBC`.
 
-**College ownership** (Government / Government Aided / Self Financing) is *inferred from the college name* (`_type_from_name`) because the dataset has no ownership column.
+**College ownership and autonomous status** are not inferred from names. They are displayed only when the corresponding metadata field has been independently verified and its field-level verification flag is true.
 
 ---
 
@@ -352,7 +354,7 @@ No server-side storage. Conversation state lives in the Streamlit session; only 
 
 * Based on **one year** of single closing-cutoff values per (college, branch, community); no round-wise data, seat matrix, or trends.
 * No special reservations (7.5 % government-school quota, sports, ex-servicemen, differently-abled) — only the seven community categories.
-* College ownership is inferred from names.
+* Official college websites are verified for only a subset of TNEA codes; unverified URLs are withheld rather than guessed. Ownership, autonomous status, and non-TNEA institutional details remain unavailable until independently verified.
 * Intent detection is regex-based: unusual phrasing may fall through to the LLM (or to a "not configured" message if no key is set).
 * Admission outcomes depend on the year's competition and seat availability — treat results as guidance, not a guarantee.
 

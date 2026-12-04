@@ -10,6 +10,9 @@ from college_data_service import (
     _format_hostel_summary,
     _format_placement_summary,
     get_nearby_districts,
+    verified_college_metadata,
+    verified_college_page,
+    verified_official_website,
 )
 
 
@@ -562,6 +565,18 @@ class ContextManager:
         return None
 
 
+def _website_markdown(info: Dict, short: bool = False) -> str:
+    """Return a clickable official website only when explicit source evidence matches."""
+    url = verified_official_website(info)
+    if url:
+        if short:
+            from urllib.parse import urlparse
+            host = (urlparse(url).netloc or url).replace("www.", "")
+            return f"[{host}]({url})"
+        return f"[Visit Official Website ({url})]({url})"
+    return "Official website not verified"
+
+
 class CollegeRecommendationService:
     """Filter local historical cutoffs and enrich with verified college data."""
 
@@ -650,6 +665,11 @@ class CollegeRecommendationService:
         )
         lines = [
             "## 🎓 College recommendations",
+            f"**Cutoff:** {chatbot.format_score_display(student_cutoff) + '/200' if student_cutoff is not None else 'Not provided'} | "
+            f"**Community:** {state.get('category', 'Not set')} | "
+            f"**District:** {state.get('district', 'Any')} | "
+            f"**Branch:** {state.get('branch', 'Any')} | "
+            f"**Dataset year:** 2025",
             f"Based on TNEA 2025 {state['category']} closing cutoffs. Showing {len(shown)} of {len(all_results)} matches.",
         ]
         if not compatible_cutoff:
@@ -674,15 +694,32 @@ class CollegeRecommendationService:
             code = str(record.get("code", ""))
             info = college_info_db.get(code, {})
             cutoff = record.get("cutoff")
-            ownership = _verified_or_dna(info.get("ownership"))
-            auto_status = _verified_or_dna(info.get("autonomous_status"))
-            tuition = _verified_or_dna(_format_fee_summary(info.get("tuition_fees")))
+            ownership = _verified_or_dna(verified_college_metadata(info, "ownership"))
+            auto_status = _verified_or_dna(verified_college_metadata(info, "autonomous_status"))
+            tuition = _verified_or_dna(
+                _format_fee_summary(verified_college_metadata(info, "tuition_fees"))
+            )
+            full_name = record.get("name", "")
+            raw_address = full_name.split(",", 1)[1].strip() if "," in full_name else "Data not available"
+            address = _verified_or_dna(info.get("address"))
+            if address == "Data not available":
+                address = raw_address
+            website_md = _website_markdown(info)
+            admission_url = verified_college_page(info, "admission_website")
+            contact_url = verified_college_page(info, "contact_page")
+            extra_links = []
+            if admission_url:
+                extra_links.append(f"[Admissions]({admission_url})")
+            if contact_url:
+                extra_links.append(f"[Contact]({contact_url})")
             lines.extend([
                 f"### {index}. {chatbot._short_name(record.get('name', 'Unknown'))}",
                 f"- **College code:** `{code or 'Data not available'}`",
                 f"- **District:** {record.get('district', 'Data not available')}",
+                f"- **Address:** {address}",
                 f"- **Branch:** {record.get('branch', 'Data not available')}",
                 f"- **Ownership:** {ownership} | **Autonomous:** {auto_status}",
+                f"- **Official website:** {website_md}" + (f" ({' · '.join(extra_links)})" if extra_links else ""),
                 f"- **Annual tuition fee:** {tuition}",
                 f"- **Historical closing cutoff ({state['category']}):** {cutoff:g}" if cutoff is not None else "- **Historical closing cutoff:** Data not available",
             ])
@@ -696,7 +733,8 @@ class CollegeRecommendationService:
                 ])
             else:
                 lines.append("- **Cutoff eligibility comparison:** Not available (official normalized cutoff required)")
-            pct_s, avg_s, high_s, rec_s, yr_s = _format_placement_summary(info.get("placement_statistics"))
+            placement = verified_college_metadata(info, "placement_statistics")
+            pct_s, avg_s, high_s, rec_s, yr_s = _format_placement_summary(placement)
             if selected_priorities:
                 notes = []
                 if "Placement opportunities" in selected_priorities or "College reputation" in selected_priorities:
@@ -706,7 +744,9 @@ class CollegeRecommendationService:
                     if avg_v != "Data not available" or pct_v != "Data not available":
                         notes.append(f"Placements ({yr_v}): {pct_v}, {avg_v}")
                 if "Hostel facilities" in selected_priorities:
-                    hostel = _verified_or_dna(_format_hostel_summary(info.get("hostel_availability")))
+                    hostel = _verified_or_dna(
+                        _format_hostel_summary(verified_college_metadata(info, "hostel_availability"))
+                    )
                     if hostel != "Data not available":
                         notes.append(f"Hostel: {hostel}")
                 if "Affordable fees" in selected_priorities and tuition != "Data not available":
@@ -750,8 +790,10 @@ class CollegeDetailsService:
         first = records[0]
         college_info_db = getattr(chatbot, "COLLEGE_INFO", {}) or {}
         info = college_info_db.get(str(code), {})
-        placement = info.get("placement_statistics") if isinstance(info.get("placement_statistics"), dict) else {}
-        hostel_obj = info.get("hostel_availability") if isinstance(info.get("hostel_availability"), dict) else {}
+        placement_value = verified_college_metadata(info, "placement_statistics")
+        placement = placement_value if isinstance(placement_value, dict) else {}
+        hostel_value = verified_college_metadata(info, "hostel_availability")
+        hostel_obj = hostel_value if isinstance(hostel_value, dict) else {}
 
         name = chatbot._short_name(first.get("name", "Unknown"))
         full_name = first.get("name", "")
@@ -762,18 +804,23 @@ class CollegeDetailsService:
         branches = sorted({row.get("branch") for row in records if row.get("branch")})
         relevant = [row for row in records if row.get("branch") in branches]
 
+        website_md = _website_markdown(info)
+        admission_url = verified_college_page(info, "admission_website")
+        contact_url = verified_college_page(info, "contact_page")
         lines = [
             f"## 🏫 {name}",
             "",
             "### College profile",
             f"- **College code:** `{code}`",
             f"- **Location / district:** {first.get('district', 'Data not available')}",
-            f"- **Ownership type:** {_verified_or_dna(info.get('ownership'))}",
-            f"- **Autonomous status:** {_verified_or_dna(info.get('autonomous_status'))}",
+            f"- **Ownership type:** {_verified_or_dna(verified_college_metadata(info, 'ownership'))}",
+            f"- **Autonomous status:** {_verified_or_dna(verified_college_metadata(info, 'autonomous_status'))}",
             f"- **Address:** {address}",
-            f"- **Official website:** {_verified_or_dna(info.get('official_website'))}",
-            f"- **Contact information:** {_verified_or_dna(info.get('contact_details'))}",
-            f"- **Tuition fees (annual):** {_verified_or_dna(_format_fee_summary(info.get('tuition_fees')))}",
+            f"- **Official website:** {website_md}",
+            f"- **Admissions page:** {f'[Visit Admissions Page ({admission_url})]({admission_url})' if admission_url else 'Data not available'}",
+            f"- **Contact page:** {f'[Visit Contact Page ({contact_url})]({contact_url})' if contact_url else 'Data not available'}",
+            f"- **Contact information:** {_verified_or_dna(verified_college_metadata(info, 'contact_details'))}",
+            f"- **Tuition fees (annual):** {_verified_or_dna(_format_fee_summary(verified_college_metadata(info, 'tuition_fees')))}",
             f"- **Hostel fees:** {_verified_or_dna(hostel_obj.get('annual_hostel_fee'))}",
             "",
             "### Admission information",
@@ -825,18 +872,19 @@ class CollegeDetailsService:
             ("Internship opportunities", _verified_or_dna(placement.get("internship_info"))),
             ("Laboratory facilities", "Data not available"),
             ("Library", "Data not available"),
-            ("Hostel availability", _verified_or_dna(_format_hostel_summary(info.get("hostel_availability")))),
+            ("Hostel availability", _verified_or_dna(_format_hostel_summary(hostel_value))),
             ("Transport facilities", "Data not available"),
             ("Campus facilities", "Data not available"),
         ]
         for label, val in placement_fields:
             lines.append(f"- **{label}:** {val}")
-        verification_date = _verified_or_dna(info.get("verification_date"))
-        source_urls = info.get("source_urls") or []
-        if verification_date != "Data not available":
-            lines.append(f"- **Last verified:** {verification_date}")
-        if source_urls:
-            lines.append(f"- **Verified sources:** {', '.join(source_urls)}")
+        website_sources = info.get("website_verification_sources") or []
+        website_verification_date = info.get("website_verification_date")
+        if verified_official_website(info) and website_sources:
+            verified_on = f" (checked {website_verification_date})" if website_verification_date else ""
+            lines.append(
+                f"- **Official website evidence{verified_on}:** {', '.join(website_sources)}"
+            )
         if info.get("data_quality_note"):
             lines.append(f"- **Data quality note:** {info['data_quality_note']}")
         lines.extend([
@@ -852,9 +900,9 @@ class CollegeComparisonService:
 
     @staticmethod
     def render(codes: Sequence[str], state: Dict) -> str:
-        unique_codes = list(dict.fromkeys(codes))[:3]
+        unique_codes = list(dict.fromkeys(codes))[:4]
         if len(unique_codes) < 2:
-            return "Choose two or three colleges to compare, for example: `compare college 1 and college 2`."
+            return "Choose two to four colleges to compare, for example: `compare college 1 and college 2`."
         records_by_code = {code: chatbot.find_by_code(code) for code in unique_codes}
         missing = [code for code, rows in records_by_code.items() if not rows]
         if missing:
@@ -880,8 +928,8 @@ class CollegeComparisonService:
                 records_by_code[code][0].get("district", "Data not available")
                 for code in unique_codes
             ]),
-            ("Ownership type", [_verified_or_dna(infos[c].get("ownership")) for c in unique_codes]),
-            ("Autonomous status", [_verified_or_dna(infos[c].get("autonomous_status")) for c in unique_codes]),
+            ("Ownership type", [_verified_or_dna(verified_college_metadata(infos[c], "ownership")) for c in unique_codes]),
+            ("Autonomous status", [_verified_or_dna(verified_college_metadata(infos[c], "autonomous_status")) for c in unique_codes]),
             ("Annual tuition fee", [_verified_or_dna(_format_fee_summary(infos[c].get("tuition_fees"))) for c in unique_codes]),
         ]
 
@@ -914,7 +962,7 @@ class CollegeComparisonService:
             ("Average placement", [_verified_or_dna(_format_placement_summary(infos[c].get("placement_statistics"))[1]) for c in unique_codes]),
             ("Highest package", [_verified_or_dna(_format_placement_summary(infos[c].get("placement_statistics"))[2]) for c in unique_codes]),
             ("Hostel", [_verified_or_dna(_format_hostel_summary(infos[c].get("hostel_availability"))) for c in unique_codes]),
-            ("Official website", [_verified_or_dna(infos[c].get("official_website")) for c in unique_codes]),
+            ("Official website", [_website_markdown(infos[c], short=True) for c in unique_codes]),
         ])
         for label, row_values in values:
             lines.append(f"| **{label}** | " + " | ".join(row_values) + " |")
@@ -930,14 +978,12 @@ class QueryRouter:
 
     @staticmethod
     def recommendation_index(text: str, state: Dict) -> Optional[int]:
-        match = re.search(r"\bcollege\s+(?:number\s+)?([1-9]\d?)\b", text.lower())
-        if not match:
-            match = re.search(r"\b(?:college\s+)?#([1-9]\d?)\b", text.lower())
-        if not match:
+        recs = state.get("recommendations", [])
+        if not recs:
             return None
-        index = int(match.group(1))
-        if 1 <= index <= len(state.get("recommendations", [])):
-            return index
+        idx = chatbot._extract_displayed_college_index(text)
+        if idx is not None and 1 <= idx <= len(recs):
+            return idx
         return None
 
     @staticmethod
@@ -948,11 +994,16 @@ class QueryRouter:
             if code in chatbot.COLLEGE_CODE_NAME_MAP:
                 codes.append(code)
 
-        for match in re.finditer(r"\bcollege\s+(?:number\s+)?([1-9]\d?)\b", text.lower()):
+        recs = state.get("recommendations", [])
+        for match in re.finditer(r"\b(?:college|option)\s+(?:number\s+)?([1-9]\d?)\b", text.lower()):
             index = int(match.group(1))
-            recs = state.get("recommendations", [])
             if 1 <= index <= len(recs):
                 codes.append(str(recs[index - 1].get("code")))
+        if re.search(r"\bcompare\b", text, re.IGNORECASE) and recs:
+            for match in re.finditer(r"\b([1-9]\d?)\b", text.lower()):
+                index = int(match.group(1))
+                if 1 <= index <= len(recs):
+                    codes.append(str(recs[index - 1].get("code")))
 
         selected = state.get("selected_college")
         if selected and re.search(r"\b(?:it|this college|that college|with it)\b", text, re.IGNORECASE):
@@ -1442,7 +1493,8 @@ class CounsellingFlowService:
         if any(word in lower for word in ("placement", "package", "salary", "hostel", "recruiter", "internship", "infrastructure", "faculty", "website", "contact", "fee", "fees")):
             code = str(state.get("selected_college") or "")
             info = (getattr(chatbot, "COLLEGE_INFO", {}) or {}).get(code, {})
-            placement = info.get("placement_statistics") if isinstance(info.get("placement_statistics"), dict) else {}
+            placement_value = verified_college_metadata(info, "placement_statistics")
+            placement = placement_value if isinstance(placement_value, dict) else {}
             if "placement" in lower or "package" in lower or "salary" in lower:
                 pct, avg, high, _, yr = _format_placement_summary(placement)
                 med = _verified_or_dna(placement.get("median_package"))
@@ -1462,19 +1514,23 @@ class CounsellingFlowService:
                 if intern != "Data not available":
                     return f"**Internship information:** {intern}"
             if "hostel" in lower:
-                hostel = _verified_or_dna(_format_hostel_summary(info.get("hostel_availability")))
+                hostel = _verified_or_dna(
+                    _format_hostel_summary(verified_college_metadata(info, "hostel_availability"))
+                )
                 if hostel != "Data not available":
                     return f"**Hostel availability:** {hostel}"
             if "fee" in lower:
-                tfee = _verified_or_dna(_format_fee_summary(info.get("tuition_fees")))
+                tfee = _verified_or_dna(
+                    _format_fee_summary(verified_college_metadata(info, "tuition_fees"))
+                )
                 if tfee != "Data not available":
                     return f"**Tuition fee (annual):** {tfee}"
             if "website" in lower:
-                web = _verified_or_dna(info.get("official_website"))
-                if web != "Data not available":
-                    return f"**Official website:** {web}"
+                web = verified_official_website(info)
+                if web:
+                    return f"**Official website:** [{web}]({web})"
             if "contact" in lower:
-                contact = _verified_or_dna(info.get("contact_details"))
+                contact = _verified_or_dna(verified_college_metadata(info, "contact_details"))
                 if contact != "Data not available":
                     return f"**Contact information:** {contact}"
             labels = {

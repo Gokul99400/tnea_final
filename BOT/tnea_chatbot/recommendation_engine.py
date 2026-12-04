@@ -6,6 +6,11 @@ import hashlib
 import math
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Sequence
+from college_data_service import (
+    verified_college_metadata,
+    verified_college_page,
+    verified_official_website,
+)
 
 
 COMMUNITIES = ("OC", "BC", "BCM", "MBC", "SC", "SCA", "ST")
@@ -170,22 +175,13 @@ def filter_by_verified_metadata(
     for record in candidates:
         code = str(record.get("code", "")).strip()
         entry = college_info.get(code, {})
-        claimed_verified = entry.get("verification_status") in {"verified", "partial"}
-        source_urls = entry.get("source_urls") or ([] if not entry.get("official_website") else [entry.get("official_website")])
-
-        verified_ownership = None
-        if claimed_verified and source_urls:
-            value = entry.get("ownership")
-            if value not in (None, "", "Data Not Available", "Unavailable"):
-                verified_ownership = str(value)
-
-        verified_autonomous = None
-        if claimed_verified and source_urls:
-            value = entry.get("autonomous_status")
-            if value == "Autonomous":
-                verified_autonomous = True
-            elif value == "Non-Autonomous":
-                verified_autonomous = False
+        verified_ownership = verified_college_metadata(entry, "ownership")
+        autonomous_status = verified_college_metadata(entry, "autonomous_status")
+        verified_autonomous = (
+            autonomous_status == "Autonomous"
+            if autonomous_status in {"Autonomous", "Non-Autonomous"}
+            else None
+        )
 
         include = True
         if ownership:
@@ -283,19 +279,13 @@ def rank_colleges(
             reasons.append("includes a compatible historical cutoff comparison")
 
         entry = college_info.get(code, {})
-        claimed_verified = entry.get("verification_status") in {"verified", "partial"}
-        source_urls = entry.get("source_urls") or ([] if not entry.get("official_website") else [entry.get("official_website")])
-        verified_ownership = None
-        verified_autonomous = None
-        if claimed_verified and source_urls:
-            value = entry.get("ownership")
-            if value not in (None, "", "Data Not Available", "Unavailable"):
-                verified_ownership = str(value)
-            value = entry.get("autonomous_status")
-            if value == "Autonomous":
-                verified_autonomous = True
-            elif value == "Non-Autonomous":
-                verified_autonomous = False
+        verified_ownership = verified_college_metadata(entry, "ownership")
+        autonomous_status = verified_college_metadata(entry, "autonomous_status")
+        verified_autonomous = (
+            autonomous_status == "Autonomous"
+            if autonomous_status in {"Autonomous", "Non-Autonomous"}
+            else None
+        )
 
         if ownership and verified_ownership:
             normalized = "Private" if str(ownership).lower() in {"private", "self financing"} else str(ownership)
@@ -307,10 +297,21 @@ def rank_colleges(
                 score += 15
                 reasons.append("matches verified autonomous status")
 
+        verified_website = verified_official_website(entry)
+        admission_website = verified_college_page(entry, "admission_website")
+        contact_page = verified_college_page(entry, "contact_page")
+
+        autonomous_display = None
+        if entry.get("autonomous_status") in {"Autonomous", "Non-Autonomous"} and (
+            entry.get("autonomous_status_verified") is True
+        ):
+            autonomous_display = str(entry["autonomous_status"])
+
         ranked.append({
             "rank": 0,
             "code": code,
             "name": str(record.get("name", "")),
+            "address": str(entry.get("address") or record.get("name", "")),
             "district": district,
             "branch": branch,
             "cutoff": historical if historical is not None else None,
@@ -326,6 +327,11 @@ def rank_colleges(
             "provenance_status": PROVENANCE_2025,
             "ownership": verified_ownership,
             "autonomous": verified_autonomous,
+            "autonomous_status": autonomous_display,
+            "official_website": verified_website,
+            "admission_website": admission_website,
+            "contact_page": contact_page,
+            "website_verified": bool(verified_website),
             "explanation": "; ".join(reasons) if reasons else "matches the supported mandatory filters",
             "_score": score,
         })
@@ -374,17 +380,25 @@ def build_recommendation_response(
     if not validation["valid"]:
         return "## No Recommendations\n\n" + "\n".join(f"- {error}" for error in validation["errors"])
 
+    branch_display_map = {
+        "PETROLEUM": "Petroleum Engineering",
+        "CHEMICAL": "Chemical Engineering",
+        "BIOTECH": "Biotechnology",
+        "BIOMED": "Biomedical Engineering",
+        "INDUSTRIAL_BIOTECH": "Industrial Biotechnology",
+        "BIOTECH_BIOCHEM": "Biotechnology and Biochemical Engineering",
+    }
+
+    def _fmt_branch(b: str) -> str:
+        return branch_display_map.get(str(b).strip().upper(), str(b))
+
     rows = list(recommendations)
     if limit is not None:
         rows = rows[:limit]
     if not rows:
         districts = ", ".join(profile.get("district_preferences") or profile.get("districts") or []) or "Any"
         raw_branches = profile.get("branch_preferences") or profile.get("branches") or []
-        branch_labels = []
-        for branch in raw_branches:
-            label = "Petroleum Engineering" if str(branch).strip().upper() == "PETROLEUM" else str(branch)
-            branch_labels.append(label)
-        branches = ", ".join(branch_labels) or "Any"
+        branches = ", ".join(_fmt_branch(branch) for branch in raw_branches) or "Any"
         return (
             "## No Exact Matches Found\n\n"
             f"**Category:** {COMMUNITY_DISPLAY.get(validation['community'], validation['community'])} | "
@@ -398,25 +412,28 @@ def build_recommendation_response(
         f"{validation['cutoff']:g}/200" if validation["cutoff_type"] == "official_normalized" and validation["cutoff"] is not None
         else "Not compatible for historical comparison"
     )
+    branch_summary = ", ".join(
+        _fmt_branch(b) for b in (profile.get("branch_preferences") or profile.get("branches") or [])
+    ) or "Any"
     lines = [
         "## College Recommendations",
         "",
-        f"**Cutoff:** {cutoff_text}",
-        f"**Category:** {COMMUNITY_DISPLAY.get(validation['community'], validation['community'])}",
-        f"**Community:** {validation['community']} | "
+        f"**Cutoff:** {cutoff_text} | **Category:** {COMMUNITY_DISPLAY.get(validation['community'], validation['community'])} ({validation['community']})",
         f"**District:** {', '.join(profile.get('district_preferences') or profile.get('districts') or []) or 'Any'} | "
-        f"**Branch:** {', '.join(profile.get('branch_preferences') or profile.get('branches') or []) or 'Any'}",
+        f"**Branch:** {branch_summary} | **Dataset Year:** 2025",
         "",
-        "| Rank | Code | College | District | Requested Branch | Dataset Branch | Community | Year | Historical Cutoff | Difference |",
-        "|---:|:---:|:--------|:---------|:-----------------|:---------------|:----------|---:|------------------:|-----------:|",
+        "| # | Code | College | District | Branch | Cutoff (2025) | Diff | Official Website |",
+        "|--:|:----:|:--------|:---------|:-------|--------------:|-----:|:-----------------|",
     ]
     for row in rows:
         student_diff = "N/A" if row["difference"] is None else f"{row['difference']:+g}"
         historical = "N/A" if row["historical_cutoff"] is None else f"{row['historical_cutoff']:g}"
+        short_name = str(row["name"]).split(",", 1)[0].strip()
+        web_url = row.get("official_website")
+        web_cell = f"[Visit]({web_url})" if row.get("website_verified") and web_url else "Not verified"
         lines.append(
-            f"| {row['rank']} | `{row['code']}` | {row['name']} | {row['district']} | "
-            f"{row['requested_branch']} | {row['dataset_branch']} | {row['community']} | "
-            f"{row['admission_year']} | {historical} | {student_diff} |"
+            f"| {row['rank']} | `{row['code']}` | {short_name} | {row['district']} | "
+            f"{row['dataset_branch']} | {historical} | {student_diff} | {web_cell} |"
         )
     lines.extend([
         "",
@@ -424,12 +441,7 @@ def build_recommendation_response(
         "UNVERIFIED HISTORICAL DATASET - ADMISSION YEAR 2025. "
         "No admission probability or admission guarantee is implied.",
         "",
-    ])
-    for row in rows:
-        lines.append(f"**{row['rank']}. {row['name']} (`{row['code']}`):** {generate_recommendation_explanation(row)}")
-    lines.extend([
-        "",
-        "Type **`more`** for additional colleges or compare/select a college by number.",
+        "Type **`college 1`** (or **`college 2`**) for complete details, **`more`** for additional colleges, or use the interactive cards below.",
     ])
     return "\n".join(lines)
 

@@ -85,6 +85,7 @@ class Stage6StreamlitUITests(unittest.TestCase):
         at = self.run_app()
         at.chat_input[0].set_value("Suggest CSE colleges in Chennai for 185 BC").run()
         page_text = "\n".join(str(value.value) for value in at.markdown if getattr(value, "value", None))
+        page_text += "\n" + "\n".join(str(value.value) for value in at.caption if getattr(value, "value", None))
         self.assertIn("no admission probability", page_text.lower())
         self.assertIn("unverified historical dataset", page_text.lower())
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import difflib
 from typing import Dict, Iterable, List, Optional
 import re
 
@@ -36,15 +37,25 @@ BOARD_ALIASES = (
 )
 
 BRANCH_ALIASES = (
-    ("CSE", ("cse", "computer science")),
-    ("CSE_AIML", ("cse ai", "ai and ml", "ai & ml", "artificial intelligence and machine learning")),
+    ("CSE_AIML", ("cse ai", "cse (ai & ml)", "ai and ml", "ai & ml", "artificial intelligence and machine learning")),
     ("CSE_DS", ("cse data science", "computer science data science")),
     ("AI_DS", ("ai & ds", "ai and ds", "artificial intelligence and data science")),
+    ("CSE", ("cse", "computer science and engineering", "computer science")),
     ("IT", ("it", "information technology")),
-    ("ECE", ("ece", "electronics and communication")),
-    ("EEE", ("eee", "electrical and electronics")),
+    ("ECE", ("ece", "electronics and communication engineering", "electronics and communication")),
+    ("EEE", ("eee", "electrical and electronics engineering", "electrical and electronics")),
     ("VLSI", ("vlsi",)),
-    ("MECH", ("mechanical",)),
+    ("INDUSTRIAL_BIOTECH", ("industrial biotechnology", "industrial bio technology")),
+    ("BIOTECH_BIOCHEM", ("biotechnology and biochemical engineering", "bio technology and bio chemical engineering")),
+    ("BIOMED", ("biomedical engineering", "bio medical engineering", "biomedical", "bio medical")),
+    ("BIOTECH", ("biotechnology", "bio technology", "biotech", "bio tech", "bio")),
+    ("CHEMICAL", ("chemical engineering", "chemical engineer", "chemical engg", "chemical eng.", "chemical")),
+    ("CHEMICAL", ("chemcical enginerring", "chemical enginerring", "chemcial engg", "chemcal engineering")),
+    ("CIVIL", ("civil engineering", "civil")),
+    ("MECH", ("mechanical engineering", "mechanical", "mech")),
+    ("AERONAUTICAL", ("aeronautical engineering", "aeronautical", "aero")),
+    ("AEROSPACE", ("aerospace engineering", "aerospace")),
+    ("AUTOMOBILE", ("automobile engineering", "automobile")),
 )
 
 
@@ -127,17 +138,52 @@ def extract_entities(text: str) -> ExtractionResult:
                 "district",
                 ExtractedEntity(district, 0.97, district),
             )
+    if "district" not in entities:
+        district_stop_words = {
+            "college", "colleges", "district", "engineering", "branch", "branches",
+            "cutoff", "marks", "government", "private", "options", "courses",
+            "details", "compare", "explain", "chemical", "petroleum", "mechanical",
+        }
+        best_matches = {}
+        for word in re.findall(r"[a-z]+", low):
+            if len(word) < 5 or word in district_stop_words:
+                continue
+            matches = sorted(
+                (
+                    (district, difflib.SequenceMatcher(None, word, district.lower()).ratio())
+                    for district in DISTRICTS
+                ),
+                key=lambda item: item[1],
+                reverse=True,
+            )
+            if matches and matches[0][1] >= 0.72:
+                best_matches[matches[0][0]] = max(
+                    best_matches.get(matches[0][0], 0.0),
+                    matches[0][1],
+                )
+        if best_matches:
+            ranked_districts = sorted(best_matches.items(), key=lambda item: item[1], reverse=True)
+            if len(ranked_districts) == 1 or ranked_districts[0][1] - ranked_districts[1][1] >= 0.06:
+                district = ranked_districts[0][0]
+                entities["district"] = ExtractedEntity(district, ranked_districts[0][1], district)
 
-    branches: List[str] = []
-    branch_spans: List[str] = []
+    branch_hits = []
     for branch, aliases in BRANCH_ALIASES:
         for alias in aliases:
             match = re.search(r"(?<![a-z])" + re.escape(alias) + r"(?![a-z])", low)
             if match:
-                if branch not in branches:
-                    branches.append(branch)
-                    branch_spans.append(match.group(0))
-                break
+                branch_hits.append((len(alias), match.start(), match.end(), branch, match.group(0)))
+    branch_hits.sort(key=lambda item: (-item[0], item[1]))
+    occupied = []
+    ordered_branches = []
+    for _, start, end, branch, span_txt in branch_hits:
+        if any(s <= start < e or s < end <= e for s, e in occupied):
+            continue
+        occupied.append((start, end))
+        ordered_branches.append((start, branch, span_txt))
+    ordered_branches.sort(key=lambda item: item[0])
+    branches = list(dict.fromkeys(b for _, b, _ in ordered_branches))
+    branch_spans = [s for _, _, s in ordered_branches]
     if branches:
         entities["branches"] = ExtractedEntity(
             branches,

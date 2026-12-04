@@ -276,8 +276,8 @@ class Stage2DataEnrichmentAndQualityTests(unittest.TestCase):
         self.assertEqual(audit["in_memory_duplicate_keys"], 0)
         self.assertEqual(audit["invalid_college_codes"], [])
         self.assertEqual(audit["missing_from_info_db"], [])
-        self.assertEqual(audit["verified_colleges"], 38)
-        self.assertEqual(audit["unverified_colleges"], 359)
+        self.assertEqual(audit["verified_colleges"], 3)
+        self.assertEqual(audit["unverified_colleges"], 394)
         self.assertEqual(audit["colleges_with_placement_data"], 15)
         self.assertEqual(audit["colleges_with_fee_info"], 38)
         self.assertEqual(audit["colleges_with_hostel_info"], 15)
@@ -285,11 +285,11 @@ class Stage2DataEnrichmentAndQualityTests(unittest.TestCase):
         self.assertTrue(any("5010" in note for note in audit["district_anomalies"]))
 
     def test_verified_classification_does_not_infer_from_college_name(self):
-        # Verified Anna Univ CEG ("1")
+        # A verified website does not make unrelated institutional metadata verified.
         ceg_own = EnrichedRecommendationHelper.get_verified_ownership("1", chatbot.COLLEGE_INFO)
         ceg_auto = EnrichedRecommendationHelper.get_verified_autonomous("1", chatbot.COLLEGE_INFO)
-        self.assertEqual(ceg_own, "Government")
-        self.assertTrue(ceg_auto)
+        self.assertIsNone(ceg_own)
+        self.assertIsNone(ceg_auto)
 
         # Unverified college 2347 must stay "Data Not Available", never guessed from name
         avs_own = EnrichedRecommendationHelper.get_verified_ownership("2347", chatbot.COLLEGE_INFO)
@@ -330,8 +330,8 @@ class Stage2DataEnrichmentAndQualityTests(unittest.TestCase):
     def test_details_and_comparison_integrate_verified_and_unverified_records(self):
         # Verified college code 1 (CEG) & 2006 (PSG) & 1315 (SSN)
         det_ceg = CollegeDetailsService.render("1", {"cutoff": 195, "category": "BC"})
-        self.assertIn("Government", det_ceg)
-        self.assertIn("Autonomous", det_ceg)
+        self.assertIn("**Ownership type:** Data not available", det_ceg)
+        self.assertIn("**Autonomous status:** Data not available", det_ceg)
         self.assertIn("ceg.annauniv.edu", det_ceg)
         self.assertIn("Data not available", det_ceg)  # missing lab/library remain explicit
 

@@ -97,13 +97,12 @@ def resolve_follow_up(text: str, state: Dict) -> FollowUpResolution:
                 message=f"Keeping your other preferences unchanged, I will change the community to {community}.",
             )
 
-    if re.search(r"\b(?:change|add|remove|i meant|prefer)\b.*\b(?:branch|cse|ece|eee|it|ai|mechanical)\b", low):
-        if "branches" in entities:
-            return FollowUpResolution(
-                "branch_change",
-                {"branches": entities["branches"].value},
-                message="Keeping your other preferences unchanged, I will update the branch preference.",
-            )
+    if "branches" in entities and re.search(r"\b(?:change|add|remove|i meant|prefer|switch|to)\b", low):
+        return FollowUpResolution(
+            "branch_change",
+            {"branches": entities["branches"].value},
+            message="Keeping your other preferences unchanged, I will update the branch preference.",
+        )
 
     if re.search(r"\b(?:actually|i meant|change|correct)\b.*\b(?:cutoff|marks)\b", low):
         if "cutoff" in entities:

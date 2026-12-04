@@ -7,10 +7,72 @@ import json
 from pathlib import Path
 import re
 from typing import Dict, List, Optional, Tuple
+from urllib.parse import urlsplit
 
 DATA_DIR = Path(__file__).resolve().parent
 COLLEGE_INFO_FILE = DATA_DIR / "college_info.json"
 DNA = "Data Not Available"
+
+
+def verified_official_website(info: Dict) -> Optional[str]:
+    """Return a college website only when its explicit verification evidence matches."""
+    if info.get("website_verified") is not True:
+        return None
+
+    website = str(info.get("official_website") or "").strip()
+    parsed_website = urlsplit(website)
+    if parsed_website.scheme not in {"http", "https"} or not parsed_website.hostname:
+        return None
+
+    website_host = parsed_website.hostname.lower().removeprefix("www.")
+    sources = info.get("website_verification_sources")
+    if not isinstance(sources, list):
+        return None
+    for source in sources:
+        parsed_source = urlsplit(str(source).strip())
+        if (
+            parsed_source.scheme in {"http", "https"}
+            and parsed_source.hostname
+            and parsed_source.hostname.lower().removeprefix("www.") == website_host
+        ):
+            return website
+    return None
+
+
+def verified_college_metadata(info: Dict, field: str) -> Optional[object]:
+    """Return a college metadata value only when that field is explicitly verified."""
+    verification_field = {
+        "ownership": "ownership_verified",
+        "autonomous_status": "autonomous_status_verified",
+        "contact_details": "contact_details_verified",
+        "tuition_fees": "tuition_fees_verified",
+        "hostel_availability": "hostel_availability_verified",
+        "placement_statistics": "placement_statistics_verified",
+    }.get(field)
+    value = info.get(field)
+    if verification_field and info.get(verification_field) is True and _is_available(value):
+        return value
+    return None
+
+
+def verified_college_page(info: Dict, field: str) -> Optional[str]:
+    """Return optional college pages only on the verified official site's host."""
+    website = verified_official_website(info)
+    page = str(info.get(field) or "").strip()
+    if not website or field not in {"admission_website", "contact_page"}:
+        return None
+
+    parsed_website = urlsplit(website)
+    parsed_page = urlsplit(page)
+    if (
+        parsed_page.scheme in {"http", "https"}
+        and parsed_page.hostname
+        and parsed_page.hostname.lower().removeprefix("www.")
+        == parsed_website.hostname.lower().removeprefix("www.")
+    ):
+        return page
+    return None
+
 
 # Verified Tamil Nadu district adjacency map (canonical 38 districts)
 NEARBY_DISTRICTS: Dict[str, List[str]] = {
@@ -181,8 +243,18 @@ class CollegeDataQualityService:
         now = datetime(2026, 12, 2)
 
         for code, entry in college_info.items():
-            status = entry.get("verification_status", "unverified")
-            if status in {"verified", "partial"}:
+            has_verified_metadata = any(
+                verified_college_metadata(entry, field) is not None
+                for field in (
+                    "ownership",
+                    "autonomous_status",
+                    "contact_details",
+                    "tuition_fees",
+                    "hostel_availability",
+                    "placement_statistics",
+                )
+            ) or verified_official_website(entry) is not None
+            if has_verified_metadata:
                 verified_count += 1
             else:
                 unverified_count += 1
@@ -248,22 +320,39 @@ class CollegeDetailsService:
         district = info.get("district") or (cutoff_records[0].get("district", DNA) if cutoff_records else DNA)
         year = cutoff_records[0].get("year", "2025") if cutoff_records else "2025"
 
-        ownership = info.get("ownership") if _is_available(info.get("ownership")) else DNA
-        autonomous = info.get("autonomous_status") if _is_available(info.get("autonomous_status")) else DNA
-        website = info.get("official_website") if _is_available(info.get("official_website")) else DNA
-        contact = info.get("contact_details") if _is_available(info.get("contact_details")) else DNA
-        fees = _format_fee_summary(info.get("tuition_fees"))
-        hostel = _format_hostel_summary(info.get("hostel_availability"))
-        pct, avg_pkg, high_pkg, recruiters, plac_yr = _format_placement_summary(info.get("placement_statistics"))
-        plac_obj = info.get("placement_statistics") if isinstance(info.get("placement_statistics"), dict) else {}
+        raw_website = verified_official_website(info)
+        website = (
+            f"[Visit Official Website ({raw_website})]({raw_website})"
+            if raw_website
+            else "Official website not verified"
+        )
+        raw_adm = verified_college_page(info, "admission_website")
+        admission_link = (
+            f"[Admissions Page]({raw_adm})"
+            if raw_adm
+            else DNA
+        )
+        raw_cnt = verified_college_page(info, "contact_page")
+        contact_link = (
+            f"[Contact Page]({raw_cnt})"
+            if raw_cnt
+            else DNA
+        )
+        ownership = verified_college_metadata(info, "ownership") or DNA
+        autonomous = verified_college_metadata(info, "autonomous_status") or DNA
+        contact = verified_college_metadata(info, "contact_details") or DNA
+        fees = _format_fee_summary(verified_college_metadata(info, "tuition_fees"))
+        hostel = _format_hostel_summary(verified_college_metadata(info, "hostel_availability"))
+        placement = verified_college_metadata(info, "placement_statistics")
+        pct, avg_pkg, high_pkg, recruiters, plac_yr = _format_placement_summary(placement)
+        plac_obj = placement if isinstance(placement, dict) else {}
         intern_info = str(plac_obj.get("internship_info") or DNA)
 
-        sources = info.get("source_urls") or []
-        v_date = info.get("verification_date") or DNA
-        v_status = info.get("verification_status", "unverified")
+        website_sources = info.get("website_verification_sources") or [] if raw_website else []
+        website_verification_date = info.get("website_verification_date") or DNA if raw_website else DNA
 
         lines = [
-            f"## 🏫 {name} (Code: `{code}`)",
+            f"## {name} (Code: `{code}`)",
             "",
             "| Attribute | Value |",
             "|:----------|:------|",
@@ -273,6 +362,8 @@ class CollegeDetailsService:
             f"| **Ownership Type** | {ownership} |",
             f"| **Autonomous Status** | {autonomous} |",
             f"| **Official Website** | {website} |",
+            f"| **Admission Website** | {admission_link} |",
+            f"| **Contact Page** | {contact_link} |",
             f"| **Contact Info** | {contact} |",
             f"| **Tuition Fees** | {fees} |",
             f"| **Hostel** | {hostel} |",
@@ -281,13 +372,20 @@ class CollegeDetailsService:
             f"| **Highest Package** | {high_pkg} |",
             f"| **Top Recruiters** | {recruiters} |",
             f"| **Internships** | {intern_info} |",
-            f"| **Placement Year / Verification** | {plac_yr} (`{v_status}`, verified: {v_date}) |",
+            f"| **Placement Year** | {plac_yr} |",
             "",
         ]
+        lines.append(
+            "> Ownership, autonomy, contact, fees, hostel, and placement values are shown only "
+            "when the corresponding verification evidence is recorded. Cutoffs are historical dataset values."
+        )
         if info.get("data_quality_note"):
             lines.append(f"> ⚠️ **Data Quality Note:** {info['data_quality_note']}\n")
-        if sources:
-            lines.append("**Verified Sources:** " + " | ".join(sources))
+        if website_sources:
+            lines.append(
+                f"**Official website evidence (checked {website_verification_date}):** "
+                + " | ".join(website_sources)
+            )
             lines.append("")
 
         if cutoff_records:
@@ -336,7 +434,7 @@ class CollegeComparisonService:
         branch_filter: Optional[str] = None,
     ) -> str:
         cols = []
-        for code in codes[:3]:
+        for code in codes[:4]:
             recs = find_by_code_fn(code)
             info = college_info.get(str(code), {})
             if not recs and not info:
@@ -347,23 +445,27 @@ class CollegeComparisonService:
         if len(cols) < 2:
             return "Could not load verified records for at least two colleges to compare."
 
+        def _fmt_web(info_dict: Dict) -> str:
+            raw_u = verified_official_website(info_dict)
+            return f"[{raw_u}]({raw_u})" if raw_u else "Official website not verified"
+
         headers = " | ".join(name for _, name, _, _ in cols)
         sep = "|".join(":--------" for _ in cols)
         lines = [
-            "## 🔍 College Comparison",
+            "## College Comparison",
             "",
             f"| Feature | {headers} |",
             f"|:--------|{sep}|",
             "| **College Code** | " + " | ".join(f"`{c}`" for c, _, _, _ in cols) + " |",
             "| **District** | " + " | ".join(str(i.get("district") or (r[0].get("district", DNA) if r else DNA)) for _, _, r, i in cols) + " |",
-            "| **Ownership** | " + " | ".join(str(i.get("ownership") or DNA) for _, _, _, i in cols) + " |",
-            "| **Autonomous** | " + " | ".join(str(i.get("autonomous_status") or DNA) for _, _, _, i in cols) + " |",
-            "| **Website** | " + " | ".join(str(i.get("official_website") or DNA) for _, _, _, i in cols) + " |",
-            "| **Tuition Fees** | " + " | ".join(_format_fee_summary(i.get("tuition_fees")) for _, _, _, i in cols) + " |",
-            "| **Hostel** | " + " | ".join(_format_hostel_summary(i.get("hostel_availability")) for _, _, _, i in cols) + " |",
-            "| **Placements** | " + " | ".join(_format_placement_summary(i.get("placement_statistics"))[0] for _, _, _, i in cols) + " |",
-            "| **Avg / Median Pkg** | " + " | ".join(_format_placement_summary(i.get("placement_statistics"))[1] for _, _, _, i in cols) + " |",
-            "| **Highest Package** | " + " | ".join(_format_placement_summary(i.get("placement_statistics"))[2] for _, _, _, i in cols) + " |",
+            "| **Ownership** | " + " | ".join(verified_college_metadata(i, "ownership") or DNA for _, _, _, i in cols) + " |",
+            "| **Autonomous** | " + " | ".join(verified_college_metadata(i, "autonomous_status") or DNA for _, _, _, i in cols) + " |",
+            "| **Website** | " + " | ".join(_fmt_web(i) for _, _, _, i in cols) + " |",
+            "| **Tuition Fees** | " + " | ".join(_format_fee_summary(verified_college_metadata(i, "tuition_fees")) for _, _, _, i in cols) + " |",
+            "| **Hostel** | " + " | ".join(_format_hostel_summary(verified_college_metadata(i, "hostel_availability")) for _, _, _, i in cols) + " |",
+            "| **Placements** | " + " | ".join(_format_placement_summary(verified_college_metadata(i, "placement_statistics"))[0] for _, _, _, i in cols) + " |",
+            "| **Avg / Median Pkg** | " + " | ".join(_format_placement_summary(verified_college_metadata(i, "placement_statistics"))[1] for _, _, _, i in cols) + " |",
+            "| **Highest Package** | " + " | ".join(_format_placement_summary(verified_college_metadata(i, "placement_statistics"))[2] for _, _, _, i in cols) + " |",
             "| **Branches Offered** | " + " | ".join(str(len({x.get('branch') for x in r})) for _, _, r, _ in cols) + " |",
             "",
         ]
@@ -414,20 +516,12 @@ class CollegeRecommendationService:
     @staticmethod
     def get_verified_ownership(code: str, college_info: Dict[str, Dict]) -> Optional[str]:
         entry = college_info.get(str(code), {})
-        if entry.get("verification_status") not in {"verified", "partial"} or not entry.get("source_urls"):
-            return None
-        val = entry.get("ownership")
-        if _is_available(val):
-            # Map "Private" -> "Self Financing" internally when needed, or return exact
-            return str(val)
-        return None
+        return verified_college_metadata(entry, "ownership")
 
     @staticmethod
     def get_verified_autonomous(code: str, college_info: Dict[str, Dict]) -> Optional[bool]:
         entry = college_info.get(str(code), {})
-        if entry.get("verification_status") not in {"verified", "partial"} or not entry.get("source_urls"):
-            return None
-        val = entry.get("autonomous_status")
+        val = verified_college_metadata(entry, "autonomous_status")
         if val == "Autonomous":
             return True
         if val == "Non-Autonomous":
@@ -444,18 +538,20 @@ class CollegeRecommendationService:
         for p in priorities:
             p_l = p.lower()
             if "hostel" in p_l:
-                h = info.get("hostel_availability")
+                h = verified_college_metadata(info, "hostel_availability")
                 if isinstance(h, dict) and h.get("available") is True:
                     notes.append("Hostel verified")
             elif "fee" in p_l:
-                if _is_available(info.get("tuition_fees")):
-                    notes.append(f"Fees: {_format_fee_summary(info.get('tuition_fees'))}")
+                tuition = verified_college_metadata(info, "tuition_fees")
+                if tuition is not None:
+                    notes.append(f"Fees: {_format_fee_summary(tuition)}")
             elif "placement" in p_l:
-                pct, avg, _, _, yr = _format_placement_summary(info.get("placement_statistics"))
+                placement = verified_college_metadata(info, "placement_statistics")
+                pct, avg, _, _, yr = _format_placement_summary(placement)
                 if pct != DNA or avg != DNA:
                     notes.append(f"Placements ({yr}): {pct}, {avg}")
             elif "internship" in p_l:
-                plac = info.get("placement_statistics")
+                plac = verified_college_metadata(info, "placement_statistics")
                 if isinstance(plac, dict) and _is_available(plac.get("internship_info")):
                     notes.append("Internship support verified")
         return notes
