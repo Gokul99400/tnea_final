@@ -328,8 +328,22 @@ def submit_turn(user_text: str, flow_service: CounsellingFlowService) -> str:
 
     if start_request(clean):
         st.session_state.counselling_active = True
-        if not st.session_state.counselling_state.get("started"):
-            st.session_state.counselling_state["started"] = True
+        c_state = st.session_state.counselling_state
+        b_state = st.session_state.chatbot_state
+        if not c_state.get("started"):
+            c_state["started"] = True
+        if c_state.get("cutoff") is None and b_state.get("_cutoff_from_marksheet") and b_state.get("cutoff") is not None:
+            c_state["board"] = b_state.get("board")
+            c_state["stream"] = b_state.get("stream")
+            c_state["marks"] = {
+                "maths": b_state.get("maths"),
+                "physics": b_state.get("physics"),
+                "chemistry": b_state.get("chemistry"),
+            }
+            c_state["original_marks"] = dict(b_state.get("original_marks") or {})
+            c_state["cutoff"] = b_state.get("cutoff")
+            c_state["cutoff_status"] = b_state.get("cutoff_status")
+            c_state["cutoff_source"] = "confirmed_marksheet"
 
     try:
         if st.session_state.counselling_active:
@@ -365,7 +379,46 @@ def clear_marksheet_session() -> None:
     st.session_state.marksheet_result = None
     st.session_state.marksheet_error = None
     st.session_state.marksheet_edit_mode = False
+    for key in (
+        "marksheet_board_choice",
+        "marksheet_stream_choice",
+        "marksheet-edit-mathematics",
+        "marksheet-edit-physics",
+        "marksheet-edit-chemistry",
+    ):
+        st.session_state.pop(key, None)
     st.session_state.marksheet_upload_version += 1
+
+
+def start_manual_marksheet_entry() -> None:
+    """Open editable PCM marksheet fields without requiring a PDF upload."""
+    clear_marksheet_session()
+    st.session_state.marksheet_result = {
+        "board": "Tamil Nadu State Board",
+        "stream": "Academic",
+        "academic_year": "unavailable",
+        "student_name": None,
+        "registration_number": None,
+        "subjects": {
+            key: {
+                "obtained_marks": None,
+                "maximum_marks": 100,
+                "page": None,
+                "confidence": None,
+                "conflicting_values": [],
+                "invalid_values": [],
+            }
+            for key in ("mathematics", "physics", "chemistry")
+        },
+        "extraction_method": "manual",
+        "ocr_confidence": None,
+        "warnings": [],
+        "needs_manual_confirmation": True,
+        "validation_errors": ["Enter your Mathematics, Physics, and Chemistry marks below."],
+        "is_valid": False,
+        "confidence": None,
+    }
+    st.session_state.marksheet_edit_mode = True
 
 
 def reset_conversation() -> None:
@@ -394,21 +447,36 @@ def _format_marksheet_review(
         "### Marksheet Successfully Processed",
         f"Board: **{board}**",
         f"Stream: **{stream}**",
+    ]
+    if result.get("student_name"):
+        lines.append(f"Student: **{result['student_name']}**")
+    if result.get("registration_number"):
+        lines.append(f"Register no.: **{result['registration_number']}**")
+    lines.extend([
         "",
         "| Subject | Extracted marks |",
         "|---|---:|",
-    ]
+    ])
     for key, label in labels.items():
         record = result["subjects"][key]
         value = record.get("obtained_marks")
         if value is None:
+            invalid_vals = record.get("invalid_values") or []
             conflicts = record.get("conflicting_values") or []
-            display = f"Needs confirmation ({', '.join(str(v) for v in conflicts)})" if conflicts else "Not found"
+            if invalid_vals:
+                display = f"Invalid ({', '.join(f'{v:g}' for v in invalid_vals)})"
+            elif conflicts:
+                display = f"Needs confirmation ({', '.join(str(v) for v in conflicts)})"
+            else:
+                display = "Not found"
         else:
             display = f"{value:g}/{record.get('maximum_marks', 100):g}"
         lines.append(f"| {label} | {display} |")
     if result.get("extraction_method") == "OCR":
-        method = "OCR"
+        ocr_conf = result.get("ocr_confidence")
+        method = f"OCR (confidence: {ocr_conf:.0%})" if isinstance(ocr_conf, (int, float)) else "OCR"
+    elif result.get("extraction_method") == "manual":
+        method = "Manual entry"
     elif result.get("source_format") == "text":
         method = "TXT/CSV text extraction"
     else:
@@ -475,20 +543,27 @@ def handle_marksheet_upload(uploaded_file) -> Optional[str]:
     st.session_state.marksheet_result = None
     st.session_state.marksheet_error = None
     st.session_state.marksheet_edit_mode = False
-    st.session_state.pop("marksheet_board_choice", None)
-    st.session_state.pop("marksheet_stream_choice", None)
+    for key in (
+        "marksheet_board_choice",
+        "marksheet_stream_choice",
+        "marksheet-edit-mathematics",
+        "marksheet-edit-physics",
+        "marksheet-edit-chemistry",
+    ):
+        st.session_state.pop(key, None)
     filename = uploaded_file.name.lower()
 
     try:
-        if filename.endswith(".pdf"):
-            result = marksheet_service.extract_marksheet(raw_bytes)
-        elif filename.endswith((".txt", ".csv")):
-            if len(raw_bytes) > marksheet_service.max_pdf_bytes:
-                raise PDFMarksheetsError("The uploaded file exceeds the 15 MB upload limit.")
-            result = marksheet_service.extract_from_text(raw_bytes.decode("utf-8-sig"))
-            result["source_format"] = "text"
-        else:
-            raise PDFMarksheetsError("Unsupported file type. Upload a PDF, TXT, or CSV marksheet.")
+        with st.spinner("Processing uploaded marksheet..."):
+            if filename.endswith(".pdf"):
+                result = marksheet_service.extract_marksheet(raw_bytes)
+            elif filename.endswith((".txt", ".csv")):
+                if len(raw_bytes) > marksheet_service.max_pdf_bytes:
+                    raise PDFMarksheetsError("The uploaded file exceeds the 15 MB upload limit.")
+                result = marksheet_service.extract_from_text(raw_bytes.decode("utf-8-sig"))
+                result["source_format"] = "text"
+            else:
+                raise PDFMarksheetsError("Unsupported file type. Upload a PDF, TXT, or CSV marksheet.")
     except UnicodeDecodeError:
         st.session_state.marksheet_error = "The TXT or CSV file is not valid UTF-8 text."
         return f"Could not read the marksheet: {st.session_state.marksheet_error} Please enter your marks manually."
@@ -497,6 +572,8 @@ def handle_marksheet_upload(uploaded_file) -> Optional[str]:
         return f"Could not process the uploaded marksheet: {exc} You can upload another file or enter your marks manually."
 
     st.session_state.marksheet_result = result
+    if not result.get("is_valid") or result.get("extraction_method") == "OCR":
+        st.session_state.marksheet_edit_mode = True
     return _format_marksheet_review(result)
 
 
@@ -693,7 +770,28 @@ with st.sidebar:
             "local_private": True,
         })
 
+    if st.session_state.marksheet_error:
+        st.error(st.session_state.marksheet_error)
+        if st.button(
+            "Enter marks manually",
+            key="marksheet-error-manual-entry",
+            icon=":material/edit_note:",
+            width="stretch",
+        ):
+            start_manual_marksheet_entry()
+            st.rerun()
+
     result = st.session_state.marksheet_result
+    if not result and not st.session_state.marksheet_error:
+        if st.button(
+            "Enter marks manually",
+            key="marksheet-manual-entry",
+            icon=":material/edit_note:",
+            width="stretch",
+        ):
+            start_manual_marksheet_entry()
+            st.rerun()
+
     if result:
         board_options = [
             "Select board",
@@ -718,6 +816,26 @@ with st.sidebar:
             index=stream_options.index(detected_stream),
             key="marksheet_stream_choice",
         )
+        if result.get("confirmed"):
+            confirmed_cutoff = (
+                st.session_state.counselling_state.get("cutoff")
+                if st.session_state.counselling_active
+                else st.session_state.chatbot_state.get("cutoff")
+            )
+            if confirmed_cutoff is not None:
+                st.success(f"Confirmed TNEA cutoff: {confirmed_cutoff:g}/200")
+            else:
+                st.success("Marks confirmed. Enter your official normalized TNEA cutoff to continue.")
+        else:
+            for warn_msg in result.get("warnings") or []:
+                st.warning(warn_msg)
+            if not result.get("is_valid") and result.get("validation_errors"):
+                st.warning(" ".join(result["validation_errors"]))
+            elif result.get("extraction_method") == "OCR":
+                st.info("Scanned PDF processed via OCR. Verify or edit the extracted marks, then confirm.")
+            elif result.get("is_valid"):
+                st.success("Marks extracted from PDF. Verify and confirm below.")
+
         st.markdown(_format_marksheet_review(result, selected_board, selected_stream))
         if selected_stream == "Vocational" and not result.get("confirmed"):
             with st.form("marksheet_vocational_form"):
@@ -781,9 +899,11 @@ with st.sidebar:
                             "page": None,
                             "confidence": 1.0,
                             "conflicting_values": [],
+                            "invalid_values": [],
                         })
                     result["is_valid"] = True
                     result["validation_errors"] = []
+                    result["warnings"] = []
                     result["needs_manual_confirmation"] = True
                     result["confirmed"] = False
                     result["student_edited"] = True
@@ -823,6 +943,15 @@ with st.sidebar:
                 )
                 st.rerun()
         else:
+            if not st.session_state.counselling_active and st.button(
+                "Find matching colleges",
+                key="marksheet-find-colleges",
+                icon=":material/search:",
+                type="primary",
+                width="stretch",
+            ):
+                st.session_state.pending_prompt = "Start counselling"
+                st.rerun()
             action_columns = st.columns(2)
             if action_columns[0].button("Upload Another Marksheet", key="marksheet-another"):
                 clear_marksheet_session()
