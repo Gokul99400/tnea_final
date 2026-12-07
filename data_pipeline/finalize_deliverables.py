@@ -16,11 +16,13 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from config.constants import DNA  # noqa: E402
 from config.settings import AUDITS_DATA_DIR, COLLEGE_MASTER_PATH, PROCESSED_DATA_DIR, RAW_DATA_DIR  # noqa: E402
+from services.college_data_service import _format_fee_summary, _format_hostel_summary  # noqa: E402
 
 
 RAW_XLSX = RAW_DATA_DIR / "TNEA_College_Official_Websites.xlsx"
 CHECKPOINT_PATH = AUDITS_DATA_DIR / "website_verification_checkpoint.json"
 META_CHECKPOINT_PATH = AUDITS_DATA_DIR / "metadata_verification_checkpoint.json"
+CARD_ENRICHMENT_CHECKPOINT_PATH = AUDITS_DATA_DIR / "college_card_enrichment_checkpoint.json"
 
 COLS_VERIFIED = [
     "TNEA_Code",
@@ -70,6 +72,9 @@ META_COLS = [
     "Current_Official_Website",
     "Admission_Page",
     "Contact_Page",
+    "Contact_Info",
+    "Tuition_Fees",
+    "Hostel",
     "HTTP_Status",
     "Verification_Status",
     "Website_Verified",
@@ -84,8 +89,24 @@ def _load_metadata_checkpoint() -> dict[str, dict]:
     return json.loads(META_CHECKPOINT_PATH.read_text(encoding="utf-8"))
 
 
-def _merged_verified_row(code: str, rec: dict, meta_rec: dict) -> dict:
+def _load_card_enrichment_checkpoint() -> dict[str, dict]:
+    if not CARD_ENRICHMENT_CHECKPOINT_PATH.exists():
+        return {}
+    return json.loads(CARD_ENRICHMENT_CHECKPOINT_PATH.read_text(encoding="utf-8"))
+
+
+def _merged_verified_row(code: str, rec: dict, meta_rec: dict, card_rec: dict | None = None) -> dict:
     """Combine website checkpoint fields with verified institutional metadata fields."""
+    card = card_rec or {}
+    verified_site = rec.get("Verification_Status") in ("MATCH", "UPDATED") and bool(rec.get("Current_Official_Website"))
+    adm = (card.get("admission_website") if card.get("admission_website") not in (None, "", DNA) else "") if card else rec.get("Admission_Page", "")
+    cnt = (card.get("contact_page") if card.get("contact_page") not in (None, "", DNA) else "") if card else rec.get("Contact_Page", "")
+    own_type = card.get("ownership_type") or meta_rec.get("ownership_type") or "Unknown"
+    auto_st = card.get("autonomous_status") or meta_rec.get("autonomous_status") or DNA
+    own_ok = bool(card.get("ownership_verified") or meta_rec.get("ownership_verified"))
+    auto_ok = bool(card.get("autonomous_verified") or meta_rec.get("autonomous_verified"))
+    ver_st = "VERIFIED" if (own_ok and auto_ok) else ("PARTIAL" if (own_ok or auto_ok) else "UNVERIFIED")
+    ev = meta_rec.get("metadata_evidence") or card.get("ownership_evidence") or ""
     return {
         "TNEA_Code": code,
         "College_Name": rec.get("College_Name", ""),
@@ -93,20 +114,20 @@ def _merged_verified_row(code: str, rec: dict, meta_rec: dict) -> dict:
         "Address": rec.get("Address", ""),
         "Original_Website": rec.get("Original_Website", ""),
         "Current_Official_Website": rec.get("Current_Official_Website", ""),
-        "Admission_Page": rec.get("Admission_Page", ""),
-        "Contact_Page": rec.get("Contact_Page", ""),
+        "Admission_Page": adm if verified_site else "",
+        "Contact_Page": cnt if verified_site else "",
         "HTTP_Status": rec.get("HTTP_Status", ""),
         "Verification_Status": rec.get("Verification_Status", ""),
         "Verification_Evidence": rec.get("Verification_Evidence", ""),
         "Last_Verified": rec.get("Last_Verified", ""),
-        "College_Type": meta_rec.get("ownership_type") or "Unknown",
-        "Autonomous_Status": meta_rec.get("autonomous_status") or DNA,
+        "College_Type": own_type,
+        "Autonomous_Status": auto_st,
         "NAAC_Grade": meta_rec.get("naac_grade") or "Unknown",
         "NBA_Accredited": meta_rec.get("nba_accredited") or "Unknown",
         "AICTE_Approved": meta_rec.get("aicte_approved") or "Unknown",
         "Minority_Status": meta_rec.get("minority_status") or "Unknown",
-        "Metadata_Verification_Status": meta_rec.get("metadata_verification_status") or "UNVERIFIED",
-        "Metadata_Evidence": meta_rec.get("metadata_evidence") or "",
+        "Metadata_Verification_Status": ver_st,
+        "Metadata_Evidence": ev,
     }
 
 
@@ -114,6 +135,7 @@ def build_deliverables() -> dict[str, int]:
     """Rebuild verified Excel and CSV deliverables from the audited checkpoints."""
     cp = json.loads(CHECKPOINT_PATH.read_text(encoding="utf-8"))
     meta_cp = _load_metadata_checkpoint()
+    card_cp = _load_card_enrichment_checkpoint()
 
     wb_orig = openpyxl.load_workbook(RAW_XLSX, read_only=True, data_only=True)
     ws_orig = wb_orig["TNEA Colleges"]
@@ -152,7 +174,7 @@ def build_deliverables() -> dict[str, int]:
 
     for r_idx, code in enumerate(ordered_codes, start=2):
         rec = cp[code]
-        merged = _merged_verified_row(code, rec, meta_cp.get(code, {}))
+        merged = _merged_verified_row(code, rec, meta_cp.get(code, {}), card_cp.get(code, {}))
         ws_ver.append([merged.get(col, "") for col in COLS_VERIFIED])
         c_code = ws_ver.cell(row=r_idx, column=1)
         c_code.number_format = "@"
@@ -209,7 +231,7 @@ def build_deliverables() -> dict[str, int]:
         w = csv.DictWriter(f, fieldnames=COLS_VERIFIED)
         w.writeheader()
         for code in ordered_codes:
-            merged = _merged_verified_row(code, cp[code], meta_cp.get(code, {}))
+            merged = _merged_verified_row(code, cp[code], meta_cp.get(code, {}), card_cp.get(code, {}))
             w.writerow({col: merged.get(col, "") for col in COLS_VERIFIED})
 
     # 3. college_metadata_verified.csv
@@ -225,14 +247,18 @@ def build_deliverables() -> dict[str, int]:
             rec = cp[code]
             m = master_by_code.get(code, {})
             meta_rec = meta_cp.get(code, {})
+            card_rec = card_cp.get(code, {})
             verified_bool = rec["Verification_Status"] in ("MATCH", "UPDATED") and bool(rec.get("Current_Official_Website"))
-            own_verified = bool(meta_rec.get("ownership_verified"))
-            auto_verified = bool(meta_rec.get("autonomous_verified"))
-            own_broad = meta_rec.get("ownership") if own_verified else m.get("Ownership", DNA)
-            own_type = meta_rec.get("ownership_type") or "Unknown"
-            auto_status = meta_rec.get("autonomous_status") if auto_verified else m.get("Autonomous Status", DNA)
-            is_auto = meta_rec.get("is_autonomous")
+            own_verified = bool(card_rec.get("ownership_verified") or meta_rec.get("ownership_verified"))
+            auto_verified = bool(card_rec.get("autonomous_verified") or meta_rec.get("autonomous_verified"))
+            own_broad = (card_rec.get("ownership") if card_rec.get("ownership_verified") else meta_rec.get("ownership")) if own_verified else m.get("Ownership", DNA)
+            own_type = card_rec.get("ownership_type") or meta_rec.get("ownership_type") or "Unknown"
+            auto_status = (card_rec.get("autonomous_status") if card_rec.get("autonomous_verified") else meta_rec.get("autonomous_status")) if auto_verified else m.get("Autonomous Status", DNA)
+            is_auto = card_rec.get("is_autonomous") if card_rec.get("autonomous_verified") else meta_rec.get("is_autonomous")
             is_auto_str = "True" if is_auto is True else ("False" if is_auto is False else "Unknown")
+            ver_st = "VERIFIED" if (own_verified and auto_verified) else ("PARTIAL" if (own_verified or auto_verified) else "UNVERIFIED")
+            adm_url = ((card_rec.get("admission_website") if card_rec.get("admission_website") not in (None, "", DNA) else None) or rec.get("Admission_Page", "")) if verified_bool else ""
+            cnt_url = ((card_rec.get("contact_page") if card_rec.get("contact_page") not in (None, "", DNA) else None) or rec.get("Contact_Page", "")) if verified_bool else ""
             w.writerow({
                 "TNEA_Code": code,
                 "College_Name": rec["College_Name"],
@@ -249,15 +275,18 @@ def build_deliverables() -> dict[str, int]:
                 "NBA_Accredited": str(meta_rec.get("nba_accredited") or "Unknown"),
                 "AICTE_Approved": str(meta_rec.get("aicte_approved") or "Unknown"),
                 "Minority_Status": meta_rec.get("minority_status") or "Unknown",
-                "Metadata_Verification_Status": meta_rec.get("metadata_verification_status") or "UNVERIFIED",
-                "Metadata_Source": meta_rec.get("metadata_source") or "unverified",
-                "Metadata_Evidence": meta_rec.get("metadata_evidence") or "",
+                "Metadata_Verification_Status": ver_st,
+                "Metadata_Source": meta_rec.get("metadata_source") or card_rec.get("ownership_source") or "unverified",
+                "Metadata_Evidence": meta_rec.get("metadata_evidence") or card_rec.get("ownership_evidence") or "",
+                "Contact_Info": card_rec.get("contact_details") if card_rec.get("contact_details_verified") else DNA,
+                "Tuition_Fees": _format_fee_summary(card_rec.get("tuition_fees")) if card_rec.get("tuition_fees_verified") else DNA,
+                "Hostel": _format_hostel_summary(card_rec.get("hostel_availability")) if card_rec.get("hostel_availability_verified") else DNA,
                 "Available_Branches": m.get("Available Branches", ""),
                 "In_Cutoff_Dataset": "Yes" if code in master_by_code else "No",
                 "Original_Website": rec.get("Original_Website", ""),
                 "Current_Official_Website": rec.get("Current_Official_Website", ""),
-                "Admission_Page": rec.get("Admission_Page", ""),
-                "Contact_Page": rec.get("Contact_Page", ""),
+                "Admission_Page": adm_url,
+                "Contact_Page": cnt_url,
                 "HTTP_Status": rec.get("HTTP_Status", ""),
                 "Verification_Status": rec["Verification_Status"],
                 "Website_Verified": str(verified_bool),

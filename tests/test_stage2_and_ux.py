@@ -276,11 +276,11 @@ class Stage2DataEnrichmentAndQualityTests(unittest.TestCase):
         self.assertEqual(audit["in_memory_duplicate_keys"], 0)
         self.assertEqual(audit["invalid_college_codes"], [])
         self.assertEqual(audit["missing_from_info_db"], [])
-        self.assertEqual(audit["verified_colleges"], 367)
-        self.assertEqual(audit["unverified_colleges"], 30)
+        self.assertEqual(audit["verified_colleges"], 397)
+        self.assertEqual(audit["unverified_colleges"], 0)
         self.assertEqual(audit["colleges_with_placement_data"], 15)
-        self.assertEqual(audit["colleges_with_fee_info"], 38)
-        self.assertEqual(audit["colleges_with_hostel_info"], 15)
+        self.assertEqual(audit["colleges_with_fee_info"], 84)
+        self.assertEqual(audit["colleges_with_hostel_info"], 265)
         self.assertEqual(audit["stale_records"], [])
         self.assertTrue(any("5010" in note for note in audit["district_anomalies"]))
 
@@ -305,9 +305,10 @@ class Stage2DataEnrichmentAndQualityTests(unittest.TestCase):
         self.assertIsNone(EnrichedRecommendationHelper.get_verified_ownership("9999", synthetic))
         self.assertIsNone(EnrichedRecommendationHelper.get_verified_autonomous("9999", synthetic))
 
-        # Unverified college 1102 must stay "Data Not Available", never guessed from name
-        self.assertIsNone(EnrichedRecommendationHelper.get_verified_ownership("1102", chatbot.COLLEGE_INFO))
-        self.assertEqual(chatbot.COLLEGE_INFO["1102"]["ownership"], DNA)
+        # Unverified-website college 1102 gets Stage 1 TNEA ownership, while keeping website_verified=False
+        self.assertEqual(EnrichedRecommendationHelper.get_verified_ownership("1102", chatbot.COLLEGE_INFO), "Private")
+        self.assertFalse(chatbot.COLLEGE_INFO["1102"]["website_verified"])
+        self.assertEqual(chatbot.COLLEGE_INFO["1102"]["official_website"], DNA)
 
     def test_unavailable_type_metadata_never_suggests_unrelated_branches(self):
         state = chatbot.new_state()

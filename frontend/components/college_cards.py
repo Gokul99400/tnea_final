@@ -10,6 +10,9 @@ import streamlit as st
 
 from core.chatbot import COLLEGE_INFO
 from services.college_data_service import (
+    _format_fee_summary,
+    _format_hostel_summary,
+    get_verified_autonomous_bool,
     verified_college_metadata,
     verified_college_page,
     verified_official_website,
@@ -54,17 +57,29 @@ def _enrich_display_record(record: Dict, active_profile: Dict, orig_index: int) 
     if diff is None and isinstance(student_cutoff, (int, float)) and isinstance(hist_cutoff, (int, float)):
         diff = round(float(student_cutoff) - float(hist_cutoff), 2)
 
-    ownership_raw = verified_college_metadata(info, "ownership")
+    ownership_raw = (
+        verified_college_metadata(info, "ownership_type")
+        or verified_college_metadata(info, "ownership")
+    )
     ownership = str(ownership_raw) if not is_dna_value(ownership_raw) else "Data not available"
 
-    auto_raw = info.get("autonomous_status")
-    verified_auto = verified_college_metadata(info, "autonomous_status")
-    autonomous_label = str(auto_raw) if verified_auto else "Data not available"
+    auto_bool = get_verified_autonomous_bool(info)
+    if auto_bool is True:
+        autonomous_label = "Autonomous"
+    elif auto_bool is False:
+        autonomous_label = "Non-Autonomous"
+    else:
+        auto_raw = info.get("autonomous_status")
+        verified_auto = verified_college_metadata(info, "autonomous_status")
+        autonomous_label = str(auto_raw) if verified_auto else "Data not available"
 
     official_website = verified_official_website(info)
     website_verified = official_website is not None
     admission_website = verified_college_page(info, "admission_website")
     contact_page = verified_college_page(info, "contact_page")
+    contact_info = str(verified_college_metadata(info, "contact_details") or "Data Not Available")
+    tuition_fees = _format_fee_summary(verified_college_metadata(info, "tuition_fees"))
+    hostel = _format_hostel_summary(verified_college_metadata(info, "hostel_availability"))
 
     branch = record.get("dataset_branch") or record.get("requested_branch") or record.get("branch") or "Unavailable"
     community = record.get("community") or active_profile.get("category") or "OC"
@@ -89,6 +104,9 @@ def _enrich_display_record(record: Dict, active_profile: Dict, orig_index: int) 
         "official_website": official_website,
         "admission_website": admission_website,
         "contact_page": contact_page,
+        "contact_info": contact_info,
+        "tuition_fees": tuition_fees,
+        "hostel": hostel,
         "website_verified": website_verified,
         "provenance_status": record.get("provenance_status")
         or ("VERIFIED" if info.get("verification_status") == "VERIFIED" else "TNEA_2025_LOCAL"),
@@ -287,6 +305,18 @@ def render_recommendation_cards(
                     st.markdown(f"**Official website:** {links_md}")
                 else:
                     st.markdown("**Official website:** Official website not verified")
+
+                st.caption(
+                    f"Contact: {record['contact_info']} · "
+                    f"Tuition fees: {record['tuition_fees']} · "
+                    f"Hostel: {record['hostel']}"
+                )
+
+                st.caption(
+                    f"**Contact:** {record['contact_info']} · "
+                    f"**Fees:** {record['tuition_fees']} · "
+                    f"**Hostel:** {record['hostel']}"
+                )
 
                 act_cols = st.columns(2 if not record["official_website"] else 3)
                 if act_cols[0].button(

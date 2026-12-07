@@ -122,11 +122,13 @@ def verified_college_page(info: Dict, field: str) -> Optional[str]:
 
     parsed_website = urlsplit(website)
     parsed_page = urlsplit(page)
+    web_host = (parsed_website.hostname or "").lower().removeprefix("www.")
+    page_host = (parsed_page.hostname or "").lower().removeprefix("www.")
     if (
         parsed_page.scheme in {"http", "https"}
-        and parsed_page.hostname
-        and parsed_page.hostname.lower().removeprefix("www.")
-        == parsed_website.hostname.lower().removeprefix("www.")
+        and page_host
+        and web_host
+        and (page_host == web_host or page_host.endswith(f".{web_host}"))
     ):
         return page
     return None
@@ -176,7 +178,12 @@ def _format_fee_summary(fees) -> str:
         parts = []
         if _is_available(fees.get("annual_tuition_fee")):
             parts.append(str(fees["annual_tuition_fee"]))
-        if _is_available(fees.get("notes")):
+        if _is_available(fees.get("fee_structure_url")):
+            url = str(fees["fee_structure_url"]).strip()
+            parts.append(f"[Fee Structure]({url})")
+        if _is_available(fees.get("notes")) and not _is_available(fees.get("fee_structure_url")):
+            parts.append(f"({fees['notes']})")
+        elif _is_available(fees.get("notes")) and not _is_available(fees.get("annual_tuition_fee")):
             parts.append(f"({fees['notes']})")
         return " ".join(parts) if parts else DNA
     return str(fees)
@@ -187,10 +194,20 @@ def _format_hostel_summary(hostel) -> str:
         return DNA
     if isinstance(hostel, dict):
         avail = hostel.get("available")
-        status = "Available" if avail is True else ("Not Available" if avail is False else DNA)
+        details = str(hostel.get("details") or "").strip()
+        if _is_available(details):
+            status = details
+        else:
+            status = "Available" if avail is True else ("Not Available" if avail is False else DNA)
+        extras = []
         fee = hostel.get("annual_hostel_fee")
         if _is_available(fee):
-            return f"{status} ({fee})"
+            extras.append(str(fee))
+        hostel_url = str(hostel.get("hostel_url") or "").strip()
+        if _is_available(hostel_url):
+            extras.append(f"[Hostel Details]({hostel_url})")
+        if extras:
+            return f"{status} ({' · '.join(extras)})"
         return status
     return str(hostel)
 
