@@ -2261,7 +2261,7 @@
       "college_name": "Jaya College Of Engineering And Technology",
       "address": "Jaya College Of Engineering And Technology, Poonamallee By Pass Road, Parivakkam, Chennai, Thiruvallur-600056.",
       "district": "Tiruvallur",
-      "official_website": "Data Not Available",
+      "official_website": "https://www.jcetech.ac.in/",
       "contact_details": "Data Not Available",
       "ownership": "Data Not Available",
       "autonomous_status": "Data Not Available",
@@ -2280,17 +2280,23 @@
         "recruiters": [],
         "internship_info": "Data Not Available"
       },
-      "source_urls": [],
+      "source_urls": [
+        "https://www.jcetech.ac.in/"
+      ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
+      "website_verified": true,
       "admission_website": "Data Not Available",
       "contact_page": "Data Not Available",
       "ownership_verified": false,
       "autonomous_status_verified": false,
-      "website_source": "NEEDS REVIEW: HTTP 200 (Compromised WP)",
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06"
+      "website_source": "Verified MATCH (HTTP 200 (Manual Verified))",
+      "website_verification_sources": [
+        "https://www.jcetech.ac.in/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-07"
     },
     {
       "college_code": "1222",
@@ -14192,7 +14198,7 @@
       "college_name": "Care College Of Engineering (Autonomous)",
       "address": "Care College Of Engineering (Autonomous), No.27, Thayanoor Village, Kuttapatti, Tiruchirappalli-620009.",
       "district": "Tiruchirappalli",
-      "official_website": "Data Not Available",
+      "official_website": "https://care.ac.in/engineering/",
       "contact_details": "Data Not Available",
       "ownership": "Data Not Available",
       "autonomous_status": "Non-Autonomous",
@@ -14215,18 +14221,24 @@
         "recruiters": [],
         "internship_info": "Data Not Available"
       },
-      "source_urls": [],
+      "source_urls": [
+        "https://care.ac.in/engineering/"
+      ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
+      "website_verified": true,
       "admission_website": "Data Not Available",
       "contact_page": "Data Not Available",
       "autonomous_source": "https://static.tneaonline.org/docs/Information_about_colleges.pdf",
       "ownership_verified": false,
       "autonomous_status_verified": false,
-      "website_source": "NEEDS REVIEW: HTTP 200 (Compromised WP)",
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06"
+      "website_source": "Verified UPDATED (HTTP 200 (Manual Verified))",
+      "website_verification_sources": [
+        "https://care.ac.in/engineering/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-07"
     },
     {
       "college_code": "3843",
@@ -18748,7 +18760,7 @@
       "college_name": "Christian College Of Engineering And Technology",
       "address": "Christian College Of Engineering And Technology, Near Check Post, Oddanchatram, Dindigul-624619.",
       "district": "Dindigul",
-      "official_website": "Data Not Available",
+      "official_website": "https://christianengineering.in/",
       "contact_details": "Data Not Available",
       "ownership": "Data Not Available",
       "autonomous_status": "Non-Autonomous",
@@ -18774,18 +18786,24 @@
         "recruiters": [],
         "internship_info": "Data Not Available"
       },
-      "source_urls": [],
+      "source_urls": [
+        "https://christianengineering.in/"
+      ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
+      "website_verified": true,
       "admission_website": "Data Not Available",
       "contact_page": "Data Not Available",
       "autonomous_source": "https://static.tneaonline.org/docs/Information_about_colleges.pdf",
       "ownership_verified": false,
       "autonomous_status_verified": false,
-      "website_source": "NEEDS REVIEW: HTTP 200 (Compromised WP)",
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06"
+      "website_source": "Verified MATCH (HTTP 200 (Manual Verified))",
+      "website_verification_sources": [
+        "https://christianengineering.in/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-07"
     },
     {
       "college_code": "5832",
@@ -19958,7 +19976,7 @@
     "total_cutoff_colleges": 397,
     "matched_in_excel": 375,
     "not_in_2021_excel": 22,
-    "website_verified_count": 361,
-    "website_unverified_count": 36
+    "website_verified_count": 364,
+    "website_unverified_count": 33
   }
 }

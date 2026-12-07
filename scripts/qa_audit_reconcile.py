@@ -24,14 +24,14 @@ WEB_CSV = PROCESSED_DATA_DIR / "college_websites_verified.csv"
 META_CSV = PROCESSED_DATA_DIR / "college_metadata_verified.csv"
 
 EXPECTED_STATUS = {
-    "MATCH": 330,
-    "UPDATED": 98,
-    "NEEDS REVIEW": 7,
+    "MATCH": 334,
+    "UPDATED": 99,
+    "NEEDS REVIEW": 2,
     "BROKEN": 33,
     "NOT FOUND": 1,
 }
 EXPECTED_NR_403 = set()
-EXPECTED_NR_WP = {"1135", "1221", "2643", "3841", "5703"}
+EXPECTED_NR_WP = set()
 EXPECTED_NR_AMBIG = {"2376", "3814"}
 EXPECTED_NOT_FOUND = {"1146"}
 
@@ -100,15 +100,15 @@ def main() -> int:
         discrepancies.append(f"NEEDS REVIEW code set mismatch: {sorted(nr_codes)}")
     if nf_codes != EXPECTED_NOT_FOUND:
         discrepancies.append(f"NOT FOUND code set mismatch: {sorted(nf_codes)}")
-    if len(unresolved_codes) != 41:
-        discrepancies.append(f"Unresolved count != 41: {len(unresolved_codes)}")
+    if len(unresolved_codes) != 36:
+        discrepancies.append(f"Unresolved count != 36: {len(unresolved_codes)}")
 
     wb_rep = openpyxl.load_workbook(REPORT_XLSX, data_only=True)
     exec_rows = {str(r[0]): r[1] for r in wb_rep["Executive_Summary"].iter_rows(values_only=True) if r and r[0] is not None}
     for k, exp in [
         ("Total Colleges Audited", 469),
-        ("Verified Active Official Websites (MATCH + UPDATED)", 428),
-        ("Unresolved (NEEDS REVIEW + BROKEN + NOT FOUND)", 41),
+        ("Verified Active Official Websites (MATCH + UPDATED)", 433),
+        ("Unresolved (NEEDS REVIEW + BROKEN + NOT FOUND)", 36),
         *EXPECTED_STATUS.items(),
     ]:
         if exec_rows.get(k) != exp:
@@ -118,7 +118,7 @@ def main() -> int:
     if len(batch_rows) != 24 or sum(int(r[3]) for r in batch_rows) != 469:
         discrepancies.append(f"Report Batch_Breakdown mismatch: batches={len(batch_rows)}")
     unres_rep_rows = [r for r in wb_rep["Unresolved_Colleges"].iter_rows(min_row=2, values_only=True) if r and r[0] is not None]
-    if len(unres_rep_rows) != 41 or {str(r[0]).zfill(4) for r in unres_rep_rows} != unresolved_codes:
+    if len(unres_rep_rows) != 36 or {str(r[0]).zfill(4) for r in unres_rep_rows} != unresolved_codes:
         discrepancies.append(f"Report Unresolved_Colleges mismatch: count={len(unres_rep_rows)}")
 
     with WEB_CSV.open("r", encoding="utf-8-sig", newline="") as f:
@@ -132,8 +132,8 @@ def main() -> int:
         meta_csv_rows = list(csv.DictReader(f))
     if len(meta_csv_rows) != 469 or [r["TNEA_Code"] for r in meta_csv_rows] != ver_codes:
         discrepancies.append("college_metadata_verified.csv row/code mismatch vs verified XLSX")
-    if sum(1 for r in meta_csv_rows if r["Website_Verified"] == "True") != 428:
-        discrepancies.append("college_metadata_verified.csv Website_Verified True count != 428")
+    if sum(1 for r in meta_csv_rows if r["Website_Verified"] == "True") != 433:
+        discrepancies.append("college_metadata_verified.csv Website_Verified True count != 433")
     if any(r["Website_Verified"] == "True" and r["TNEA_Code"] in unresolved_codes for r in meta_csv_rows):
         discrepancies.append("Unresolved code marked Website_Verified=True in college_metadata_verified.csv")
 
@@ -159,8 +159,8 @@ def main() -> int:
             if c.get("official_website") != "Data Not Available":
                 discrepancies.append(f"college_info.json unverified {zcode} has official_website={c.get('official_website')!r}")
 
-    if ci_ver != 361 or ci_unver != 36:
-        discrepancies.append(f"college_info.json verified/unverified mismatch: {ci_ver}/{ci_unver} != 361/36")
+    if ci_ver != 364 or ci_unver != 33:
+        discrepancies.append(f"college_info.json verified/unverified mismatch: {ci_ver}/{ci_unver} != 364/33")
     if ci_unresolved_leaks:
         discrepancies.append(f"Unresolved codes leaked into website_verified=True in college_info.json: {ci_unresolved_leaks}")
 
@@ -170,7 +170,7 @@ def main() -> int:
         discrepancies.append(f"college_master.csv row count != 397: {len(cm_rows)}")
     cm_ver = sum(1 for r in cm_rows if r["Website Verified"] == "True")
     cm_unver = sum(1 for r in cm_rows if r["Website Verified"] == "False")
-    if cm_ver != 361 or cm_unver != 36:
+    if cm_ver != 364 or cm_unver != 33:
         discrepancies.append(f"college_master.csv verified/unverified mismatch: {cm_ver}/{cm_unver}")
     if any(r["Website Verified"] == "True" and str(r["College Code"]).strip().zfill(4) in unresolved_codes for r in cm_rows):
         discrepancies.append("Unresolved code leaked into Website Verified=True in college_master.csv")
@@ -179,7 +179,7 @@ def main() -> int:
     print("Raw XLSX rows:", len(raw_codes), "| Unique codes:", len(set(raw_codes)))
     print("Verified XLSX rows:", len(ver_data), "| Bounds:", ver_codes[0], "..", ver_codes[-1])
     print("Status counts:", dict(ver_status_counts))
-    print("Verified active %:", round(428 / 469 * 100, 2), "| Unresolved %:", round(41 / 469 * 100, 2))
+    print("Verified active %:", round(433 / 469 * 100, 2), "| Unresolved %:", round(36 / 469 * 100, 2))
     print("NEEDS REVIEW breakdown -> 403:", sorted(nr_codes & EXPECTED_NR_403), "| WP:", sorted(nr_codes & EXPECTED_NR_WP), "| Ambig:", sorted(nr_codes & EXPECTED_NR_AMBIG))
     print("NOT FOUND:", sorted(nf_codes))
     print("college_info.json -> total:", len(colleges), "| verified:", ci_ver, "| unverified:", ci_unver)
