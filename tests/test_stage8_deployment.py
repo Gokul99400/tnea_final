@@ -1,6 +1,7 @@
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -191,6 +192,47 @@ class Stage8DeploymentTests(unittest.TestCase):
                     self.assertIn("Transfer Certificate", resp.answer_markdown)
                 finally:
                     service.lexical_retriever.close()
+
+    def test_startup_error_boundary_renders_traceback_and_clean_cloud_boot_passes(self):
+        from streamlit.testing.v1 import AppTest
+        import app as root_app
+
+        # 1. Simulate Cloud boot with RAG_DENSE_ENABLED=false and empty database paths
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+            root = Path(td)
+            with patch.dict(
+                os.environ,
+                {
+                    "RAG_DENSE_ENABLED": "false",
+                    "OPENROUTER_API_KEY": "",
+                    "RAG_PERSIST_DIRECTORY": str(root / "chroma"),
+                    "RAG_LEXICAL_DB_PATH": str(root / "lexical.sqlite"),
+                    "RAG_INGESTION_STATE_PATH": str(root / "ingestion_state.json"),
+                },
+            ):
+                at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+                self.assertEqual(len(at.exception), 0, f"Cloud boot raised: {at.exception}")
+                labels = [b.label for b in at.button]
+                self.assertIn("Start college counselling", labels)
+
+        # 2. Verify top-level startup error boundary surfaces exact error details on-screen
+        errors = []
+        exceptions = []
+        codes = []
+        with (
+            patch.object(root_app.st, "set_page_config", side_effect=RuntimeError("already called")),
+            patch.object(root_app.st, "error", side_effect=errors.append),
+            patch.object(root_app.st, "exception", side_effect=exceptions.append),
+            patch.object(root_app.st, "code", side_effect=lambda txt, **kw: codes.append(txt)),
+        ):
+            try:
+                raise ValueError("simulated cloud boot crash")
+            except ValueError as exc:
+                root_app._render_startup_error(exc)
+
+        self.assertEqual(errors, ["Saathi Startup Error"])
+        self.assertEqual(len(exceptions), 1)
+        self.assertIn("simulated cloud boot crash", codes[0])
 
 
 if __name__ == "__main__":

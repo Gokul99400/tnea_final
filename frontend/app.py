@@ -2,29 +2,67 @@
 
 from __future__ import annotations
 
+import logging
 import sys
+import traceback
 from pathlib import Path
 
 import streamlit as st
+
+logger = logging.getLogger(__name__)
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
-from core.chatbot import new_state, new_user_profile  # noqa: E402
-from core.counselling_flow import CounsellingFlowService, new_counselling_state  # noqa: E402
-from frontend.components.chat_interface import (  # noqa: E402
-    render_active_turn,
-    render_chat_history,
-    render_quick_reply_controls,
-    render_welcome_screen,
-)
-from frontend.components.college_cards import (  # noqa: E402
-    render_college_comparison,
-    render_recommendation_cards,
-)
-from frontend.components.marksheet_upload import clear_marksheet_session  # noqa: E402
-from frontend.components.sidebar import render_sidebar  # noqa: E402
+_PAGE_CONFIG_DONE = False
+
+
+def _ensure_page_config() -> None:
+    """Configure Streamlit page at most once without failing after error widgets."""
+    global _PAGE_CONFIG_DONE
+    if _PAGE_CONFIG_DONE:
+        return
+    try:
+        st.set_page_config(
+            page_title="Saathi | TNEA Counselling Companion",
+            page_icon=":material/school:",
+            layout="wide",
+            initial_sidebar_state="auto",
+        )
+    except Exception:
+        pass
+    _PAGE_CONFIG_DONE = True
+
+
+def _render_startup_error(exc: Exception) -> None:
+    """Log and surface exact startup tracebacks on-screen in Streamlit."""
+    logger.exception("Saathi frontend startup error: %s", exc, exc_info=exc)
+    _ensure_page_config()
+    st.error("Saathi Startup Error")
+    st.exception(exc)
+    st.code(traceback.format_exc(), language="python")
+
+
+_IMPORT_ERROR: Exception | None = None
+
+try:
+    from core.chatbot import new_state, new_user_profile  # noqa: E402
+    from core.counselling_flow import CounsellingFlowService, new_counselling_state  # noqa: E402
+    from frontend.components.chat_interface import (  # noqa: E402
+        render_active_turn,
+        render_chat_history,
+        render_quick_reply_controls,
+        render_welcome_screen,
+    )
+    from frontend.components.college_cards import (  # noqa: E402
+        render_college_comparison,
+        render_recommendation_cards,
+    )
+    from frontend.components.marksheet_upload import clear_marksheet_session  # noqa: E402
+    from frontend.components.sidebar import render_sidebar  # noqa: E402
+except Exception as exc:  # pragma: no cover - defensive startup boundary
+    _IMPORT_ERROR = exc
 
 
 def init_session_state() -> None:
@@ -107,13 +145,19 @@ def reset_conversation() -> None:
 
 def main() -> None:
     """Render the Streamlit Saathi application."""
-    st.set_page_config(
-        page_title="Saathi | TNEA Counselling Companion",
-        page_icon=":material/school:",
-        layout="wide",
-        initial_sidebar_state="auto",
-    )
+    if _IMPORT_ERROR is not None:
+        _render_startup_error(_IMPORT_ERROR)
+        return
 
+    _ensure_page_config()
+    try:
+        _run_app()
+    except Exception as exc:  # pragma: no cover - defensive runtime boundary
+        _render_startup_error(exc)
+
+
+def _run_app() -> None:
+    """Execute the primary Streamlit UI body inside the startup error guard."""
     css_path = _PROJECT_ROOT / "frontend" / "styles" / "custom.css"
     if css_path.exists():
         st.html(f"<style>{css_path.read_text(encoding='utf-8')}</style>")
