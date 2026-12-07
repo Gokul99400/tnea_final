@@ -1,0 +1,43 @@
+TNEA Saarthi – AI Voiceover & Video Production Script
+========================================================
+
+Voice Profile : Indian English Neural Presenter (en-IN-PrabhatNeural)
+Style         : Confident, friendly, clear technology-presenter delivery
+Pronunciation : T-N-E-A Saarthi (consistent across all segments)
+Audio Mix     : Primary voiceover (-16 LUFS) with subtle sidechain-ducked ambient BGM
+Video Output  : 1920 x 1080 (16:9), 30 FPS, MP4 (H.264 + AAC)
+
+------------------------------------------------------------------------
+[0:00 – 0:08] Opening (Homepage)
+------------------------------------------------------------------------
+"Choosing the right engineering college through TNEA counselling can be confusing. That's where TNEA Saarthi comes in."
+
+------------------------------------------------------------------------
+[0:08 – 0:17] Introduction (Platform Overview)
+------------------------------------------------------------------------
+"TNEA Saarthi is a smart engineering counselling assistant designed to help students understand important counselling information more easily."
+
+------------------------------------------------------------------------
+[0:17 – 0:27] Chatbot Demonstration (Interactive Q&A)
+------------------------------------------------------------------------
+"Students can interact with the chatbot, ask their questions, and explore guidance related to TNEA counselling."
+
+------------------------------------------------------------------------
+[0:27 – 0:37] Cutoff Calculator
+------------------------------------------------------------------------
+"The cutoff calculator helps students understand their TNEA cutoff scores using the relevant calculation method."
+
+------------------------------------------------------------------------
+[0:37 – 0:47] College Discovery & Comparison
+------------------------------------------------------------------------
+"Students can explore available colleges, branches, and counselling options through the platform."
+
+------------------------------------------------------------------------
+[0:47 – 0:55] Eligibility Demonstration (Official Brochure Rules)
+------------------------------------------------------------------------
+"It also helps students understand eligibility-related information and make more informed decisions."
+
+------------------------------------------------------------------------
+[0:55 – 1:00] Closing
+------------------------------------------------------------------------
+"TNEA Saarthi – making engineering counselling simpler, clearer, and more accessible. Explore the project and share your feedback!"

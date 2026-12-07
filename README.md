@@ -247,6 +247,35 @@ python scripts/rebuild_vector_store.py
 
 ---
 
+### LinkedIn Showcase
+
+A complete LinkedIn showcase package for **TNEA Saarthi** is available under [data/linkedin_showcase/](data/linkedin_showcase/), including the professional PowerPoint presentation, mobile-friendly 4:5 LinkedIn carousel PDF, AI-narrated product demo video, individual website screenshots, slide exports, voiceover audio, English subtitles, and narration script.
+
+| Deliverable | File |
+|---|---|
+| Final Demo Video | [TNEA_Saarthi_Final_Voiceover.mp4](data/linkedin_showcase/TNEA_Saarthi_Final_Voiceover.mp4) |
+| Voiceover Audio | [TNEA_Saarthi_Voiceover.mp3](data/linkedin_showcase/TNEA_Saarthi_Voiceover.mp3) |
+| Background Music | [audio_assets/background_music.mp3](data/linkedin_showcase/audio_assets/background_music.mp3) |
+| Subtitles | [subtitles.srt](data/linkedin_showcase/subtitles.srt) |
+| Narration Script | [TNEA_Saarthi_Voiceover_Script.txt](data/linkedin_showcase/TNEA_Saarthi_Voiceover_Script.txt) |
+| PowerPoint | [TNEA_Saarthi_LinkedIn_Showcase.pptx](data/linkedin_showcase/TNEA_Saarthi_LinkedIn_Showcase.pptx) |
+| Carousel PDF | [TNEA_Saarthi_LinkedIn_Carousel.pdf](data/linkedin_showcase/TNEA_Saarthi_LinkedIn_Carousel.pdf) |
+
+Additional showcase assets:
+- **Original Screen Recording (No Voiceover):** [TNEA_Saarthi_Demo.mp4](data/linkedin_showcase/TNEA_Saarthi_Demo.mp4)
+- **Individual 1080p Website Screenshots:** [data/linkedin_showcase/screenshots/](data/linkedin_showcase/screenshots/) (`01_homepage.png` – `06_final_screen.png`)
+- **Exported Presentation Slide Images:** [data/linkedin_showcase/slides/](data/linkedin_showcase/slides/) (`slide_01.png` – `slide_06.png`)
+- **LinkedIn Post Caption & Guide:** [linkedin_caption.txt](data/linkedin_showcase/linkedin_caption.txt) · [Showcase README](data/linkedin_showcase/README.md)
+
+#### Demo Video Specifications
+- **60-second product demonstration** (`60.53s`) covering homepage, AI chatbot Q&A, TNEA cutoff calculation, college/branch discovery, and official 2026 eligibility guidance.
+- **Indian English AI narration** (`en-IN-PrabhatNeural`) synchronized directly with the live application walkthrough.
+- **Synchronized English subtitles** burned into the video and exported separately as [subtitles.srt](data/linkedin_showcase/subtitles.srt).
+- **1920 × 1080 resolution** (`16:9` widescreen) at **30 FPS** (`H.264` MP4).
+- **Subtle background music** mixed below the primary voiceover track with sidechain ducking for clear mobile playback.
+
+---
+
 ## Disclaimer
 
 Saathi is an educational project intended to assist students in exploring TNEA counselling information. Historical 2025 cutoff values are reference data only and do not guarantee admission. Always verify admission rules and cutoffs against official TNEA/DoTE publications.

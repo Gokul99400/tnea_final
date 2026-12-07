@@ -1,0 +1,55 @@
+1
+00:00:00,167 --> 00:00:04,535
+Choosing the right engineering college through TNEA counselling can be confusing.
+
+2
+00:00:05,198 --> 00:00:07,835
+That's where TNEA Saarthi comes in.
+
+3
+00:00:08,367 --> 00:00:12,143
+TNEA Saarthi is a smart engineering counselling assistant
+
+4
+00:00:12,163 --> 00:00:17,523
+designed to help students understand important counselling information more easily.
+
+5
+00:00:17,967 --> 00:00:22,005
+Students can interact with the chatbot, ask their questions,
+
+6
+00:00:22,069 --> 00:00:25,307
+and explore guidance related to TNEA counselling.
+
+7
+00:00:26,567 --> 00:00:30,991
+The cutoff calculator helps students understand their TNEA cutoff scores
+
+8
+00:00:31,011 --> 00:00:33,294
+using the relevant calculation method.
+
+9
+00:00:34,567 --> 00:00:37,992
+Students can explore available colleges, branches,
+
+10
+00:00:38,091 --> 00:00:40,834
+and counselling options through the platform.
+
+11
+00:00:42,367 --> 00:00:46,673
+It also helps students understand eligibility-related information
+
+12
+00:00:46,693 --> 00:00:49,165
+and make more informed decisions.
+
+13
+00:00:50,367 --> 00:00:56,198
+TNEA Saarthi – making engineering counselling simpler, clearer, and more accessible.
+
+14
+00:00:56,837 --> 00:00:59,721
+Explore the project and share your feedback!

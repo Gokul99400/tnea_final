@@ -1,0 +1,21 @@
+Introducing TNEA Saarthi — an AI-powered, deterministic-first Tamil Nadu Engineering Admissions (TNEA) counselling assistant! 🎓
+
+Navigating engineering admissions can be overwhelming: calculating cutoffs across boards, decoding community-wise eligibility rules, and sifting through thousands of college and branch cutoffs.
+
+I built TNEA Saarthi (Saathi) to make TNEA counselling clear, structured, and verifiable.
+
+✨ Key Capabilities Built & Verified:
+• TNEA Cutoff Calculator: Exact Maths + Physics/2 + Chemistry/2 calculation for TN State Board, vocational cutoff support, and clear preliminary vs. official normalized handling for CBSE/ICSE.
+• Guided Counselling & College Discovery: Multi-turn state machine filtering 14,169 historical 2025 cutoff records across 397 colleges, 38 Tamil Nadu districts, 7 community categories, and 25+ branch groups—with a 4-tier zero-match fallback and side-by-side college comparison.
+• Marksheet PDF & OCR Extraction: Extracts PCM marks from native PDFs (PyMuPDF) and scanned marksheets (Tesseract OCR) with manual review and confirmation.
+• Brochure-Backed Eligibility & Hybrid RAG: Answers eligibility and procedure questions grounded in official 2026 DoTE TNEA brochures using ChromaDB (multilingual-e5-small) + SQLite BM25 retrieval with page-level source citations.
+• Verified Official Websites: Surfaces verified official college website, admissions, and contact links (433/469 institutions verified).
+
+🛠️ Core Design Principle:
+The LLM never picks, ranks, or invents colleges or closing cutoffs. All cutoff math, eligibility checks, and college ranking run deterministically in Python over structured datasets and official brochure rules.
+
+🔗 Explore the source code on GitHub: https://github.com/Gokul99400/tnea_final
+
+I'd love to hear your feedback—especially from students, educators, and engineers building grounded AI applications!
+
+#TNEA #EngineeringCounselling #TamilNadu #EdTech #Python #Streamlit #RAG #ChromaDB #ArtificialIntelligence #StudentSuccess #OpenSource

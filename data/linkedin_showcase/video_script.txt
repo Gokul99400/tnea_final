@@ -1,0 +1,37 @@
+TNEA Saarthi – 60-Second LinkedIn Demo Script
+==============================================
+
+[0:00 – 0:05] Homepage & Introduction
+Visual: Live TNEA Saarthi (Saathi) welcome screen on Streamlit with sidebar Student Profile, Marksheet Upload, and Quick Edit Preferences.
+Voiceover / Subtitle:
+"Meet TNEA Saarthi — a smart, deterministic-first engineering counselling assistant built to simplify Tamil Nadu Engineering Admissions."
+
+[0:05 – 0:15] AI Counselling Chatbot
+Visual: Typing "Explain the TNEA counselling procedure" in the chat bar and scrolling through the structured 5-stage TNEA workflow.
+Voiceover / Subtitle:
+"Students can ask natural questions about registration, certificate verification, rank lists, and round-wise choice filling in an interactive chat interface."
+
+[0:15 – 0:25] TNEA Cutoff Calculator
+Visual: Starting guided counselling, selecting Tamil Nadu State Board, entering Class 12 marks (Maths 95, Physics 92, Chemistry 90), and viewing 186/200 output with live progress tracking.
+Voiceover / Subtitle:
+"Need your cutoff? Enter your PCM marks—or upload a Class 12 marksheet PDF—and Saarthi calculates your 200-point TNEA score instantly."
+
+[0:25 – 0:35] College & Branch Discovery + Comparison
+Visual: Reviewing the Student Search Summary (186/200, BC, Chennai, CSE), structured college cards with verified official website links, and side-by-side College Comparison table.
+Voiceover / Subtitle:
+"Filter 14,169 historical cutoff records across 38 districts and 7 communities, inspect verified official college links, and compare colleges side by side."
+
+[0:35 – 0:45] Eligibility Rules & Official Document Citations
+Visual: Asking "What is the minimum PCM percentage eligibility criteria for TNEA 2026?", viewing the 45%/40% community table, and expanding Retrieved Evidence.
+Voiceover / Subtitle:
+"Every eligibility rule and policy answer is grounded in official 2026 DoTE TNEA brochures with verifiable page and section citations."
+
+[0:45 – 0:55] Technology & Architecture
+Visual: Architecture slide highlighting Streamlit UI, deterministic Python engines, Hybrid RAG (ChromaDB + E5 + SQLite BM25), PyMuPDF + Tesseract OCR, and optional OpenRouter LLM.
+Voiceover / Subtitle:
+"Built with Python and Streamlit, combining deterministic ranking, Hybrid RAG over official PDFs, and OCR—so the LLM never invents colleges or cutoffs."
+
+[0:55 – 1:00] Closing Screen
+Visual: Closing title card — "TNEA Saarthi – Smarter Engineering Counselling" with GitHub repository link.
+Voiceover / Subtitle:
+"TNEA Saarthi — Smarter Engineering Counselling. Explore the project on GitHub."
