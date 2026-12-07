@@ -122,16 +122,27 @@ tnea_final/
     ├── PRODUCTION_ENVIRONMENT.md
     ├── WEBSITE_VERIFICATION_SUMMARY.md
     └── reports/                        # Historical stage audit reports and CSV artifacts
-Key Features
-TNEA Cutoff Calculator: Calculates Maths + (Physics / 2) + (Chemistry / 2) for Tamil Nadu State Board, vocational cutoff calculations, and preliminary/official normalized handling for CBSE/ICSE/other boards.
-Verified Official College Websites: Audited all 469 TNEA colleges (433 verified active websites = 92.32%: 334 MATCH, 99 UPDATED; 36 unresolved: 2 NEEDS REVIEW, 33 BROKEN, 1 NOT FOUND) and integrated 364/397 cutoff colleges into data/processed/college_info.json and data/processed/college_master.csv (see docs/WEBSITE_VERIFICATION_SUMMARY.md).
-Intelligent College Recommendations: Filters and ranks colleges by cutoff, community (OC, BC, BCM, MBC, SC, SCA, ST), district (including all 38 districts and adjacent district expansion), 25+ branch groups, verified ownership/autonomous metadata, and student priorities.
-Conversational AI & Memory: Tracks multi-turn state, resolves contextual follow-ups (what about Coimbatore, compare first two, more), supports undo/corrections, and integrates with OpenRouter (OPENROUTER_API_KEY optional).
-Official Document RAG: Hybrid semantic (ChromaDB + multilingual-e5-small) and lexical (BM25 over SQLite) retrieval with year filtering, source citations, and abstention guards.
-Marksheet PDF Upload & OCR: Extracts PCM marks from native PDFs via PyMuPDF and scanned PDFs via Tesseract OCR (pytesseract), with manual edit & confirmation controls.
-Eligibility Engine: Official 2026 TNEA brochure-backed PCM eligibility checks with page/section citations.
-Quick Start (Local Development)
-1. Create and Activate a Virtual Environment
+```
+
+---
+
+## Key Features
+
+- **TNEA Cutoff Calculator:** Calculates `Maths + (Physics / 2) + (Chemistry / 2)` for Tamil Nadu State Board, vocational cutoff calculations, and preliminary/official normalized handling for CBSE/ICSE/other boards.
+- **Verified Official College Websites:** Audited all `469` TNEA colleges (`433 / 469` verified active websites = `92.32%`: `334` `MATCH`, `99` `UPDATED`; `36` unresolved: `2` `NEEDS REVIEW`, `33` `BROKEN`, `1` `NOT FOUND`) and integrated `364 / 397` cutoff colleges into `data/processed/college_info.json` and `data/processed/college_master.csv` (see [docs/WEBSITE_VERIFICATION_SUMMARY.md](docs/WEBSITE_VERIFICATION_SUMMARY.md)).
+- **Intelligent College Recommendations & 4-Tier Zero-Match Fallback (`build_zero_match_fallback`):** Filters and ranks colleges by cutoff, community (`OC`, `BC`, `BCM`, `MBC`, `SC`, `SCA`, `ST`), district (all `38` canonical districts), 25+ branch groups, strict guided ownership/autonomous matching, and student priorities. When exact matches are `0`, runs deterministic 4-tier progressive relaxation across college types (Tier 1), geographically adjacent Tamil Nadu districts via `NEARBY_DISTRICTS` (Tier 2), alternative eligible branches (Tier 3), and historical cutoff gap benchmarks (Tier 4), paired with verified official website links.
+- **Conversational AI, State Machine & One-Tap Refinements:** Guides users cleanly through a multi-turn state lifecycle (`COLLECTING` -> `CONFIRMATION` -> `RECOMMENDED`) with full skip/any alias support (`Any`, `nil`, `none`, `skip`), profile snapshot preservation, contextual follow-ups (`compare 1 and 2`, `more`), and one-tap post-recommendation refinements (`Show Private ECE in Chennai`, `Expand to nearby districts`, `Show other branches at 132`). Optional OpenRouter (`OPENROUTER_API_KEY`) fallback handles general open-ended questions.
+- **Official Document RAG:** Hybrid semantic (ChromaDB + `multilingual-e5-small`) and lexical (BM25 over SQLite) retrieval with year filtering, source citations, and abstention guards.
+- **Marksheet PDF Upload & OCR:** Extracts PCM marks from native PDFs via PyMuPDF and scanned PDFs via Tesseract OCR (`pytesseract`), with manual edit & confirmation controls.
+- **Eligibility Engine:** Official 2026 TNEA brochure-backed PCM eligibility checks with page/section citations.
+
+---
+
+## Quick Start (Local Development)
+
+### 1. Create and Activate a Virtual Environment
+
+```powershell
 python -m venv .venv
 .\.venv\Scripts\activate
 2. Install Dependencies
@@ -151,13 +162,20 @@ Or run the modular frontend entry point directly:
 streamlit run frontend/app.py
 Open http://localhost:8501.
 
-Testing & Verification Commands
-Run the full test suite from the project root:
+Run the full `298`-test suite from the project root:
 
 python -m unittest discover -s tests -t . -v
 Or via the test runner script:
 
 python scripts/run_tests.py
+```
+
+Run guided counselling flow, fallback, and one-tap refinement regression tests (`15` tests):
+
+```bash
+python -m unittest tests/test_counselling_flow.py -v
+```
+
 Run website & deliverable QA reconciliation and targeted validation tests:
 
 python scripts/qa_audit_reconcile.py
