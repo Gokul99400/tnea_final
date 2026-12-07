@@ -1,375 +1,246 @@
 # Saathi – AI-Powered TNEA Engineering College Counselling Assistant
 
-An intelligent counselling assistant designed to help students explore engineering college options through their TNEA cutoff marks, community, preferred branch and district.
+An intelligent counselling assistant designed to help students explore Tamil Nadu Engineering Admissions (TNEA) college options through their cutoff marks, community, preferred branch, district, Class 12 marksheet PDF/OCR extraction, and official TNEA document Q&A (RAG).
 
-Saathi combines a dataset-driven college recommendation engine with conversational AI and Retrieval-Augmented Generation (RAG) to make engineering counselling information easier to access and understand.
-
----
-
-## About the Project
-
-Choosing an engineering college through TNEA counselling can be challenging. Students need to compare cutoff marks, communities, branches, districts and college options before making informed decisions.
-
-**Saathi** aims to simplify this process by allowing students to interact with a conversational assistant instead of manually searching through large datasets and documents.
-
-Students can enter their academic marks, calculate their TNEA cutoff and explore matching engineering colleges using available historical counselling data.
-
-## Key Features
-
-### 1. TNEA Cutoff Calculator
-
-Automatically calculates the engineering cutoff based on Mathematics, Physics and Chemistry marks.
-
-**Formula:**
-
-```text
-TNEA Cutoff = Mathematics + (Physics / 2) + (Chemistry / 2)
-```
-
-Example:
-
-| Subject | Marks |
-|---|---:|
-| Mathematics | 71 |
-| Physics | 88 |
-| Chemistry | 69 |
-| **Calculated Cutoff** | **149.5 / 200** |
-
-### 2. Intelligent College Recommendations
-
-Finds matching engineering colleges based on:
-
-- TNEA cutoff marks
-- Community category (OC, BC, BCM, MBC, SC, SCA, ST)
-- Preferred engineering branch
-- District preference
-- Available historical cutoff records
-
-Recommendations are generated using the project's dataset-driven filtering and ranking engine.
-
-### 3. Conversational AI Assistant
-
-Interact with Saathi using natural-language questions.
-
-Example questions:
-
-- Find colleges for Chemical Engineering in Chennai.
-- My cutoff is 149.5 and my community is BC.
-- Show engineering colleges near Chennai.
-- Compare available college options.
-- Explain the TNEA counselling process.
-
-The assistant is designed to maintain relevant information across follow-up questions.
-
-### 4. RAG-Based Knowledge Assistant
-
-Uses Retrieval-Augmented Generation to retrieve relevant information from the available knowledge-base documents.
-
-Features include:
-
-- Document ingestion and processing
-- Text chunking
-- Semantic retrieval
-- BM25 lexical retrieval
-- Hybrid document retrieval
-- Context-based answer generation
-- Source citations
-
-### 5. College Comparison
-
-Helps students explore and compare college options using available college and branch information.
-
-### 6. Document-Based Question Answering
-
-Allows students to ask questions about supported counselling documents and retrieve relevant information from the knowledge base.
-
----
-
-## Technology Stack
-
-| Component | Technologies |
-|---|---|
-| Programming Language | Python |
-| Frontend | Streamlit |
-| Data Processing | Pandas, NumPy |
-| Recommendation Engine | Python, Pandas |
-| Conversational AI | OpenAI-compatible API / OpenRouter integration |
-| Vector Database | ChromaDB |
-| Semantic Embeddings | Sentence Transformers |
-| Lexical Retrieval | BM25 |
-| Document Processing | PyMuPDF, Python-Docx |
-| Testing | Python Unittest |
-| Deployment | Docker, Render |
-| Version Control | Git, GitHub |
-
----
-
-## System Architecture
-
-```text
-                  STUDENT
-                     |
-                     v
-             STREAMLIT FRONTEND
-                     |
-                     v
-           CONVERSATION MANAGEMENT
-                     |
-          +----------+----------+
-          |                     |
-          v                     v
-   CUTOFF CALCULATOR      QUERY ROUTER
-          |                     |
-          v                     v
-   STUDENT PROFILE       KNOWLEDGE ASSISTANT
-          |                     |
-          v              +------+------+
-   RECOMMENDATION        |             |
-      ENGINE             v             v
-          |           CHROMADB       BM25
-          |              |             |
-          |              +------+------+
-          |                     |
-          v                     v
-   COLLEGE RESULTS       RETRIEVED CONTEXT
-          |                     |
-          |                     v
-          |                AI GENERATION
-          |                     |
-          +----------+----------+
-                     |
-                     v
-                STUDENT RESPONSE
-```
+> **Design rule:** The LLM never picks or ranks colleges. All filtering, ranking, tiering, comparison, eligibility checks, and cutoff math run in deterministic Python over local structured datasets and official brochure rules.
 
 ---
 
 ## Project Structure
 
-The main application is located inside `BOT/tnea_chatbot`.
-
 ```text
 tnea_final/
+├── app.py                              # Root Streamlit entry point (delegates to frontend/app.py)
+├── requirements.txt                    # Python dependencies
+├── packages.txt                        # System packages for Streamlit Cloud (tesseract-ocr)
+├── Dockerfile                          # Production container build (Python 3.13 + CPU Torch + Tesseract)
+├── .dockerignore
+├── render.yaml                         # Render deployment manifest
+├── Procfile                            # Process entry point
+├── .env.example                        # Environment variable template
+├── .gitignore
+├── .streamlit/
+│   └── config.toml                     # Streamlit light/dark theme configuration
 │
-├── README.md
+├── config/                             # Centralized settings, domain constants, and logging
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── constants.py
+│   └── logging_config.py
 │
-└── BOT/
-    └── tnea_chatbot/
-        │
-        ├── app.py
-        ├── chatbot.py
-        ├── recommendation_engine.py
-        ├── college_data_service.py
-        ├── conversation_state.py
-        ├── conversation_router.py
-        ├── entity_extractor.py
-        ├── followup_resolver.py
-        ├── slot_filling.py
-        ├── knowledge_service.py
-        │
-        ├── data.txt
-        ├── data_cleaned.txt
-        ├── college_master.csv
-        ├── college_branch_mapping.csv
-        │
-        ├── knowledge_base/
-        ├── rag/
-        ├── .streamlit/
-        │
-        ├── requirements.txt
-        ├── .env.example
-        ├── Dockerfile
-        └── render.yaml
+├── frontend/                           # Streamlit UI layer
+│   ├── __init__.py
+│   ├── app.py                          # Primary Streamlit UI orchestrator
+│   ├── components/
+│   │   ├── __init__.py
+│   │   ├── sidebar.py
+│   │   ├── college_cards.py
+│   │   ├── chat_interface.py
+│   │   └── marksheet_upload.py
+│   └── styles/
+│       └── custom.css
+│
+├── core/                               # Deterministic counselling, chatbot, and ML/ranking logic
+│   ├── __init__.py
+│   ├── chatbot.py
+│   ├── counselling_flow.py
+│   ├── conversation_memory.py
+│   ├── conversation_router.py
+│   ├── entity_extractor.py
+│   ├── followup_resolver.py
+│   ├── slot_filling.py
+│   ├── cutoff_calculator.py
+│   ├── eligibility_engine.py
+│   └── recommendation_engine.py
+│
+├── services/                           # Domain & external integration services
+│   ├── __init__.py
+│   ├── college_data_service.py
+│   ├── knowledge_service.py
+│   └── pdf_marksheet_service.py
+│
+├── rag/                                # Hybrid RAG (ChromaDB + BM25 + E5 + citations)
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── chunking.py
+│   ├── citation_formatter.py
+│   ├── config.py
+│   ├── document_parser.py
+│   ├── embedding_service.py
+│   ├── generation.py
+│   ├── ingestion.py
+│   ├── lexical_retriever.py
+│   ├── query_router.py
+│   ├── rag_service.py
+│   ├── reranker.py
+│   ├── retriever.py
+│   ├── vector_store.py
+│   └── evaluation/
+│       ├── evaluate_rag.py
+│       └── rag_golden_dataset.jsonl
+│
+├── utils/                              # Shared PDF, OCR, text-cleaning, validation, and helper utilities
+│   ├── __init__.py
+│   ├── pdf_utils.py
+│   ├── ocr_utils.py
+│   ├── text_cleaner.py
+│   ├── validators.py
+│   └── helpers.py
+│
+├── data/
+│   ├── raw/                            # Original TNEA cutoff source & reference files
+│   ├── processed/                      # Cleaned datasets, college master, branch mapping, college_info.json
+│   │   └── audits/                     # Data quality and branch coverage audit CSVs
+│   ├── knowledge_base/                 # Official 2026 & archived TNEA PDFs + source_manifest.csv
+│   └── database/                       # Persistent local ChromaDB & SQLite BM25 stores (gitignored)
+│
+├── data_pipeline/                      # Offline data cleaning, website verification, and branch audit scripts
+│   ├── __init__.py
+│   ├── branch_audit.py
+│   ├── finalize_deliverables.py
+│   ├── integrate_chatbot_db.py
+│   └── stage2_data_audit.py
+│
+├── scripts/                            # Startup checks, production server, health check, QA audit, test runner
+│   ├── __init__.py
+│   ├── startup_check.py
+│   ├── start_production.py
+│   ├── health_server.py
+│   ├── evaluate_conversations.py
+│   ├── qa_audit_reconcile.py
+│   ├── rebuild_vector_store.py
+│   └── run_tests.py
+│
+├── tests/                              # Unit, integration, OCR, RAG, security, UI, and deployment tests
+│   ├── __init__.py
+│   ├── data/                           # Test question datasets and evaluation fixtures
+│   └── test_*.py
+│
+├── logs/                               # Runtime log directory (logs/*.log gitignored)
+└── docs/                               # Architecture, schema, data sources, ops & deployment docs
+    ├── ARCHITECTURE.md
+    ├── DATABASE_SCHEMA.md
+    ├── DATA_SOURCES.md
+    ├── DEPLOYMENT_GUIDE.md
+    ├── BACKUP_AND_RECOVERY.md
+    ├── OPERATIONS_GUIDE.md
+    ├── PRODUCTION_ENVIRONMENT.md
+    ├── WEBSITE_VERIFICATION_SUMMARY.md
+    └── reports/                        # Historical stage audit reports and CSV artifacts
 ```
-
-Additional tests, reports and deployment documentation are maintained within the project directory.
 
 ---
 
-## Installation and Setup
+## Key Features
 
-### Prerequisites
+- **TNEA Cutoff Calculator:** Calculates `Maths + (Physics / 2) + (Chemistry / 2)` for Tamil Nadu State Board, vocational cutoff calculations, and preliminary/official normalized handling for CBSE/ICSE/other boards.
+- **Verified Official College Websites:** Audited all `469` TNEA colleges (`418` verified active websites = `89.13%`: `325` `MATCH`, `93` `UPDATED`; `51` unresolved: `13` `NEEDS REVIEW`, `36` `BROKEN`, `2` `NOT FOUND`) and integrated `356`/`397` cutoff colleges into `data/processed/college_info.json` and `data/processed/college_master.csv` (see [docs/WEBSITE_VERIFICATION_SUMMARY.md](docs/WEBSITE_VERIFICATION_SUMMARY.md)).
+- **Intelligent College Recommendations:** Filters and ranks colleges by cutoff, community (`OC`, `BC`, `BCM`, `MBC`, `SC`, `SCA`, `ST`), district (including all 38 districts and adjacent district expansion), 25+ branch groups, verified ownership/autonomous metadata, and student priorities.
+- **Conversational AI & Memory:** Tracks multi-turn state, resolves contextual follow-ups (`what about Coimbatore`, `compare first two`, `more`), supports undo/corrections, and integrates with OpenRouter (`OPENROUTER_API_KEY` optional).
+- **Official Document RAG:** Hybrid semantic (ChromaDB + `multilingual-e5-small`) and lexical (BM25 over SQLite) retrieval with year filtering, source citations, and abstention guards.
+- **Marksheet PDF Upload & OCR:** Extracts PCM marks from native PDFs via PyMuPDF and scanned PDFs via Tesseract OCR (`pytesseract`), with manual edit & confirmation controls.
+- **Eligibility Engine:** Official 2026 TNEA brochure-backed PCM eligibility checks with page/section citations.
 
-Install the following before running the project:
+---
 
-- Python 3.10 or a compatible version supported by the project dependencies
-- Git
-- Visual Studio Code (recommended)
+## Quick Start (Local Development)
 
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/Gokul99400/tnea_final.git
-```
-
-### Step 2: Navigate to the Project Directory
-
-```bash
-cd tnea_final/BOT/tnea_chatbot
-```
-
-### Step 3: Create a Virtual Environment
-
-**Windows:**
+### 1. Create and Activate a Virtual Environment
 
 ```powershell
 python -m venv .venv
-```
-
-Activate it:
-
-```powershell
 .\.venv\Scripts\activate
 ```
 
-### Step 4: Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 python -m pip install --upgrade pip setuptools wheel
-```
-
-```bash
 pip install -r requirements.txt
 ```
 
-### Step 5: Configure Environment Variables
+For scanned PDF OCR locally, install [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) and ensure `tesseract` is on `PATH` (or set `TESSERACT_CMD`).
 
-Create a local `.env` file using the provided example:
+### 3. Configure Environment Variables
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Configure the required API credentials and application settings inside `.env`, using the variable names documented in `.env.example`.
+Edit `.env` to optionally add your `OPENROUTER_API_KEY`. All college search, cutoff calculation, eligibility rules, comparison, and document retrieval work even without an OpenRouter key.
 
-**Important:** Never upload `.env` or API credentials to GitHub.
-
-### Step 6: Run the Application
+### 4. Run Startup Check & Launch Streamlit
 
 ```bash
+python scripts/startup_check.py
 streamlit run app.py
 ```
 
-Open the application in your browser:
+Or run the modular frontend entry point directly:
 
-```text
-http://localhost:8501
+```bash
+streamlit run frontend/app.py
 ```
+
+Open `http://localhost:8501`.
 
 ---
 
-## Running Tests
+## Testing & Verification Commands
 
-Run the project test suite:
-
-```bash
-python -m unittest discover -v
-```
-
-Run Python compilation checks:
+Run the full test suite from the project root:
 
 ```bash
-python -m compileall -q .
+python -m unittest discover -s tests -t . -v
 ```
 
-For the chatbot evaluation harness, run:
+Or via the test runner script:
 
 ```bash
-python -u test_harness.py
+python scripts/run_tests.py
 ```
 
-Use the test files and evaluation scripts included in the project for additional component-specific validation.
+Run website & deliverable QA reconciliation and targeted validation tests:
 
----
+```powershell
+python scripts/qa_audit_reconcile.py
+python -m unittest tests/test_official_website_verification.py -v
+```
 
-## Dataset and Data Limitations
+Syntax / compilation check:
 
-The recommendation engine uses the available TNEA counselling dataset.
+```bash
+python -m compileall -q config core services frontend rag utils data_pipeline scripts tests app.py
+```
 
-**Current data coverage and limitations:**
+Rebuild/verify RAG indexes:
 
-- The available cutoff dataset contains 2025 admission records.
-- 2026 cutoff records are not currently available in the dataset.
-- The official provenance of the 2025 cutoff data has not been independently verified.
-- College ownership and autonomous status are not independently verified for every college.
-- Some document sources, including the 2026 B.Arch. brochure, require further OCR processing.
-
-Therefore, historical cutoff values should be treated as reference information and not as guaranteed admission predictions.
-
-Recommendations depend on the availability and accuracy of the underlying dataset.
+```bash
+python scripts/rebuild_vector_store.py
+```
 
 ---
 
 ## Deployment
 
-The project includes Docker-based deployment configuration for Render.
-
-Main deployment files:
-
-- `Dockerfile`
-- `render.yaml`
-- `start_production.py`
-- `startup_check.py`
-- `DEPLOYMENT_GUIDE.md`
-
-The application requires persistent storage for the ChromaDB and BM25 indexes.
-
-Deployment configuration and cloud environment variables must be configured before production use.
-
-**Deployment status:** Public deployment is under troubleshooting. The Render URL should not be considered a stable live demo until HTTP and WebSocket connectivity have been verified.
+- **Streamlit Community Cloud:** Point the app to `app.py` (or `frontend/app.py`) at the repository root. `requirements.txt` and `packages.txt` are at the root.
+- **Docker / Render:** Configured via root `Dockerfile`, `render.yaml`, `Procfile`, and `scripts/start_production.py`. See [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md).
 
 ---
 
-## Security
+## Documentation
 
-- Keep API keys in environment variables.
-- Never commit `.env` files.
-- Validate uploaded documents.
-- Avoid exposing student information in logs.
-- Keep dependencies updated and reviewed.
-- Use secure secret management for production deployment.
-
----
-
-## Future Enhancements
-
-- Integration of verified and updated TNEA cutoff datasets.
-- Improved college and branch matching.
-- Better multilingual conversational support.
-- More comprehensive college information.
-- Advanced college comparison and filtering.
-- Improved PDF extraction and document understanding.
-- Production monitoring and reliability improvements.
-- Enhanced student counselling experience.
-
----
-
-## Project Objective
-
-The main objective of Saathi is to make engineering college counselling more accessible through conversational AI, structured datasets and intelligent retrieval systems.
-
-The project aims to help students understand their available options and make better-informed decisions during the TNEA counselling process.
-
----
-
-## Author
-
-**Gokul Kumar**
-
-Computer Science and Engineering – Artificial Intelligence and Machine Learning
-
-Sri Venkateswaraa College of Technology
-
-GitHub: [Gokul99400](https://github.com/Gokul99400)
-
-Portfolio: [View Portfolio](https://gokul99400.github.io/portfolio/#contact)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Database & Storage Schema](docs/DATABASE_SCHEMA.md)
+- [Data Sources & Provenance](docs/DATA_SOURCES.md)
+- [Official College Website Verification Summary](docs/WEBSITE_VERIFICATION_SUMMARY.md)
+- [Deployment Guide](docs/DEPLOYMENT_GUIDE.md)
+- [Production Environment](docs/PRODUCTION_ENVIRONMENT.md)
+- [Operations Guide](docs/OPERATIONS_GUIDE.md)
+- [Backup and Recovery](docs/BACKUP_AND_RECOVERY.md)
 
 ---
 
 ## Disclaimer
 
-Saathi is an educational project intended to assist students in exploring TNEA counselling information.
-
-It is not an official Anna University or TNEA counselling platform. All recommendations depend on available dataset records and should be independently verified using official counselling sources before making admission decisions.
-
-**Built with Python, AI and a goal of making engineering counselling easier for students.**
+Saathi is an educational project intended to assist students in exploring TNEA counselling information. Historical 2025 cutoff values are reference data only and do not guarantee admission. Always verify admission rules and cutoffs against official TNEA/DoTE publications.

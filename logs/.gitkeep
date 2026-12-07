@@ -1,0 +1,1 @@
+# Runtime log files are excluded via .gitignore (logs/*.log).

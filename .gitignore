@@ -1,0 +1,43 @@
+# Environment / secrets — NEVER commit
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python cache & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Runtime logs & generated local databases
+logs/*.log
+data/database/
+storage/
+
+# Deployment and backup artifacts
+.stage8_backup/
+.stage8_restore_test/
+*.backup
+Dockerfile.*
+data_original_backup.txt
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.sublime-workspace
