@@ -88,10 +88,152 @@ PREFERENCE_PATTERNS = {
     "Short distance from home": r"\bdistance\b|\bnearby\b|\bclose to home\b",
 }
 
+COLLEGE_TYPE_ANY_ALIASES = frozenset({
+    "any", "any college", "any colleges", "any type", "any college type",
+    "all", "all types", "all college types",
+    "skip", "no preference", "no specific preference", "none", "nil",
+})
+
+PRIORITY_SKIP_ALIASES = frozenset({
+    "nil", "none", "nothing", "na", "n/a", "no",
+    "no preference", "no specific preference", "skip", "any",
+})
+
+CONFIRM_PROFILE_ALIASES = frozenset({
+    "confirm and find colleges", "confirm & find colleges",
+    "confirm profile", "confirm", "yes", "ok", "okay", "proceed", "find colleges",
+})
+
+_CUTOFF_HELP_RE = re.compile(
+    r"\b(?:help\s+(?:me\s+)?calculate(?:\s+(?:my\s+)?cut[\s-]?off)?|"
+    r"calculate\s+(?:my\s+)?cut[\s-]?off|"
+    r"how\s+(?:do\s+i|to|can\s+i)\s+calculate(?:\s+(?:my\s+)?cut[\s-]?off)?|"
+    r"i\s+don'?t\s+know(?:\s+(?:my\s+)?cut[\s-]?off)?|don'?t\s+know)\b",
+    re.IGNORECASE,
+)
+
+_REFINEMENT_NEARBY_RE = re.compile(
+    r"\b(?:expand(?:\s+to)?|include|check|show|search|try|with)?\s*nearby\s+districts?\b|\bnearby\s+areas?\b",
+    re.IGNORECASE,
+)
+
+_REFINEMENT_OTHER_BRANCH_RE = re.compile(
+    r"\b(?:show|view|see|try|find|get|include)?\s*(?:other|all|any|more)\s+branch(?:es)?"
+    r"(?:\s+(?:at|for|with|around|near)\s+\d+(?:\.\d+)?)?\b"
+    r"|\bother\s+branch(?:es)?\b|\brelax\s+branch\b|\bany\s+branch\b",
+    re.IGNORECASE,
+)
+
+_REFINEMENT_COLLEGE_TYPE_RE = re.compile(
+    r"^(?:show|switch\s+to|try|filter\s+by|use|change\s+to|include)?\s*"
+    r"(government\s+aided|government|govt|private|self[\s-]+financing|autonomous|non[\s-]+autonomous|any(?:\s+college)?(?:\s+type)?)\b",
+    re.IGNORECASE,
+)
+
+
+def _snapshot_profile(state: Dict) -> Dict:
+    return {
+        "cutoff": state.get("cutoff"),
+        "official_normalized_cutoff": state.get("official_normalized_cutoff"),
+        "preliminary_unnormalized_score": state.get("preliminary_unnormalized_score"),
+        "cutoff_status": state.get("cutoff_status"),
+        "cutoff_source": state.get("cutoff_source"),
+        "board": state.get("board"),
+        "stream": state.get("stream"),
+        "category": state.get("category"),
+        "district": state.get("district"),
+        "nearby_districts": list(state.get("nearby_districts") or []),
+        "nearby_base_district": state.get("nearby_base_district"),
+        "branch": state.get("branch"),
+        "preferred_branches": list(state.get("preferred_branches") or []),
+        "college_type": state.get("college_type"),
+        "preferences": list(state.get("preferences") or []) if state.get("preferences") is not None else None,
+    }
+
+
+def has_active_or_completed_profile(state: Dict) -> bool:
+    return bool(
+        state.get("complete")
+        or state.get("stage") in {"CONFIRMATION", "RECOMMENDED"}
+        or state.get("last_profile")
+        or state.get("recommendations")
+        or state.get("fallback_used")
+    )
+
+
+def parse_refinement_intent(text: str, state: Optional[Dict] = None) -> Optional[Dict]:
+    clean = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not clean:
+        return None
+    lower = clean.lower().rstrip(".!?")
+
+    if _REFINEMENT_NEARBY_RE.search(lower):
+        return {"action": "expand_nearby"}
+
+    if _REFINEMENT_OTHER_BRANCH_RE.search(lower):
+        # Do not intercept college-specific branch lookups like "Show all branches in RIT"
+        if (
+            re.search(r"\b(?:all|other|any)\s+branch(?:es)?\s+(?:in|of|at|for)\s+(?!\d+(?:\.\d+)?\b)", lower)
+            and chatbot.extract_district(clean) is None
+        ):
+            return None
+        m_cut = re.search(r"\b(?:at|for|with|cutoff)\s+(\d+(?:\.\d+)?)\b", lower)
+        cutoff_val = float(m_cut.group(1)) if m_cut else None
+        if cutoff_val is not None and not (0 <= cutoff_val <= 200):
+            cutoff_val = None
+        return {"action": "relax_branch", "cutoff": cutoff_val}
+
+    # Avoid misclassifying college codes / comparison queries as type refinements.
+    if re.search(r"\b(?:compare|vs\.?|versus|college\s+code|\d{4})\b", lower):
+        return None
+
+    m_type = _REFINEMENT_COLLEGE_TYPE_RE.search(lower)
+    has_type_phrase = bool(m_type) or bool(
+        re.search(
+            r"\b(?:show|switch\s+to|try|change\s+to|include)\s+.*?\b"
+            r"(government\s+aided|government|govt|private|self[\s-]+financing|autonomous|non[\s-]+autonomous)\b",
+            lower,
+        )
+    )
+    if has_type_phrase:
+        ownership = chatbot.extract_ownership(clean)
+        autonomous = chatbot.extract_autonomous(clean)
+        target_type: Optional[str] = None
+        if ownership:
+            target_type = "Private" if ownership.lower() == "self financing" else ownership
+        elif autonomous is True:
+            target_type = "Autonomous"
+        elif autonomous is False:
+            target_type = "Non-Autonomous"
+        elif m_type and "any" in m_type.group(1).lower():
+            target_type = "Any"
+        if target_type:
+            return {
+                "action": "switch_college_type",
+                "college_type": target_type,
+                "branch": chatbot.extract_branch(clean),
+                "district": chatbot.extract_district(clean),
+            }
+    return None
+
+
+def is_refinement_query(text: str, state: Optional[Dict] = None) -> bool:
+    if state is not None:
+        if state.get("awaiting") not in (None, "confirmation") and not state.get("complete"):
+            return False
+        if not has_active_or_completed_profile(state):
+            return False
+    return parse_refinement_intent(text, state) is not None
+
 
 def new_counselling_state() -> Dict:
     return {
         "started": False,
+        "stage": None,
+        "last_profile": None,
+        "fallback_used": False,
+        "fallback_tier": None,
+        "fallback_options": [],
         "cutoff": None,
         "marks": {"maths": None, "physics": None, "chemistry": None},
         "original_marks": {"maths": None, "physics": None, "chemistry": None},
@@ -502,13 +644,20 @@ class ContextManager:
 
         ownership = chatbot.extract_ownership(text)
         autonomous = chatbot.extract_autonomous(text)
+        lower_clean = re.sub(r"\s+", " ", lower).strip().rstrip(".!?")
         if ownership:
             state["college_type"] = ownership
         elif autonomous is True:
             state["college_type"] = "Autonomous"
         elif autonomous is False:
             state["college_type"] = "Non-Autonomous"
-        elif re.search(r"\bany\s+(?:college\s+)?type\b|\bno preference\b", lower):
+        elif (
+            (awaiting == "college_type" and lower_clean in COLLEGE_TYPE_ANY_ALIASES)
+            or (
+                awaiting != "preferences"
+                and re.search(r"\bany\s+(?:college\s+)?type\b|\bany\s+colleges?\b|\ball\s+college\s+types?\b", lower)
+            )
+        ):
             state["college_type"] = "Any"
 
         preference_prompt = awaiting == "preferences" or bool(
@@ -522,14 +671,14 @@ class ContextManager:
         if found_preferences:
             current = state.get("preferences") or []
             state["preferences"] = list(dict.fromkeys(current + found_preferences))
-        elif "no specific preference" in lower or lower == "skip":
+        elif "no specific preference" in lower or (awaiting == "preferences" and lower_clean in PRIORITY_SKIP_ALIASES):
             state["preferences"] = []
-        elif awaiting == "preferences" and lower in {"done", "that's all", "thats all", "no more"}:
+        elif awaiting == "preferences" and lower_clean in {"done", "that's all", "thats all", "no more"}:
             state["preferences"] = state.get("preferences") or []
 
-        if awaiting == "district" and state.get("district") is None and lower not in {"skip", "any"}:
+        if awaiting == "district" and state.get("district") is None and lower_clean not in {"skip", "any"}:
             return "Please name a Tamil Nadu district, choose Nearby districts, or say Any."
-        if awaiting == "branch" and state.get("branch") is None and lower not in {"skip", "any"}:
+        if awaiting == "branch" and state.get("branch") is None and lower_clean not in {"skip", "any"}:
             unsupported = chatbot.extract_unsupported_branch_request(text)
             if unsupported:
                 return (
@@ -540,10 +689,10 @@ class ContextManager:
                 "That branch isn't recognized or is not available in the TNEA dataset. "
                 "Please use a listed branch name/abbreviation or say Any branch."
             )
-        if awaiting == "college_type" and state.get("college_type") is None and lower not in {"skip", "any"}:
+        if awaiting == "college_type" and state.get("college_type") is None and lower_clean not in COLLEGE_TYPE_ANY_ALIASES:
             return "Please choose Government, Government Aided, Private, Autonomous, Non-Autonomous, or Any."
 
-        if lower in {"skip", "any"}:
+        if lower_clean in {"skip", "any"} or (awaiting == "college_type" and lower_clean in COLLEGE_TYPE_ANY_ALIASES) or (awaiting == "preferences" and lower_clean in PRIORITY_SKIP_ALIASES):
             if awaiting == "district":
                 state["district"] = "Any"
             elif awaiting == "branch":
@@ -580,9 +729,9 @@ class CollegeRecommendationService:
         ownership = None
         if "government aided" in lower or "aided" in lower:
             ownership = "Government Aided"
-        elif "government" in lower:
+        elif "government" in lower or re.search(r"\bgovt\b", lower):
             ownership = "Government"
-        elif "private" in lower or "self-financing" in lower:
+        elif "private" in lower or "self-financing" in lower or "self financing" in lower:
             ownership = "Private"
         autonomous = None
         if "non-autonomous" in lower or "non autonomous" in lower:
@@ -590,6 +739,121 @@ class CollegeRecommendationService:
         elif "autonomous" in lower:
             autonomous = True
         return ownership, autonomous
+
+    @staticmethod
+    def _matches_guided_college_type(
+        record: Dict,
+        requested_type: Optional[str],
+        college_info_db: Dict,
+    ) -> bool:
+        if not requested_type or requested_type == "Any":
+            return True
+        ownership, autonomous = CollegeRecommendationService._parse_college_type_filters(requested_type)
+        code = str(record.get("code", ""))
+        info = college_info_db.get(code, {}) if code else {}
+
+        if ownership:
+            actual_ownership = verified_college_metadata(info, "ownership")
+            if not actual_ownership or actual_ownership == DNA:
+                raw_own = info.get("ownership")
+                if raw_own and raw_own != DNA:
+                    actual_ownership = raw_own
+            if actual_ownership and actual_ownership != DNA:
+                norm_actual = str(actual_ownership).strip().lower().replace("-", " ")
+                if norm_actual in {"self financing", "private"}:
+                    norm_actual = "private"
+                norm_req = ownership.lower().replace("-", " ")
+                if norm_req in {"self financing", "private"}:
+                    norm_req = "private"
+                if norm_actual != norm_req:
+                    return False
+            else:
+                cb_req = "Self Financing" if ownership == "Private" else ownership
+                if not chatbot.college_type_matches(record.get("name", ""), cb_req):
+                    return False
+
+        if autonomous is not None:
+            actual_auto = verified_college_metadata(info, "autonomous_status")
+            if not actual_auto or actual_auto == DNA:
+                raw_auto = info.get("autonomous_status")
+                if raw_auto and raw_auto != DNA:
+                    actual_auto = raw_auto
+            if not actual_auto or actual_auto == DNA:
+                return False
+            low_auto = str(actual_auto).strip().lower()
+            is_auto = "autonomous" in low_auto and "non" not in low_auto
+            if is_auto != autonomous:
+                return False
+
+        return True
+
+    @staticmethod
+    def _effective_cutoff(state: Dict) -> Tuple[bool, Optional[float]]:
+        compatible_cutoff = chatbot.has_compatible_cutoff(state)
+        cutoff_val = (
+            (state.get("official_normalized_cutoff") if state.get("official_normalized_cutoff") is not None else state.get("cutoff"))
+            if compatible_cutoff
+            else None
+        )
+        return compatible_cutoff, cutoff_val
+
+    @staticmethod
+    def _canonical_base_district(state: Dict) -> Optional[str]:
+        base = state.get("nearby_base_district")
+        dist = state.get("district")
+        if not base and isinstance(dist, str):
+            if dist.startswith("Nearby "):
+                base = dist[len("Nearby "):].strip()
+            elif dist != "Any":
+                base = dist
+        if not base:
+            return None
+        return chatbot.normalize_district(base) or base
+
+    @staticmethod
+    def _search_filtered(
+        state: Dict,
+        *,
+        district_filter: Optional[str] = None,
+        districts_list: Optional[List[str]] = None,
+        branch_val: Optional[str] = None,
+        branches_list: Optional[List[str]] = None,
+        college_type: Optional[str] = None,
+        with_reach: bool = True,
+        dedup_by: str = "code",
+    ) -> List[Dict]:
+        compatible_cutoff, cutoff_val = CollegeRecommendationService._effective_cutoff(state)
+        b_list = list(branches_list or [])
+        search_state = {
+            "cutoff": cutoff_val if compatible_cutoff else None,
+            "official_normalized_cutoff": state.get("official_normalized_cutoff"),
+            "cutoff_status": state.get("cutoff_status"),
+            "cutoff_source": state.get("cutoff_source"),
+            "category": state.get("category"),
+            "district": None if districts_list else (None if district_filter in {None, "Any"} else district_filter),
+            "districts": list(districts_list or []),
+            "branch": None if branch_val in {None, "Any"} or len(b_list) > 1 else branch_val,
+            "branches": b_list,
+            "ownership": None,
+            "college_type": None,
+            "autonomous": None,
+            "priorities": list(state.get("preferences") or []),
+        }
+        matches = chatbot.filter_and_rank(search_state, limit=9999, with_reach=with_reach)
+        college_info_db = getattr(chatbot, "COLLEGE_INFO", {}) or {}
+        out: List[Dict] = []
+        seen = set()
+        for record in matches:
+            if not CollegeRecommendationService._matches_guided_college_type(
+                record, college_type, college_info_db
+            ):
+                continue
+            code = str(record.get("code", ""))
+            key = (code, record.get("branch", "")) if dedup_by == "code_branch" else code
+            if code and key not in seen:
+                seen.add(key)
+                out.append(record)
+        return out
 
     @staticmethod
     def find(state: Dict) -> List[Dict]:
@@ -600,42 +864,409 @@ class CollegeRecommendationService:
         else:
             district_filter = None if district_val in {None, "Any"} else district_val
 
-        ownership, autonomous = CollegeRecommendationService._parse_college_type_filters(
-            state.get("college_type")
+        return CollegeRecommendationService._search_filtered(
+            state,
+            district_filter=district_filter,
+            districts_list=nearby_list,
+            branch_val=state.get("branch"),
+            branches_list=list(state.get("preferred_branches") or []),
+            college_type=state.get("college_type"),
+            with_reach=True,
+            dedup_by="code",
         )
-        compatible_cutoff = chatbot.has_compatible_cutoff(state)
-        cutoff_val = (
-            (state.get("official_normalized_cutoff") if state.get("official_normalized_cutoff") is not None else state.get("cutoff"))
-            if compatible_cutoff
-            else None
-        )
-        pref_branches = list(state.get("preferred_branches") or [])
-        branch_val = state.get("branch")
-        search_state = {
-            "cutoff": cutoff_val,
-            "official_normalized_cutoff": state.get("official_normalized_cutoff"),
-            "cutoff_status": state.get("cutoff_status"),
-            "cutoff_source": state.get("cutoff_source"),
-            "category": state.get("category"),
-            "district": district_filter,
-            "districts": nearby_list,
-            "branch": None if branch_val in {None, "Any"} or len(pref_branches) > 1 else branch_val,
-            "branches": pref_branches,
-            "ownership": ownership,
-            "college_type": None,
-            "autonomous": autonomous,
-            "priorities": list(state.get("preferences") or []),
-        }
-        matches = chatbot.filter_and_rank(search_state, limit=9999, with_reach=True)
-        by_college: Dict[str, Dict] = {}
-        for record in matches:
-            code = str(record.get("code", ""))
-            if code and code not in by_college:
-                by_college[code] = record
-        return list(by_college.values())
 
     @staticmethod
-    def render(state: Dict, offset: int = 0, limit: int = 3) -> str:
+    def _lowest_required_cutoff(
+        category: str,
+        district_filter: Optional[str],
+        branch_val: Optional[str],
+        college_type: Optional[str],
+    ) -> Optional[float]:
+        college_info_db = getattr(chatbot, "COLLEGE_INFO", {}) or {}
+        req_cutoffs: List[float] = []
+        for record in getattr(chatbot, "ALL_RECORDS", []) or []:
+            if category and record.get("community") != category:
+                continue
+            cutoff = record.get("cutoff")
+            if cutoff is None:
+                continue
+            if district_filter and district_filter != "Any":
+                if chatbot.normalize_district(record.get("district")) != chatbot.normalize_district(district_filter):
+                    continue
+            if branch_val and branch_val != "Any":
+                if not chatbot.branch_matches(record.get("branch"), branch_val):
+                    continue
+            if not CollegeRecommendationService._matches_guided_college_type(
+                record, college_type, college_info_db
+            ):
+                continue
+            req_cutoffs.append(float(cutoff))
+        return min(req_cutoffs) if req_cutoffs else None
+
+    @staticmethod
+    def _build_refinement_chips(state: Dict) -> List[str]:
+        chips: List[str] = []
+        college_type = state.get("college_type") or "Any"
+        branch = state.get("branch") or "Any"
+        base_dist = CollegeRecommendationService._canonical_base_district(state)
+        nearby_list = list(state.get("nearby_districts") or [])
+        compatible_cutoff, student_cutoff = CollegeRecommendationService._effective_cutoff(state)
+
+        if college_type != "Any" and "private" not in college_type.lower() and "self" not in college_type.lower():
+            if branch != "Any" and base_dist:
+                chips.append(f"Show Private {branch} in {base_dist}")
+            elif base_dist:
+                chips.append(f"Show Private colleges in {base_dist}")
+            else:
+                chips.append("Show Private colleges")
+        elif college_type != "Any":
+            chips.append("Show Any college type")
+
+        if base_dist and not nearby_list:
+            neighbors = [d for d in get_nearby_districts(base_dist) if d != base_dist]
+            if neighbors:
+                chips.append("Expand to nearby districts")
+
+        if branch != "Any":
+            if compatible_cutoff and student_cutoff is not None:
+                chips.append(f"Show other branches at {chatbot.format_score_display(student_cutoff)}")
+            else:
+                chips.append("Show other branches")
+        return chips
+
+    @staticmethod
+    def _format_college_card_lines(
+        index: int,
+        record: Dict,
+        state: Dict,
+        *,
+        compatible_cutoff: bool,
+        student_cutoff: Optional[float],
+        college_info_db: Dict,
+        selected_priorities: set,
+        extra_note: Optional[str] = None,
+    ) -> List[str]:
+        code = str(record.get("code", ""))
+        info = college_info_db.get(code, {})
+        cutoff = record.get("cutoff")
+        ownership = _verified_or_dna(verified_college_metadata(info, "ownership"))
+        auto_status = _verified_or_dna(verified_college_metadata(info, "autonomous_status"))
+        tuition = _verified_or_dna(
+            _format_fee_summary(verified_college_metadata(info, "tuition_fees"))
+        )
+        full_name = record.get("name", "")
+        raw_address = full_name.split(",", 1)[1].strip() if "," in full_name else "Data not available"
+        address = _verified_or_dna(info.get("address"))
+        if address == "Data not available":
+            address = raw_address
+        website_md = _website_markdown(info)
+        admission_url = verified_college_page(info, "admission_website")
+        contact_url = verified_college_page(info, "contact_page")
+        extra_links = []
+        if admission_url:
+            extra_links.append(f"[Admissions]({admission_url})")
+        if contact_url:
+            extra_links.append(f"[Contact]({contact_url})")
+        card = [
+            f"### {index}. {chatbot._short_name(record.get('name', 'Unknown'))}",
+            f"- **College code:** `{code or 'Data not available'}`",
+            f"- **District:** {record.get('district', 'Data not available')}",
+            f"- **Address:** {address}",
+            f"- **Branch:** {record.get('branch', 'Data not available')}",
+            f"- **Ownership:** {ownership} | **Autonomous:** {auto_status}",
+            f"- **Official website:** {website_md}" + (f" ({' · '.join(extra_links)})" if extra_links else ""),
+            f"- **Annual tuition fee:** {tuition}",
+            f"- **Historical closing cutoff ({state['category']}):** {cutoff:g}" if cutoff is not None else "- **Historical closing cutoff:** Data not available",
+        ]
+        if compatible_cutoff and student_cutoff is not None:
+            gap = cutoff - student_cutoff if cutoff is not None else None
+            gap_text = f"{gap:+.1f}" if gap is not None else "Data not available"
+            chance = chatbot.chance_label(student_cutoff, cutoff)
+            card.extend([
+                f"- **Closing cutoff − your cutoff:** {gap_text}",
+                f"- **Historical estimate:** {chance}",
+            ])
+        else:
+            card.append("- **Cutoff eligibility comparison:** Not available (official normalized cutoff required)")
+        if extra_note:
+            card.append(f"- **Alternative note:** {extra_note}")
+        placement = verified_college_metadata(info, "placement_statistics")
+        pct_s, avg_s, high_s, _, yr_s = _format_placement_summary(placement)
+        if selected_priorities:
+            notes = []
+            if "Placement opportunities" in selected_priorities or "College reputation" in selected_priorities:
+                avg_v = _verified_or_dna(avg_s)
+                pct_v = _verified_or_dna(pct_s)
+                yr_v = _verified_or_dna(yr_s)
+                if avg_v != "Data not available" or pct_v != "Data not available":
+                    notes.append(f"Placements ({yr_v}): {pct_v}, {avg_v}")
+            if "Hostel facilities" in selected_priorities:
+                hostel = _verified_or_dna(
+                    _format_hostel_summary(verified_college_metadata(info, "hostel_availability"))
+                )
+                if hostel != "Data not available":
+                    notes.append(f"Hostel: {hostel}")
+            if "Affordable fees" in selected_priorities and tuition != "Data not available":
+                notes.append(f"Fee: {tuition}")
+            if notes:
+                card.append(f"- **Priority highlights:** {' | '.join(notes)}")
+        card.append("")
+        return card
+
+    @staticmethod
+    def build_zero_match_fallback(state: Dict, per_tier_limit: int = 5) -> str:
+        compatible_cutoff, student_cutoff = CollegeRecommendationService._effective_cutoff(state)
+        category = state.get("category") or "OC"
+        base_dist = CollegeRecommendationService._canonical_base_district(state)
+        district_disp = state.get("district") or "Any"
+        branch = state.get("branch") or "Any"
+        pref_branches = list(state.get("preferred_branches") or [])
+        college_type = state.get("college_type") or "Any"
+        nearby_list = list(state.get("nearby_districts") or [])
+        neighbors = [d for d in get_nearby_districts(base_dist or "") if d != base_dist]
+
+        min_req = CollegeRecommendationService._lowest_required_cutoff(
+            category,
+            base_dist if not nearby_list else None,
+            branch if branch != "Any" else None,
+            college_type,
+        )
+        cutoff_disp = (
+            f"{chatbot.format_score_display(student_cutoff)}/200"
+            if compatible_cutoff and student_cutoff is not None
+            else "your profile"
+        )
+        lines = [
+            "## ⚠️ No Exact Matches Found — Closest Verified Alternatives",
+            f"**Cutoff:** {cutoff_disp} | **Community:** {category} | "
+            f"**District:** {district_disp} | **Branch:** {branch} | **College Type:** {college_type}",
+            "",
+        ]
+        if min_req is not None and compatible_cutoff and student_cutoff is not None and min_req > student_cutoff:
+            lines.append(
+                f"All **{college_type}** **{branch if branch != 'Any' else ''}** colleges in **{district_disp}** "
+                f"required higher TNEA 2025 **{category}** closing cutoffs (minimum **{min_req:g}**, vs your **{student_cutoff:g}**), "
+                "so **0** exact matches qualify under all filters together."
+            )
+        else:
+            lines.append(
+                f"**0** colleges in TNEA 2025 match **{college_type}**, **{branch}**, **{district_disp}**, and **{category}** "
+                f"{'within cutoff ' + chatbot.format_score_display(student_cutoff) if student_cutoff is not None else ''} simultaneously."
+            )
+
+        seen_keys = set()
+        tiers_to_show: List[Dict] = []
+
+        # Tier 1: Same district & branch, relaxed college type -> Any
+        if college_type != "Any":
+            t1_all = CollegeRecommendationService._search_filtered(
+                state,
+                district_filter=None if nearby_list else base_dist,
+                districts_list=nearby_list,
+                branch_val=branch,
+                branches_list=pref_branches,
+                college_type="Any",
+                with_reach=False,
+                dedup_by="code",
+            )
+            if t1_all:
+                t1_shown = t1_all[:per_tier_limit]
+                for r in t1_shown:
+                    seen_keys.add((str(r.get("code", "")), r.get("branch", "")))
+                tiers_to_show.append({
+                    "tier": 1,
+                    "heading": f"Tier 1 — {branch if branch != 'Any' else 'All'} colleges in {district_disp} (All College Types)",
+                    "subtitle": f"Found {len(t1_all)} matching colleges in {district_disp} within your cutoff when relaxing college type to **Any** (showing top {len(t1_shown)}):",
+                    "records": t1_shown,
+                })
+
+        # Tier 2: Nearby districts via NEARBY_DISTRICTS, same branch
+        if base_dist and neighbors and not nearby_list:
+            t2_all = CollegeRecommendationService._search_filtered(
+                state,
+                districts_list=neighbors,
+                branch_val=branch,
+                branches_list=pref_branches,
+                college_type=college_type,
+                with_reach=False,
+                dedup_by="code",
+            )
+            relaxed_t2_note = ""
+            if not t2_all and college_type != "Any":
+                t2_all = CollegeRecommendationService._search_filtered(
+                    state,
+                    districts_list=neighbors,
+                    branch_val=branch,
+                    branches_list=pref_branches,
+                    college_type="Any",
+                    with_reach=False,
+                    dedup_by="code",
+                )
+                if t2_all:
+                    relaxed_t2_note = f" (0 **{college_type}** matches found nearby, so showing all college types)"
+            t2_filtered = [
+                r for r in t2_all if (str(r.get("code", "")), r.get("branch", "")) not in seen_keys
+            ]
+            if t2_filtered:
+                t2_shown = t2_filtered[:per_tier_limit]
+                for r in t2_shown:
+                    seen_keys.add((str(r.get("code", "")), r.get("branch", "")))
+                tiers_to_show.append({
+                    "tier": 2,
+                    "heading": f"Tier 2 — {branch if branch != 'Any' else 'All'} colleges in Nearby Districts ({', '.join(neighbors)})",
+                    "subtitle": f"Found {len(t2_filtered)} matching colleges across nearby districts{relaxed_t2_note} (showing top {len(t2_shown)}):",
+                    "records": t2_shown,
+                })
+
+        # Tier 3: Other branches in same district & nearby districts
+        tier3_count = 0
+        if branch != "Any" or pref_branches:
+            t3_scope = nearby_list if nearby_list else ([base_dist] + neighbors if base_dist else [])
+            t3_all = CollegeRecommendationService._search_filtered(
+                state,
+                district_filter=None if t3_scope else base_dist,
+                districts_list=t3_scope,
+                branch_val="Any",
+                branches_list=[],
+                college_type=college_type,
+                with_reach=False,
+                dedup_by="code_branch",
+            )
+            relaxed_t3_note = ""
+            if not t3_all and college_type != "Any":
+                t3_all = CollegeRecommendationService._search_filtered(
+                    state,
+                    district_filter=None if t3_scope else base_dist,
+                    districts_list=t3_scope,
+                    branch_val="Any",
+                    branches_list=[],
+                    college_type="Any",
+                    with_reach=False,
+                    dedup_by="code_branch",
+                )
+                if t3_all:
+                    relaxed_t3_note = f" (all college types, since 0 **{college_type}** matches qualified)"
+            t3_filtered = [
+                r for r in t3_all if (str(r.get("code", "")), r.get("branch", "")) not in seen_keys
+            ]
+            tier3_count = len(t3_filtered)
+            if t3_filtered and len(tiers_to_show) < 2:
+                t3_shown = t3_filtered[:per_tier_limit]
+                for r in t3_shown:
+                    seen_keys.add((str(r.get("code", "")), r.get("branch", "")))
+                tiers_to_show.append({
+                    "tier": 3,
+                    "heading": f"Tier 3 — Other Eligible Branches in {district_disp}{' & Nearby' if neighbors else ''}",
+                    "subtitle": f"Found {len(t3_filtered)} branch options within your cutoff{relaxed_t3_note} (showing top {len(t3_shown)}):",
+                    "records": t3_shown,
+                })
+
+        # Tier 4: Lowest historical cutoff benchmark (closest gap) when Tiers 1-3 produced nothing
+        if not tiers_to_show and compatible_cutoff and student_cutoff is not None:
+            college_info_db = getattr(chatbot, "COLLEGE_INFO", {}) or {}
+            scope_districts = set(nearby_list or ([base_dist] + neighbors if base_dist else []))
+            benchmarks: List[Dict] = []
+            for rec in getattr(chatbot, "ALL_RECORDS", []) or []:
+                if category and rec.get("community") != category:
+                    continue
+                c_val = rec.get("cutoff")
+                if c_val is None:
+                    continue
+                if scope_districts and chatbot.normalize_district(rec.get("district")) not in scope_districts:
+                    continue
+                if branch != "Any" and not chatbot.branch_matches(rec.get("branch"), branch):
+                    continue
+                if not CollegeRecommendationService._matches_guided_college_type(rec, college_type, college_info_db):
+                    continue
+                benchmarks.append({**rec, "cutoff": float(c_val)})
+            if not benchmarks and college_type != "Any":
+                for rec in getattr(chatbot, "ALL_RECORDS", []) or []:
+                    if category and rec.get("community") != category:
+                        continue
+                    c_val = rec.get("cutoff")
+                    if c_val is None:
+                        continue
+                    if scope_districts and chatbot.normalize_district(rec.get("district")) not in scope_districts:
+                        continue
+                    benchmarks.append({**rec, "cutoff": float(c_val)})
+            benchmarks.sort(key=lambda r: abs(r["cutoff"] - student_cutoff))
+            dedup_t4: List[Dict] = []
+            seen_t4 = set()
+            for r in benchmarks:
+                code = str(r.get("code", ""))
+                if code and code not in seen_t4:
+                    seen_t4.add(code)
+                    dedup_t4.append(r)
+                if len(dedup_t4) >= per_tier_limit:
+                    break
+            if dedup_t4:
+                tiers_to_show.append({
+                    "tier": 4,
+                    "heading": "Tier 4 — Closest Cutoff Benchmarks (Above Your Current Cutoff)",
+                    "subtitle": "Closest historical closing cutoffs so you can compare the exact mark gap:",
+                    "records": dedup_t4,
+                    "is_benchmark": True,
+                })
+
+        college_info_db = getattr(chatbot, "COLLEGE_INFO", {}) or {}
+        selected_priorities = set(state.get("preferences") or [])
+        flattened_recs: List[Dict] = []
+        idx_counter = 1
+        for tier in tiers_to_show:
+            lines.extend(["", f"### {tier['heading']}", tier["subtitle"], ""])
+            for rec in tier["records"]:
+                note = None
+                if tier.get("is_benchmark") and student_cutoff is not None and rec.get("cutoff") is not None:
+                    gap = rec["cutoff"] - student_cutoff
+                    note = f"Requires {gap:+.1f} marks compared to your {student_cutoff:g} cutoff"
+                lines.extend(
+                    CollegeRecommendationService._format_college_card_lines(
+                        idx_counter,
+                        rec,
+                        state,
+                        compatible_cutoff=compatible_cutoff,
+                        student_cutoff=student_cutoff,
+                        college_info_db=college_info_db,
+                        selected_priorities=selected_priorities,
+                        extra_note=note,
+                    )
+                )
+                flattened_recs.append(rec)
+                idx_counter += 1
+
+        if tier3_count and all(t["tier"] != 3 for t in tiers_to_show):
+            lines.append(
+                f"_Note: **{tier3_count}** additional branch options also exist within your cutoff in {district_disp}"
+                f"{' and nearby districts' if neighbors else ''}._"
+            )
+
+        chips = CollegeRecommendationService._build_refinement_chips(state)
+        state["recommendations"] = flattened_recs
+        state["recommendation_offset"] = len(flattened_recs)
+        state["fallback_used"] = True
+        state["fallback_tier"] = tiers_to_show[0]["tier"] if tiers_to_show else 4
+        state["fallback_options"] = chips
+
+        if chips:
+            lines.extend(["", "**Quick Next Steps (click or reply with one option):**"])
+            for chip in chips:
+                lines.append(f"- **{chip}**")
+        lines.extend([
+            "",
+            "Which college would you like to know more about? Choose a number, name, or code, "
+            "or reply **Edit Preferences** to change any filter, or **Start Again** for a new profile.",
+            "_Historical cutoffs are estimates only; they do not guarantee admission._",
+        ])
+        return "\n".join(lines)
+
+    @staticmethod
+    def render(
+        state: Dict,
+        offset: int = 0,
+        limit: int = 3,
+        header_prefix: Optional[str] = None,
+        heading: str = "## 🎓 College recommendations",
+    ) -> str:
         all_results = CollegeRecommendationService.find(state)
         state["recommendations"] = all_results
         shown = all_results[offset:offset + limit]
@@ -643,27 +1274,24 @@ class CollegeRecommendationService:
         if not shown:
             if offset:
                 return "There are no more matching colleges. You can change a preference to search again."
-            return (
-                "I couldn't find colleges matching all selected preferences in the TNEA 2025 records "
-                "(including verified ownership/autonomous filters where requested). "
-                "Try changing the district, branch, college type (or set College Type to Any), or cutoff."
-            )
+            return CollegeRecommendationService.build_zero_match_fallback(state)
 
-        compatible_cutoff = chatbot.has_compatible_cutoff(state)
-        student_cutoff = (
-            (state.get("official_normalized_cutoff") if state.get("official_normalized_cutoff") is not None else state.get("cutoff"))
-            if compatible_cutoff
-            else None
-        )
-        lines = [
-            "## 🎓 College recommendations",
+        state["fallback_used"] = False
+        state["fallback_tier"] = None
+        compatible_cutoff, student_cutoff = CollegeRecommendationService._effective_cutoff(state)
+        lines: List[str] = []
+        if header_prefix:
+            lines.extend([header_prefix, ""])
+        lines.extend([
+            heading,
             f"**Cutoff:** {chatbot.format_score_display(student_cutoff) + '/200' if student_cutoff is not None else 'Not provided'} | "
             f"**Community:** {state.get('category', 'Not set')} | "
             f"**District:** {state.get('district', 'Any')} | "
             f"**Branch:** {state.get('branch', 'Any')} | "
+            f"**College Type:** {state.get('college_type', 'Any')} | "
             f"**Dataset year:** 2025",
             f"Based on TNEA 2025 {state['category']} closing cutoffs. Showing {len(shown)} of {len(all_results)} matches.",
-        ]
+        ])
         if not compatible_cutoff:
             prelim = state.get("preliminary_unnormalized_score")
             if prelim is not None:
@@ -683,69 +1311,17 @@ class CollegeRecommendationService:
         college_info_db = getattr(chatbot, "COLLEGE_INFO", {}) or {}
         selected_priorities = set(state.get("preferences") or [])
         for index, record in enumerate(shown, offset + 1):
-            code = str(record.get("code", ""))
-            info = college_info_db.get(code, {})
-            cutoff = record.get("cutoff")
-            ownership = _verified_or_dna(verified_college_metadata(info, "ownership"))
-            auto_status = _verified_or_dna(verified_college_metadata(info, "autonomous_status"))
-            tuition = _verified_or_dna(
-                _format_fee_summary(verified_college_metadata(info, "tuition_fees"))
+            lines.extend(
+                CollegeRecommendationService._format_college_card_lines(
+                    index,
+                    record,
+                    state,
+                    compatible_cutoff=compatible_cutoff,
+                    student_cutoff=student_cutoff,
+                    college_info_db=college_info_db,
+                    selected_priorities=selected_priorities,
+                )
             )
-            full_name = record.get("name", "")
-            raw_address = full_name.split(",", 1)[1].strip() if "," in full_name else "Data not available"
-            address = _verified_or_dna(info.get("address"))
-            if address == "Data not available":
-                address = raw_address
-            website_md = _website_markdown(info)
-            admission_url = verified_college_page(info, "admission_website")
-            contact_url = verified_college_page(info, "contact_page")
-            extra_links = []
-            if admission_url:
-                extra_links.append(f"[Admissions]({admission_url})")
-            if contact_url:
-                extra_links.append(f"[Contact]({contact_url})")
-            lines.extend([
-                f"### {index}. {chatbot._short_name(record.get('name', 'Unknown'))}",
-                f"- **College code:** `{code or 'Data not available'}`",
-                f"- **District:** {record.get('district', 'Data not available')}",
-                f"- **Address:** {address}",
-                f"- **Branch:** {record.get('branch', 'Data not available')}",
-                f"- **Ownership:** {ownership} | **Autonomous:** {auto_status}",
-                f"- **Official website:** {website_md}" + (f" ({' · '.join(extra_links)})" if extra_links else ""),
-                f"- **Annual tuition fee:** {tuition}",
-                f"- **Historical closing cutoff ({state['category']}):** {cutoff:g}" if cutoff is not None else "- **Historical closing cutoff:** Data not available",
-            ])
-            if compatible_cutoff and student_cutoff is not None:
-                gap = cutoff - student_cutoff if cutoff is not None else None
-                gap_text = f"{gap:+.1f}" if gap is not None else "Data not available"
-                chance = chatbot.chance_label(student_cutoff, cutoff)
-                lines.extend([
-                    f"- **Closing cutoff − your cutoff:** {gap_text}",
-                    f"- **Historical estimate:** {chance}",
-                ])
-            else:
-                lines.append("- **Cutoff eligibility comparison:** Not available (official normalized cutoff required)")
-            placement = verified_college_metadata(info, "placement_statistics")
-            pct_s, avg_s, high_s, rec_s, yr_s = _format_placement_summary(placement)
-            if selected_priorities:
-                notes = []
-                if "Placement opportunities" in selected_priorities or "College reputation" in selected_priorities:
-                    avg_v = _verified_or_dna(avg_s)
-                    pct_v = _verified_or_dna(pct_s)
-                    yr_v = _verified_or_dna(yr_s)
-                    if avg_v != "Data not available" or pct_v != "Data not available":
-                        notes.append(f"Placements ({yr_v}): {pct_v}, {avg_v}")
-                if "Hostel facilities" in selected_priorities:
-                    hostel = _verified_or_dna(
-                        _format_hostel_summary(verified_college_metadata(info, "hostel_availability"))
-                    )
-                    if hostel != "Data not available":
-                        notes.append(f"Hostel: {hostel}")
-                if "Affordable fees" in selected_priorities and tuition != "Data not available":
-                    notes.append(f"Fee: {tuition}")
-                if notes:
-                    lines.append(f"- **Priority highlights:** {' | '.join(notes)}")
-            lines.append("")
 
         if state.get("nearby_districts"):
             lines.append(
@@ -758,12 +1334,19 @@ class CollegeRecommendationService:
                 "Verified placement/fee/hostel details are shown above for verified colleges; "
                 "unverified colleges are marked **Data not available** and are never guessed.",
             ])
+        chips = CollegeRecommendationService._build_refinement_chips(state)
+        state["fallback_options"] = chips
+        if chips:
+            lines.extend(["", "**Refine or Explore More:**"])
+            for chip in chips:
+                lines.append(f"- **{chip}**")
         lines.extend([
             "",
             "Which college would you like to know more about? Choose a number, name, or code.",
         ])
         if state["recommendation_offset"] < len(all_results):
             lines.append("You can also ask to **show more colleges**.")
+        lines.append("Reply **Edit Preferences** to change any filter, or **Start Again** for a new profile.")
         lines.append(
             "_Historical cutoffs are estimates only; they do not guarantee admission._"
         )
@@ -1016,6 +1599,7 @@ class CounsellingFlowService:
     def start(self, state: Dict) -> str:
         state.update(new_counselling_state())
         state["started"] = True
+        state["stage"] = "COLLECTING"
         _set_awaiting(state, "cutoff", "cutoff")
         return (
             "Welcome! Let's find the right engineering college for you.\n\n"
@@ -1028,6 +1612,7 @@ class CounsellingFlowService:
         if next_field:
             _set_awaiting(state, next_field, "community" if next_field == "category" else next_field)
             state["complete"] = False
+            state["stage"] = "COLLECTING"
             q_text = QUESTIONS[next_field]
             if next_field == "cutoff":
                 q_text += "\n\nSay **I don't know** to calculate it from your subject marks."
@@ -1036,8 +1621,110 @@ class CounsellingFlowService:
             return q_text
         _set_awaiting(state, "confirmation", "confirmation")
         state["complete"] = False
+        state["stage"] = "CONFIRMATION"
         summary = self._confirmation_summary(state)
         return f"{prefix}\n\n{summary}" if prefix else summary
+
+    def handle_refinement(
+        self,
+        state: Dict,
+        text: str,
+        heading: str = "## 🎓 College recommendations",
+    ) -> str:
+        parsed = parse_refinement_intent(text, state) or {}
+        last_profile = state.get("last_profile") or {}
+        for k, v in last_profile.items():
+            if state.get(k) is None and v is not None:
+                state[k] = list(v) if isinstance(v, list) else v
+
+        action = parsed.get("action")
+        header_prefix: Optional[str] = None
+
+        if action == "switch_college_type":
+            new_type = parsed.get("college_type") or "Any"
+            state["college_type"] = new_type
+            if parsed.get("branch") and parsed["branch"] != "Any":
+                state["branch"] = parsed["branch"]
+                state["preferred_branches"] = [parsed["branch"]]
+            if (
+                parsed.get("district")
+                and parsed["district"] != "Any"
+                and parsed["district"] != CollegeRecommendationService._canonical_base_district(state)
+            ):
+                state["district"] = parsed["district"]
+                state["nearby_districts"] = []
+                state["nearby_base_district"] = None
+            _, eff_cut = CollegeRecommendationService._effective_cutoff(state)
+            cut_str = chatbot.format_score_display(eff_cut) if eff_cut is not None else "Not provided"
+            header_prefix = (
+                f"🔍 **Filtered by College Type ({new_type}):** Keeping Cutoff **{cut_str}**, "
+                f"**{state.get('category', 'Any')}**, **{state.get('district', 'Any')}**, "
+                f"**{state.get('branch', 'Any')}**."
+            )
+
+        elif action == "expand_nearby":
+            base = CollegeRecommendationService._canonical_base_district(state)
+            if not base:
+                return (
+                    "District is currently set to **Any** (already searching across all Tamil Nadu districts). "
+                    "You can say **Edit Preferences** to choose a specific district first, or ask to **Show other branches**."
+                )
+            neighbors = get_nearby_districts(base)
+            if not neighbors:
+                neighbors = [base]
+            elif base not in neighbors:
+                neighbors = [base] + neighbors
+            other_neighbors = [d for d in neighbors if d != base]
+            state["nearby_base_district"] = base
+            state["nearby_districts"] = neighbors
+            state["district"] = f"Nearby {base}" if other_neighbors else base
+
+            direct_matches = CollegeRecommendationService.find(state)
+            orig_type = state.get("college_type") or "Any"
+            if not direct_matches and orig_type != "Any":
+                state["college_type"] = "Any"
+                header_prefix = (
+                    f"📍 **Expanded Search:** Including **{base}** and nearby districts ({', '.join(other_neighbors)}). "
+                    f"0 **{orig_type}** matches exist in these districts within your cutoff, so showing **All College Types**:"
+                )
+            elif other_neighbors:
+                header_prefix = f"📍 **Expanded Search:** Including **{base}** and nearby districts ({', '.join(other_neighbors)})."
+            else:
+                header_prefix = f"📍 **Expanded Search:** Searching **{base}**."
+
+        elif action == "relax_branch":
+            req_cutoff = parsed.get("cutoff")
+            if state.get("cutoff") is None and state.get("official_normalized_cutoff") is None and req_cutoff is not None:
+                state["cutoff"] = req_cutoff
+                state["cutoff_status"] = "official_cutoff_provided"
+            state["branch"] = "Any"
+            state["preferred_branches"] = []
+
+            direct_matches = CollegeRecommendationService.find(state)
+            orig_type = state.get("college_type") or "Any"
+            if not direct_matches and orig_type != "Any":
+                state["college_type"] = "Any"
+                header_prefix = (
+                    f"🌿 **Other Eligible Branches:** Showing all branches in **{state.get('district', 'Any')}** within your cutoff "
+                    f"(0 **{orig_type}** colleges qualified across branches, so showing **All College Types**):"
+                )
+            else:
+                header_prefix = (
+                    f"🌿 **Other Eligible Branches:** Showing all matching branches in **{state.get('district', 'Any')}** for your profile."
+                )
+
+        _set_awaiting(state, None)
+        state["complete"] = True
+        state["stage"] = "RECOMMENDED"
+        response = CollegeRecommendationService.render(
+            state,
+            offset=0,
+            limit=5,
+            header_prefix=header_prefix,
+            heading=heading,
+        )
+        state["last_profile"] = _snapshot_profile(state)
+        return response
 
     def handle(self, text: str, state: Dict) -> str:
         clean = text.strip()
@@ -1068,12 +1755,16 @@ class CounsellingFlowService:
             lower = "skip"
             clean = "Skip"
 
-        if lower in {
-            "i don't know", "i dont know", "don't know", "dont know",
-            "i don't know my cutoff", "i dont know my cutoff",
-            "help me calculate", "calculate my cutoff", "how do i calculate it",
-            "i don't know how to calculate it",
-        } and state.get("awaiting") == "cutoff":
+        if (
+            lower in {
+                "i don't know", "i dont know", "don't know", "dont know",
+                "i don't know my cutoff", "i dont know my cutoff",
+                "help me calculate", "help me calculate my cutoff",
+                "calculate my cutoff", "calculate cutoff", "how do i calculate it",
+                "i don't know how to calculate it",
+            }
+            or _CUTOFF_HELP_RE.search(lower)
+        ) and state.get("awaiting") == "cutoff":
             _set_awaiting(state, "board", "board_selection")
             state["cutoff_status"] = "awaiting_board"
             response = (
@@ -1086,6 +1777,24 @@ class CounsellingFlowService:
                 "3. ICSE\n"
                 "4. Other recognized board"
             )
+            state["last_input"], state["last_response"] = clean, response
+            return response
+
+        if state.get("complete") and lower in {"start again", "restart", "reset", "new search"}:
+            response = self.start(state)
+            state["last_input"], state["last_response"] = clean, response
+            return response
+
+        if state.get("complete") and lower in {"edit preferences", "edit", "change preferences"}:
+            _set_awaiting(state, "preferences_edit", "preferences_edit")
+            state["complete"] = False
+            state["stage"] = "COLLECTING"
+            response = "Which preference would you like to change: cutoff, board, category, district, branch, college type, or priorities?"
+            state["last_input"], state["last_response"] = clean, response
+            return response
+
+        if is_refinement_query(clean, state):
+            response = self.handle_refinement(state, clean)
             state["last_input"], state["last_response"] = clean, response
             return response
 
@@ -1174,10 +1883,12 @@ class CounsellingFlowService:
                     return response
 
         if state.get("awaiting") == "confirmation":
-            if lower in {"confirm and find colleges", "confirm", "yes", "find colleges"}:
+            if lower.rstrip(".!?") in CONFIRM_PROFILE_ALIASES:
                 _set_awaiting(state, None)
                 state["complete"] = True
+                state["stage"] = "RECOMMENDED"
                 response = CollegeRecommendationService.render(state)
+                state["last_profile"] = _snapshot_profile(state)
             elif lower in {"edit preferences", "edit"}:
                 _set_awaiting(state, "preferences_edit", "preferences_edit")
                 response = "Which preference would you like to change: cutoff, board, category, district, branch, college type, or priorities?"
@@ -1350,9 +2061,9 @@ class CounsellingFlowService:
                     response = error
                 state["last_input"], state["last_response"] = clean, response
                 return response
-            if pending_field == "preferences" and lower not in {
-                "done", "that's all", "thats all", "no more", "skip", "no specific preference",
-            }:
+            if pending_field == "preferences" and lower.rstrip(".!?") not in (
+                {"done", "that's all", "thats all", "no more"} | PRIORITY_SKIP_ALIASES
+            ):
                 _set_awaiting(state, "preferences", "preferences")
                 response = (
                     "Saved. Any other priorities? Select more than one, or type **Done** "
@@ -1426,7 +2137,9 @@ class CounsellingFlowService:
                 return response
 
         if state.get("complete") and any(f in changed_fields for f in ("cutoff", "official_normalized_cutoff", "category", "district", "branch", "college_type")):
+            state["stage"] = "RECOMMENDED"
             response = CollegeRecommendationService.render(state)
+            state["last_profile"] = _snapshot_profile(state)
             state["last_input"], state["last_response"] = clean, response
             return response
 
@@ -1434,6 +2147,7 @@ class CounsellingFlowService:
         if next_field:
             _set_awaiting(state, next_field, "community" if next_field == "category" else next_field)
             state["complete"] = False
+            state["stage"] = "COLLECTING"
             response = QUESTIONS[next_field]
             if next_field == "cutoff":
                 response += "\n\nSay **I don't know** to calculate it from your subject marks."
@@ -1443,11 +2157,14 @@ class CounsellingFlowService:
         if state.get("awaiting") != "confirmation":
             _set_awaiting(state, "confirmation", "confirmation")
             state["complete"] = False
+            state["stage"] = "CONFIRMATION"
             response = self._confirmation_summary(state)
-        elif lower in {"confirm and find colleges", "confirm", "yes", "find colleges"}:
+        elif lower.rstrip(".!?") in CONFIRM_PROFILE_ALIASES:
             _set_awaiting(state, None)
             state["complete"] = True
+            state["stage"] = "RECOMMENDED"
             response = CollegeRecommendationService.render(state)
+            state["last_profile"] = _snapshot_profile(state)
         elif lower in {"edit preferences", "edit", "change preferences"}:
             _set_awaiting(state, "preferences_edit", "preferences_edit")
             response = "Which preference would you like to change: cutoff, board, category, district, branch, college type, or priorities?"
@@ -1592,9 +2309,137 @@ def _extract_single_mark(text: str) -> Optional[float]:
         return None
 
 
+def _cb_to_flow_state(cb_state: Dict) -> Dict:
+    flow_state = new_counselling_state()
+    cb_districts = list(cb_state.get("districts") or [])
+    cb_dist = cb_state.get("district")
+    is_nearby = bool(cb_state.get("nearby_base_district")) or (
+        isinstance(cb_dist, str) and cb_dist.startswith("Nearby ")
+    )
+    prefs = [
+        p for p in (cb_state.get("priorities") or [])
+        if p and p != "No specific preference"
+    ]
+    c_type = cb_state.get("college_type")
+    if not c_type:
+        if cb_state.get("ownership"):
+            c_type = cb_state["ownership"]
+        elif cb_state.get("autonomous") is True:
+            c_type = "Autonomous"
+        elif cb_state.get("autonomous") is False:
+            c_type = "Non-Autonomous"
+    flow_state.update({
+        "started": True,
+        "stage": "RECOMMENDED" if cb_state.get("_confirmed") else "COLLECTING",
+        "complete": bool(cb_state.get("_confirmed")),
+        "cutoff": cb_state.get("cutoff"),
+        "official_normalized_cutoff": cb_state.get("official_normalized_cutoff"),
+        "preliminary_unnormalized_score": cb_state.get("preliminary_unnormalized_score"),
+        "cutoff_status": cb_state.get("cutoff_status"),
+        "cutoff_source": cb_state.get("cutoff_source"),
+        "board": cb_state.get("board"),
+        "stream": cb_state.get("stream"),
+        "category": cb_state.get("category"),
+        "district": cb_dist,
+        "nearby_base_district": cb_state.get("nearby_base_district"),
+        "nearby_districts": cb_districts if is_nearby else [],
+        "branch": cb_state.get("branch"),
+        "preferred_branches": list(cb_state.get("branches") or []),
+        "college_type": c_type or "Any",
+        "preferences": prefs,
+        "recommendations": list(cb_state.get("last_recommendations") or cb_state.get("recommendations") or []),
+        "fallback_used": bool(cb_state.get("fallback_used")),
+        "fallback_tier": cb_state.get("fallback_tier"),
+        "fallback_options": list(cb_state.get("fallback_options") or []),
+        "last_profile": cb_state.get("last_profile"),
+    })
+    return flow_state
+
+
+def _sync_flow_to_cb(flow_state: Dict, cb_state: Dict) -> None:
+    cb_state["cutoff"] = flow_state.get("cutoff")
+    cb_state["official_normalized_cutoff"] = flow_state.get("official_normalized_cutoff")
+    cb_state["preliminary_unnormalized_score"] = flow_state.get("preliminary_unnormalized_score")
+    cb_state["cutoff_status"] = flow_state.get("cutoff_status")
+    cb_state["cutoff_source"] = flow_state.get("cutoff_source")
+    cb_state["category"] = flow_state.get("category")
+    cb_state["district"] = flow_state.get("district")
+    nearby = list(flow_state.get("nearby_districts") or [])
+    cb_state["nearby_base_district"] = flow_state.get("nearby_base_district")
+    if nearby:
+        cb_state["districts"] = nearby
+    elif cb_state.get("district") and cb_state["district"] != "Any":
+        cb_state["districts"] = [cb_state["district"]]
+    else:
+        cb_state["districts"] = []
+
+    cb_state["branch"] = flow_state.get("branch")
+    pref_branches = list(flow_state.get("preferred_branches") or [])
+    if pref_branches:
+        cb_state["branches"] = pref_branches
+    elif cb_state.get("branch") and cb_state["branch"] != "Any":
+        cb_state["branches"] = [cb_state["branch"]]
+    else:
+        cb_state["branches"] = []
+
+    c_type = flow_state.get("college_type") or "Any"
+    cb_state["college_type"] = c_type
+    own, auto = CollegeRecommendationService._parse_college_type_filters(c_type)
+    cb_state["ownership"] = own
+    cb_state["autonomous"] = auto
+
+    recs = list(flow_state.get("recommendations") or [])
+    cb_state["last_recommendations"] = recs
+    cb_state["recommendations"] = recs
+    cb_state["recommendation_offset"] = int(flow_state.get("recommendation_offset") or len(recs))
+    cb_state["_shown_codes"] = {str(r.get("code", "")) for r in recs if r.get("code")}
+    cb_state["fallback_used"] = bool(flow_state.get("fallback_used"))
+    cb_state["fallback_tier"] = flow_state.get("fallback_tier")
+    cb_state["fallback_options"] = list(flow_state.get("fallback_options") or [])
+    cb_state["last_profile"] = flow_state.get("last_profile")
+    cb_state["_confirmed"] = True
+    cb_state["_awaiting_field"] = None
+
+
+def run_chatbot_zero_match_fallback(cb_state: Dict) -> Optional[Tuple[str, List[Dict]]]:
+    """Enforce strict guided college_type matching on chatbot guided state; return fallback or strict filtered results."""
+    flow_state = _cb_to_flow_state(cb_state)
+    strict_matches = CollegeRecommendationService.find(flow_state)
+    if strict_matches:
+        own, _ = CollegeRecommendationService._parse_college_type_filters(flow_state.get("college_type"))
+        if own:
+            msg = CollegeRecommendationService.render(
+                flow_state,
+                offset=0,
+                limit=5,
+                heading="## 🎓 College Recommendations",
+            )
+            flow_state["last_profile"] = _snapshot_profile(flow_state)
+            _sync_flow_to_cb(flow_state, cb_state)
+            return msg, list(flow_state.get("recommendations") or [])
+        return None
+    msg = CollegeRecommendationService.build_zero_match_fallback(flow_state, per_tier_limit=5)
+    flow_state["last_profile"] = _snapshot_profile(flow_state)
+    _sync_flow_to_cb(flow_state, cb_state)
+    return msg, list(flow_state.get("recommendations") or [])
+
+
+def apply_chatbot_refinement(text: str, cb_state: Dict) -> Optional[str]:
+    """Handle one-tap / natural-language post-recommendation refinements for chatbot.process_message."""
+    if parse_refinement_intent(text, cb_state) is None:
+        return None
+    flow_state = _cb_to_flow_state(cb_state)
+    service = CounsellingFlowService()
+    msg = service.handle_refinement(flow_state, text, heading="## 🎓 College Recommendations")
+    _sync_flow_to_cb(flow_state, cb_state)
+    return msg
+
+
 def start_request(text: str) -> bool:
     """Return whether a first message clearly asks to start personalized counselling."""
-    normalized = text.lower()
+    normalized = text.lower().strip()
+    if re.match(r"^confirm\b", normalized):
+        return False
     return bool(
         re.search(r"\b(?:recommend(?:ations)?|suggestions?)\b", normalized)
         and re.search(r"\b(?:engineering\s+)?colleges?\b", normalized)

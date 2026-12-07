@@ -3482,6 +3482,21 @@ def build_tiered_response(state: Dict) -> Tuple[str, List[Dict]]:
 
 
 def build_guided_recommendations(state: Dict, initial_limit: int = 3) -> Tuple[str, List[Dict]]:
+    """Build guided recommendations with strict guided college-type matching and progressive zero-match fallback."""
+    from core.counselling_flow import CollegeRecommendationService, run_chatbot_zero_match_fallback
+
+    # Preserve strict verified metadata limitation handling when Autonomous/Non-Autonomous has no verified records
+    req_type = state.get("college_type")
+    if "autonomous" not in str(req_type or "").lower():
+        fb = run_chatbot_zero_match_fallback(state)
+        if fb is not None:
+            return fb
+    msg, recs = _legacy_build_guided_recommendations(state, initial_limit=initial_limit)
+    state["fallback_options"] = CollegeRecommendationService._build_refinement_chips(state)
+    return msg, recs
+
+
+def _legacy_build_guided_recommendations(state: Dict, initial_limit: int = 3) -> Tuple[str, List[Dict]]:
     """
     Stage 6 guided recommendation view: returns at most 3 initial recommendations
     with Reach / Good Chance / Safe labels, verified priority notes, and pagination.
@@ -4415,6 +4430,21 @@ def _extract_displayed_college_index(text: str) -> Optional[int]:
     return None
 
 
+_COLLEGE_TYPE_ANY_ALIASES = frozenset({
+    "any", "any college", "any colleges", "any type", "any college type",
+    "all", "all types", "all college types",
+    "skip", "no preference", "no specific preference", "none", "nil",
+})
+_PRIORITY_SKIP_ALIASES = frozenset({
+    "nil", "none", "nothing", "na", "n/a", "no",
+    "no preference", "no specific preference", "skip", "any",
+})
+_CONFIRM_PROFILE_ALIASES = frozenset({
+    "confirm", "confirm and find colleges", "confirm & find colleges",
+    "confirm profile", "confirm preferences",
+})
+
+
 def detect_intent(text: str) -> str:
     """Deterministic intent router. Returns a single intent string."""
     text_l = text.lower().strip()
@@ -4453,7 +4483,7 @@ def detect_intent(text: str) -> str:
     if re.fullmatch(r"skip(?:\s+this(?:\s+question)?)?", text_l):
         return "skip_question"
 
-    if re.fullmatch(r"confirm(?:\s+and\s+find\s+colleges)?", text_l):
+    if re.fullmatch(r"confirm(?:\s+(?:and|&)\s+find\s+colleges|\s+profile|\s+preferences)?[.!?]*", text_l):
         return "confirm_profile"
 
     if re.fullmatch(r"edit\s+preferences", text_l):
@@ -5054,7 +5084,12 @@ def process_message(
             )
 
     text_l = user_message.lower().strip()
+    clean_reply = re.sub(r"\s+", " ", text_l).strip().rstrip(".!?")
     intent = detect_intent(user_message)
+    if state.get("_awaiting_field") == "confirm" and clean_reply in (
+        _CONFIRM_PROFILE_ALIASES | {"yes", "ok", "okay", "proceed", "go ahead", "find colleges"}
+    ):
+        intent = "confirm_profile"
 
     # Stage 4 conversational orchestration. Deterministic extraction and state
     # updates remain in Python; only genuinely ambiguous wording uses the router.
@@ -5297,6 +5332,50 @@ def process_message(
         state["last_recommendations"] = recs
         return done(resp)
 
+    if state.get("_guided_mode") and state.get("_awaiting_field") in {
+        "district", "branch", "college_type", "priorities",
+    }:
+        awaiting_guided = state.get("_awaiting_field")
+        if awaiting_guided == "college_type" and clean_reply in _COLLEGE_TYPE_ANY_ALIASES:
+            state["college_type"] = "Any"
+            state["ownership"] = None
+            state["autonomous"] = None
+            state["_college_type_set"] = True
+            state["_awaiting_field"] = None
+            nxt_field, nxt_msg = _next_guided_prompt(state)
+            state["_awaiting_field"] = nxt_field
+            return done(nxt_msg)
+        if awaiting_guided == "priorities" and clean_reply in _PRIORITY_SKIP_ALIASES:
+            state["priorities"] = ["No specific preference"]
+            state["_priorities_set"] = True
+            state["_awaiting_field"] = None
+            nxt_field, nxt_msg = _next_guided_prompt(state)
+            state["_awaiting_field"] = nxt_field
+            return done(nxt_msg)
+        if awaiting_guided == "district" and clean_reply in {
+            "any", "any district", "any districts", "all", "all districts",
+            "skip", "no preference", "no specific preference", "none", "nil",
+        }:
+            state["district"] = None
+            state["districts"] = []
+            state["nearby_districts"] = False
+            state["_district_set"] = True
+            state["_awaiting_field"] = None
+            nxt_field, nxt_msg = _next_guided_prompt(state)
+            state["_awaiting_field"] = nxt_field
+            return done(nxt_msg)
+        if awaiting_guided == "branch" and clean_reply in {
+            "any", "any branch", "any branches", "all", "all branches",
+            "skip", "no preference", "no specific preference", "none", "nil",
+        }:
+            state["branch"] = None
+            state["branches"] = []
+            state["_branch_set"] = True
+            state["_awaiting_field"] = None
+            nxt_field, nxt_msg = _next_guided_prompt(state)
+            state["_awaiting_field"] = nxt_field
+            return done(nxt_msg)
+
     if intent == "skip_question":
         awaiting = state.get("_awaiting_field")
         if awaiting in {"cutoff", "official_cutoff", "cbse_cutoff_choice"}:
@@ -5326,6 +5405,9 @@ def process_message(
             state["branch"] = None
             state["branches"] = []
         elif awaiting == "college_type" or (not awaiting and state.get("_branch_set") and not state.get("_college_type_set") and state.get("ownership") is None and state.get("autonomous") is None):
+            state["college_type"] = "Any"
+            state["ownership"] = None
+            state["autonomous"] = None
             state["_college_type_set"] = True
         else:
             state["_priorities_set"] = True
@@ -5701,6 +5783,16 @@ def process_message(
             )
         )
 
+    # ── POST-RECOMMENDATION REFINEMENT ("Show Private...", "Expand to nearby...", "Show other branches...") ──
+    if (
+        (state.get("_confirmed") or state.get("last_recommendations") or state.get("fallback_used"))
+        and not state.get("_awaiting_field")
+    ):
+        from core.counselling_flow import apply_chatbot_refinement
+        refined_msg = apply_chatbot_refinement(user_message, state)
+        if refined_msg is not None:
+            return done(refined_msg)
+
     # ── SELECT COLLEGE FROM LAST RECOMMENDATIONS ("college 1", "college 5") ──
     if intent == "select_recommendation":
         idx = _extract_displayed_college_index(user_message)
@@ -5998,8 +6090,8 @@ def process_message(
         state["branches"] = []
         state["_branch_set"] = True
         state["recommendation_offset"] = 0
-    if re.search(r"\bany\s+(?:college\s+)?type\b|\ball\s+(?:college\s+)?types\b", text_l):
-        state["college_type"] = None
+    if re.search(r"\bany\s+(?:college\s+)?type\b|\ball\s+(?:college\s+)?types?\b|\bany\s+colleges?\b", text_l):
+        state["college_type"] = "Any"
         state["ownership"] = None
         state["autonomous"] = None
         state["_college_type_set"] = True

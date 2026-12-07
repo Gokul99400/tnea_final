@@ -71,10 +71,11 @@ def submit_turn(
         ])
         return raw_response
 
-    if start_request(clean):
+    b_state = st.session_state.chatbot_state
+    in_chatbot_guided = bool(b_state.get("_guided_mode") or b_state.get("_awaiting_field") is not None)
+    if not st.session_state.counselling_active and not in_chatbot_guided and start_request(clean):
         st.session_state.counselling_active = True
         c_state = st.session_state.counselling_state
-        b_state = st.session_state.chatbot_state
         if not c_state.get("started"):
             c_state["started"] = True
         if c_state.get("cutoff") is None and b_state.get("_cutoff_from_marksheet") and b_state.get("cutoff") is not None:
@@ -302,7 +303,8 @@ def render_quick_reply_controls() -> None:
                     st.rerun()
     elif st.session_state.chatbot_state.get("_awaiting_field"):
         awaiting_b = st.session_state.chatbot_state.get("_awaiting_field")
-        b_options = OPTIONS.get(awaiting_b, [])
+        option_key = {"priorities": "preferences", "confirm": "confirmation"}.get(awaiting_b, awaiting_b)
+        b_options = OPTIONS.get(option_key, [])
         if b_options:
             if any(len(opt) > 28 for opt in b_options):
                 for index, option in enumerate(b_options):
