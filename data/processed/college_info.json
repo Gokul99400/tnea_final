@@ -5322,7 +5322,7 @@
       "college_name": "A.K.T.Memorial College Of Engineering And Technology",
       "address": "A.K.T.Memorial College Of Engineering And Technology, Neelamangalam( Post ), Kallakurichi Taluk, Villupuram District-606202.",
       "district": "Kallakurichi",
-      "official_website": "Data Not Available",
+      "official_website": "https://aktmcet.edu.in/",
       "contact_details": "Data Not Available",
       "ownership": "Data Not Available",
       "autonomous_status": "Non-Autonomous",
@@ -5346,18 +5346,24 @@
         "recruiters": [],
         "internship_info": "Data Not Available"
       },
-      "source_urls": [],
+      "source_urls": [
+        "https://aktmcet.edu.in/"
+      ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
+      "website_verified": true,
       "admission_website": "Data Not Available",
       "contact_page": "Data Not Available",
       "autonomous_source": "https://static.tneaonline.org/docs/Information_about_colleges.pdf",
       "ownership_verified": false,
       "autonomous_status_verified": false,
-      "website_source": "NEEDS REVIEW: HTTP 403",
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06"
+      "website_source": "Verified UPDATED (HTTP 200 (Manual Browser Verified))",
+      "website_verification_sources": [
+        "https://aktmcet.edu.in/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-07"
     },
     {
       "college_code": "1442",
@@ -8363,7 +8369,7 @@
       "college_name": "Mahendra College Of Engineering",
       "address": "Mahendra College Of Engineering, 12Th Km Attur Main Road, Minnampalli, Salem-636106.",
       "district": "Salem",
-      "official_website": "Data Not Available",
+      "official_website": "https://www.mahendracollege.com/",
       "contact_details": "Data Not Available",
       "ownership": "Data Not Available",
       "autonomous_status": "Non-Autonomous",
@@ -8388,20 +8394,25 @@
         "internship_info": "Data Not Available"
       },
       "source_urls": [
+        "https://www.mahendracollege.com/",
         "https://www.mahendracollege.com",
         "https://static.tneaonline.org/docs/Information_about_colleges.pdf"
       ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
+      "website_verified": true,
       "admission_website": "Data Not Available",
       "contact_page": "Data Not Available",
-      "website_source": "NEEDS REVIEW: HTTP 403",
+      "website_source": "Verified MATCH (HTTP 200 (Manual Browser Verified))",
       "autonomous_source": "https://static.tneaonline.org/docs/Information_about_colleges.pdf",
       "ownership_verified": false,
       "autonomous_status_verified": false,
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06"
+      "website_verification_sources": [
+        "https://www.mahendracollege.com/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-07"
     },
     {
       "college_code": "2624",
@@ -8662,7 +8673,7 @@
       "college_name": "Mahendra Institute Of Technology (Autonomous)",
       "address": "Mahendra Institute Of Technology (Autonomous), Mahendhirapuri, Mallasamudram West, Vadugapalayam Post, Tiruchengodu Taluk, Namakkal District-637503.",
       "district": "Namakkal",
-      "official_website": "Data Not Available",
+      "official_website": "https://www.mahendratech.org/",
       "contact_details": "Data Not Available",
       "ownership": "Data Not Available",
       "autonomous_status": "Autonomous",
@@ -8687,20 +8698,25 @@
         "internship_info": "Data Not Available"
       },
       "source_urls": [
+        "https://www.mahendratech.org/",
         "https://www.mahendratech.org",
         "https://static.tneaonline.org/docs/Information_about_colleges.pdf"
       ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
+      "website_verified": true,
       "admission_website": "Data Not Available",
       "contact_page": "Data Not Available",
-      "website_source": "NEEDS REVIEW: HTTP 403",
+      "website_source": "Verified MATCH (HTTP 200 (Manual Browser Verified))",
       "autonomous_source": "https://static.tneaonline.org/docs/Information_about_colleges.pdf",
       "ownership_verified": false,
       "autonomous_status_verified": false,
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06"
+      "website_verification_sources": [
+        "https://www.mahendratech.org/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-07"
     },
     {
       "college_code": "2633",
@@ -10304,7 +10320,7 @@
       "college_name": "Sri Shakthi Institute Of Engineering And Technology (Autonomous)",
       "address": "Sri Shakthi Institute Of Engineering And Technology (Autonomous), Sri Shakthi Nagar, L & T By-Pass Road, Chinniyampalayam Post, Coimbatore-641062.",
       "district": "Coimbatore",
-      "official_website": "Data Not Available",
+      "official_website": "https://www.siet.ac.in/",
       "contact_details": "Data Not Available",
       "ownership": "Data Not Available",
       "autonomous_status": "Autonomous",
@@ -10336,20 +10352,25 @@
         "internship_info": "Data Not Available"
       },
       "source_urls": [
+        "https://www.siet.ac.in/",
         "https://www.siet.ac.in",
         "https://static.tneaonline.org/docs/Information_about_colleges.pdf"
       ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
+      "website_verified": true,
       "admission_website": "Data Not Available",
       "contact_page": "Data Not Available",
-      "website_source": "NEEDS REVIEW: HTTP 403",
+      "website_source": "Verified MATCH (HTTP 200 (Manual Browser Verified))",
       "autonomous_source": "https://static.tneaonline.org/docs/Information_about_colleges.pdf",
       "ownership_verified": false,
       "autonomous_status_verified": false,
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06"
+      "website_verification_sources": [
+        "https://www.siet.ac.in/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-07"
     },
     {
       "college_code": "2729",
@@ -19223,7 +19244,7 @@
       "college_name": "Psna College Of Engineering And Technology (Autonomous)",
       "address": "Psna College Of Engineering And Technology (Autonomous), Kothandaraman Nagar, Muthanampatti (Po), Dindigul-624622.",
       "district": "Dindigul",
-      "official_website": "Data Not Available",
+      "official_website": "https://www.psnacet.edu.in/",
       "contact_details": "Data Not Available",
       "ownership": "Data Not Available",
       "autonomous_status": "Autonomous",
@@ -19258,15 +19279,19 @@
       ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
+      "website_verified": true,
       "admission_website": "Data Not Available",
       "contact_page": "Data Not Available",
-      "website_source": "NEEDS REVIEW: HTTP 403",
+      "website_source": "Verified MATCH (HTTP 200 (Manual Browser Verified))",
       "autonomous_source": "https://static.tneaonline.org/docs/Information_about_colleges.pdf",
       "ownership_verified": false,
       "autonomous_status_verified": false,
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06"
+      "website_verification_sources": [
+        "https://www.psnacet.edu.in/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-07"
     },
     {
       "college_code": "5911",
@@ -19929,11 +19954,11 @@
     }
   ],
   "website_verification_summary": {
-    "verification_date": "2026-12-06",
+    "verification_date": "2026-12-07",
     "total_cutoff_colleges": 397,
     "matched_in_excel": 375,
     "not_in_2021_excel": 22,
-    "website_verified_count": 356,
-    "website_unverified_count": 41
+    "website_verified_count": 361,
+    "website_unverified_count": 36
   }
 }

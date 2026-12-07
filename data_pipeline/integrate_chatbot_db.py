@@ -55,7 +55,7 @@ def integrate() -> dict[str, int]:
                 "https://www.tneaonline.org",
                 "data/processed/TNEA_College_Official_Websites_Verified.xlsx",
             ]
-            entry["website_verification_date"] = rec.get("Last_Verified") or "2026-12-06"
+            entry["website_verification_date"] = rec.get("Last_Verified") or "2026-12-07"
             existing_sources = entry.get("source_urls") if isinstance(entry.get("source_urls"), list) else []
             if url not in existing_sources:
                 entry["source_urls"] = [url] + [s for s in existing_sources if s]
@@ -67,11 +67,11 @@ def integrate() -> dict[str, int]:
             entry["contact_page"] = DNA
             entry["website_source"] = f"{status}: {rec.get('HTTP_Status', '')}".strip(": ")
             entry["website_verification_sources"] = []
-            entry["website_verification_date"] = rec.get("Last_Verified") or "2026-12-06"
+            entry["website_verification_date"] = rec.get("Last_Verified") or "2026-12-07"
             updated_unverified += 1
 
     ci_payload["website_verification_summary"] = {
-        "verification_date": "2026-12-06",
+        "verification_date": "2026-12-07",
         "total_cutoff_colleges": len(colleges),
         "matched_in_excel": len(colleges) - not_in_excel,
         "not_in_2021_excel": not_in_excel,
