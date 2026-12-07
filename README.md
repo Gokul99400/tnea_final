@@ -1,9 +1,14 @@
-Saathi – AI-Powered TNEA Engineering College Counselling Assistant
+# Saathi – AI-Powered TNEA Engineering College Counselling Assistant
+
 An intelligent counselling assistant designed to help students explore Tamil Nadu Engineering Admissions (TNEA) college options through their cutoff marks, community, preferred branch, district, Class 12 marksheet PDF/OCR extraction, and official TNEA document Q&A (RAG).
 
-Design rule: The LLM never picks or ranks colleges. All filtering, ranking, tiering, comparison, eligibility checks, and cutoff math run in deterministic Python over local structured datasets and official brochure rules.
+> **Design rule:** The LLM never picks or ranks colleges. All filtering, ranking, tiering, comparison, eligibility checks, and cutoff math run in deterministic Python over local structured datasets and official brochure rules.
 
-Project Structure
+---
+
+## Project Structure
+
+```text
 tnea_final/
 ├── app.py                              # Root Streamlit entry point (delegates to frontend/app.py)
 ├── requirements.txt                    # Python dependencies
@@ -145,28 +150,53 @@ tnea_final/
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\activate
-2. Install Dependencies
+```
+
+### 2. Install Dependencies
+
+```bash
 python -m pip install --upgrade pip setuptools wheel
 pip install -r requirements.txt
-For scanned PDF OCR locally, install Tesseract OCR and ensure tesseract is on PATH (or set TESSERACT_CMD).
+```
 
-3. Configure Environment Variables
+For scanned PDF OCR locally, install [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) and ensure `tesseract` is on `PATH` (or set `TESSERACT_CMD`).
+
+### 3. Configure Environment Variables
+
+```powershell
 Copy-Item .env.example .env
-Edit .env to optionally add your OPENROUTER_API_KEY. All college search, cutoff calculation, eligibility rules, comparison, and document retrieval work even without an OpenRouter key.
+```
 
-4. Run Startup Check & Launch Streamlit
+Edit `.env` to optionally add your `OPENROUTER_API_KEY`. All college search, cutoff calculation, eligibility rules, comparison, and document retrieval work even without an OpenRouter key.
+
+### 4. Run Startup Check & Launch Streamlit
+
+```bash
 python scripts/startup_check.py
 streamlit run app.py
+```
+
 Or run the modular frontend entry point directly:
 
+```bash
 streamlit run frontend/app.py
-Open http://localhost:8501.
+```
+
+Open `http://localhost:8501`.
+
+---
+
+## Testing & Verification Commands
 
 Run the full `298`-test suite from the project root:
 
+```bash
 python -m unittest discover -s tests -t . -v
+```
+
 Or via the test runner script:
 
+```bash
 python scripts/run_tests.py
 ```
 
@@ -178,25 +208,45 @@ python -m unittest tests/test_counselling_flow.py -v
 
 Run website & deliverable QA reconciliation and targeted validation tests:
 
+```powershell
 python scripts/qa_audit_reconcile.py
 python -m unittest tests/test_official_website_verification.py -v
+```
+
 Syntax / compilation check:
 
+```bash
 python -m compileall -q config core services frontend rag utils data_pipeline scripts tests app.py
+```
+
 Rebuild/verify RAG indexes:
 
+```bash
 python scripts/rebuild_vector_store.py
-Deployment
-Streamlit Community Cloud: Point the app to app.py (or frontend/app.py) at the repository root. requirements.txt and packages.txt are at the root.
-Docker / Render: Configured via root Dockerfile, render.yaml, Procfile, and scripts/start_production.py. See docs/DEPLOYMENT_GUIDE.md.
-Documentation
-Architecture
-Database & Storage Schema
-Data Sources & Provenance
-Official College Website Verification Summary
-Deployment Guide
-Production Environment
-Operations Guide
-Backup and Recovery
-Disclaimer
+```
+
+---
+
+## Deployment
+
+- **Streamlit Community Cloud:** Point the app to `app.py` (or `frontend/app.py`) at the repository root. `requirements.txt` and `packages.txt` are at the root.
+- **Docker / Render:** Configured via root `Dockerfile`, `render.yaml`, `Procfile`, and `scripts/start_production.py`. See [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md).
+
+---
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Database & Storage Schema](docs/DATABASE_SCHEMA.md)
+- [Data Sources & Provenance](docs/DATA_SOURCES.md)
+- [Official College Website Verification Summary](docs/WEBSITE_VERIFICATION_SUMMARY.md)
+- [Deployment Guide](docs/DEPLOYMENT_GUIDE.md)
+- [Production Environment](docs/PRODUCTION_ENVIRONMENT.md)
+- [Operations Guide](docs/OPERATIONS_GUIDE.md)
+- [Backup and Recovery](docs/BACKUP_AND_RECOVERY.md)
+
+---
+
+## Disclaimer
+
 Saathi is an educational project intended to assist students in exploring TNEA counselling information. Historical 2025 cutoff values are reference data only and do not guarantee admission. Always verify admission rules and cutoffs against official TNEA/DoTE publications.
