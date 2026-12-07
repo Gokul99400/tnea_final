@@ -212,6 +212,7 @@ class IngestionPipeline:
 
         chunk_sig = self.config.chunk_config_signature()
         emb_model = self.config.embedding_model
+        dense_available = self.vector_store.is_available()
 
         for rec in records:
             file_path = self._resolve_file(rec.file_location)
@@ -401,36 +402,35 @@ class IngestionPipeline:
                 )
                 continue
 
-            # Build replacement embeddings BEFORE deleting old index entries
-            try:
-                embeddings = self.embedding_service.encode_documents([c.embedding_text for c in chunks])
-            except Exception as exc:
-                results.append(
-                    IngestionItemResult(
-                        document_id=rec.document_id,
-                        document_title=rec.document_title,
-                        file_location=rec.file_location,
-                        admission_year=rec.admission_year,
-                        verification_status=rec.verification_status,
-                        active_status=rec.active_status,
-                        action="FAILED",
-                        pages_count=len(parsed.pages),
-                        sha256_hash=actual_sha,
-                        message=f"Embedding generation failed (old index preserved): {exc}",
-                    )
-                )
-                continue
+            # Build replacement embeddings when dense retrieval is available;
+            # always index into SQLite FTS5 lexical retrieval so low-RAM environments still work.
+            embeddings = None
+            dense_error: Optional[str] = None
+            if dense_available:
+                try:
+                    embeddings = self.embedding_service.encode_documents([c.embedding_text for c in chunks])
+                except Exception as exc:
+                    dense_available = False
+                    dense_error = str(exc)
 
             is_reindex = bool(prev and prev.get("status") in {"INGESTED", "REINDEXED"})
             self.vector_store.delete_document(rec.document_id)
             self.lexical_retriever.delete_document(rec.document_id)
-            self.vector_store.upsert_chunks(chunks, embeddings)
+            if embeddings is not None and self.vector_store.is_available():
+                self.vector_store.upsert_chunks(chunks, embeddings)
+                action = "REINDEXED" if is_reindex else "INGESTED"
+                msg = f"{action} {len(chunks)} chunks across {len(parsed.pages)} pages."
+            else:
+                action = "LEXICAL_ONLY"
+                msg = (
+                    f"Indexed {len(chunks)} chunks in lexical BM25 fallback"
+                    + (f" (dense unavailable: {dense_error})." if dense_error else ".")
+                )
             self.lexical_retriever.upsert_chunks(chunks)
 
-            action = "REINDEXED" if is_reindex else "INGESTED"
             state[rec.document_id] = {
                 "sha256_hash": actual_sha,
-                "embedding_model": emb_model,
+                "embedding_model": emb_model if embeddings is not None else "lexical_only",
                 "chunk_config": chunk_sig,
                 "metadata_hash": meta_fp,
                 "chunks_count": len(chunks),
@@ -453,7 +453,7 @@ class IngestionPipeline:
                     chunks_count=len(chunks),
                     pages_count=len(parsed.pages),
                     sha256_hash=actual_sha,
-                    message=f"{action} {len(chunks)} chunks across {len(parsed.pages)} pages.",
+                    message=msg,
                 )
             )
 

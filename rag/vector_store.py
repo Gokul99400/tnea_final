@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
-import chromadb
-
 from rag.chunking import DocumentChunk
 from rag.config import RAGConfig, get_config
+
+
+logger = logging.getLogger(__name__)
 
 
 AUTHORITATIVE_STATUSES = ["OFFICIALLY_VERIFIED", "PARTIALLY_VERIFIED"]
@@ -39,27 +41,46 @@ class ChromaVectorStore:
         self.persist_directory = Path(persist_directory or self.config.persist_directory)
         self.collection_name = collection_name or self.config.collection_name
         self.in_memory = in_memory
+        self._client = None
+        self._collection = None
+        self.available = False
+        self.init_error: Optional[str] = None
 
-        if in_memory:
-            self._client = chromadb.EphemeralClient()
-        else:
-            self.persist_directory.mkdir(parents=True, exist_ok=True)
-            self._client = chromadb.PersistentClient(path=str(self.persist_directory))
+        try:
+            import chromadb
 
-        self._collection = self._client.get_or_create_collection(
-            name=self.collection_name,
-            metadata={"hnsw:space": "cosine", "embedding_model": self.config.embedding_model},
-        )
+            if in_memory:
+                self._client = chromadb.EphemeralClient()
+            else:
+                self.persist_directory.mkdir(parents=True, exist_ok=True)
+                self._client = chromadb.PersistentClient(path=str(self.persist_directory))
+
+            self._collection = self._client.get_or_create_collection(
+                name=self.collection_name,
+                metadata={"hnsw:space": "cosine", "embedding_model": self.config.embedding_model},
+            )
+            self.available = True
+        except Exception as exc:
+            self.init_error = str(exc)
+            logger.warning("ChromaVectorStore unavailable; continuing with lexical retrieval: %s", exc)
+
+    def is_available(self) -> bool:
+        return bool(self.available and self._collection is not None)
 
     def count(self) -> int:
-        return int(self._collection.count())
+        if not self.is_available():
+            return 0
+        try:
+            return int(self._collection.count())
+        except Exception:
+            return 0
 
     def upsert_chunks(
         self,
         chunks: Sequence[DocumentChunk],
         embeddings: Sequence[Sequence[float]],
     ) -> int:
-        if not chunks:
+        if not chunks or not self.is_available():
             return 0
         if len(chunks) != len(embeddings):
             raise ValueError("chunks and embeddings length mismatch")
@@ -77,24 +98,37 @@ class ChromaVectorStore:
         return len(chunks)
 
     def delete_document(self, document_id: str) -> None:
+        if not self.is_available():
+            return
         try:
             self._collection.delete(where={"document_id": str(document_id)})
         except Exception:
             pass
 
     def get_document_chunk_ids(self, document_id: str) -> List[str]:
-        res = self._collection.get(where={"document_id": str(document_id)}, include=[])
-        return list(res.get("ids") or [])
+        if not self.is_available():
+            return []
+        try:
+            res = self._collection.get(where={"document_id": str(document_id)}, include=[])
+            return list(res.get("ids") or [])
+        except Exception:
+            return []
 
     def reset_collection(self) -> None:
+        if not self.is_available() or self._client is None:
+            return
         try:
             self._client.delete_collection(self.collection_name)
         except Exception:
             pass
-        self._collection = self._client.get_or_create_collection(
-            name=self.collection_name,
-            metadata={"hnsw:space": "cosine", "embedding_model": self.config.embedding_model},
-        )
+        try:
+            self._collection = self._client.get_or_create_collection(
+                name=self.collection_name,
+                metadata={"hnsw:space": "cosine", "embedding_model": self.config.embedding_model},
+            )
+        except Exception:
+            self._collection = None
+            self.available = False
 
     @staticmethod
     def build_where_filter(

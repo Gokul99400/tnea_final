@@ -4,9 +4,27 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+import sys
 from typing import Optional
 
 from dotenv import load_dotenv
+
+
+def get_setting(key: str, default: str = "") -> str:
+    """Read a config value from environment variables or optional Streamlit secrets."""
+    val = os.getenv(key)
+    if val:
+        return val
+    if "streamlit" in sys.modules:
+        try:
+            import streamlit as st
+
+            secret_val = st.secrets.get(key)
+            if secret_val is not None and str(secret_val).strip():
+                return str(secret_val).strip()
+        except Exception:
+            pass
+    return default
 
 
 PROJECT_ROOT: Path = Path(__file__).resolve().parent.parent
@@ -33,9 +51,9 @@ SCHEDULE_2026_PATH: Path = (
     KNOWLEDGE_BASE_DIR / "official_documents" / "tnea" / "TNEA_Tentative_Schedule_2026.pdf"
 )
 
-OPENROUTER_API_KEY: str = os.getenv("OPENROUTER_API_KEY", "")
-OPENROUTER_MODEL: str = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
-DATA_FILE_ENV: str = os.getenv("TNEA_DATA_FILE", "")
+OPENROUTER_API_KEY: str = get_setting("OPENROUTER_API_KEY", "")
+OPENROUTER_MODEL: str = get_setting("OPENROUTER_MODEL", "openai/gpt-4o-mini")
+DATA_FILE_ENV: str = get_setting("TNEA_DATA_FILE", "")
 MAX_HISTORY: int = 20
 REACH_BAND: int = 5
 OPENROUTER_TIMEOUT: float = 15.0

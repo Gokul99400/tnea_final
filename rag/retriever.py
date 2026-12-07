@@ -112,19 +112,22 @@ class HybridRetriever:
     ) -> tuple[List[RetrievedChunk], bool]:
         dense_hits: List[VectorHit] = []
         dense_ok = True
-        try:
-            q_emb = self.embedding_service.encode_query(query)
-            dense_hits = self.vector_store.query(
-                query_embedding=q_emb,
-                top_k=top_k,
-                admission_year=admission_year,
-                admission_years=admission_years,
-                publisher=publisher,
-                document_type=document_type,
-                include_archived=include_archived,
-            )
-        except EmbeddingServiceError:
+        if not self.vector_store.is_available() or self.vector_store.count() == 0:
             dense_ok = False
+        else:
+            try:
+                q_emb = self.embedding_service.encode_query(query)
+                dense_hits = self.vector_store.query(
+                    query_embedding=q_emb,
+                    top_k=top_k,
+                    admission_year=admission_year,
+                    admission_years=admission_years,
+                    publisher=publisher,
+                    document_type=document_type,
+                    include_archived=include_archived,
+                )
+            except Exception:
+                dense_ok = False
 
         lexical_hits = self.lexical_retriever.query(
             query_text=query,

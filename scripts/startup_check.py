@@ -96,7 +96,20 @@ def ensure_persistent_indexes(config=None, pipeline=None) -> Dict[str, object]:
 
         manifest = cfg.knowledge_base_dir / "source_manifest.csv"
         init_marker = cfg.ingestion_state_path.with_suffix(".complete")
-        if vector_count > 0 and lexical_count > 0 and (init_marker.exists() or not manifest.exists()):
+        marker_text = ""
+        if init_marker.exists():
+            try:
+                marker_text = init_marker.read_text(encoding="utf-8").strip()
+            except Exception:
+                marker_text = ""
+
+        if (
+            lexical_count > 0
+            and (
+                (vector_count > 0 and (bool(marker_text) or not manifest.exists()))
+                or marker_text == "lexical_only"
+            )
+        ):
             return {
                 "rag_ready": True,
                 "action": "REUSED",
@@ -147,12 +160,27 @@ def ensure_persistent_indexes(config=None, pipeline=None) -> Dict[str, object]:
                 final_lexical_count = lexical_store.count()
             finally:
                 lexical_store.close()
-            rag_ok = final_vector_count > 0 and final_lexical_count > 0
-            if rag_ok:
+            if final_vector_count > 0 and final_lexical_count > 0:
                 init_marker.write_text("ok", encoding="utf-8")
+                return {
+                    "rag_ready": True,
+                    "action": "INITIALIZED",
+                    "vector_count": final_vector_count,
+                    "lexical_count": final_lexical_count,
+                    "ingestion_actions": {r.action for r in results},
+                }
+            if final_lexical_count > 0:
+                init_marker.write_text("lexical_only", encoding="utf-8")
+                return {
+                    "rag_ready": True,
+                    "action": "INITIALIZED_LEXICAL",
+                    "vector_count": final_vector_count,
+                    "lexical_count": final_lexical_count,
+                    "ingestion_actions": {r.action for r in results},
+                }
             return {
-                "rag_ready": rag_ok,
-                "action": "INITIALIZED",
+                "rag_ready": False,
+                "action": "INITIALIZATION_EMPTY",
                 "vector_count": final_vector_count,
                 "lexical_count": final_lexical_count,
                 "ingestion_actions": {r.action for r in results},

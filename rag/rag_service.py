@@ -65,7 +65,19 @@ class RAGService:
         self.generator = generator or RAGGenerator(self.config)
 
     def is_ready(self) -> bool:
-        return self.config.rag_enabled and self.vector_store.count() > 0 and self.lexical_retriever.count() > 0
+        if not self.config.rag_enabled or self.lexical_retriever.count() <= 0:
+            return False
+        if self.vector_store.count() > 0:
+            return True
+        if not self.vector_store.is_available() or self.embedding_service.load_error is not None:
+            return True
+        init_marker = self.config.ingestion_state_path.with_suffix(".complete")
+        if init_marker.exists():
+            try:
+                return init_marker.read_text(encoding="utf-8").strip() == "lexical_only"
+            except Exception:
+                return False
+        return False
 
     def answer_knowledge_query(
         self,

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import logging
-from typing import Callable, List, Optional, Sequence
+import os
+import sys
+from typing import Callable, List, Optional, Sequence, Tuple
 
 from rag.config import RAGConfig, get_config
 
@@ -13,6 +15,47 @@ logger = logging.getLogger(__name__)
 
 class EmbeddingServiceError(RuntimeError):
     """Raised when embeddings cannot be generated."""
+
+
+def _read_linux_meminfo_mb() -> Tuple[Optional[int], Optional[int]]:
+    """Return (MemTotal MB, MemAvailable MB) on Linux from /proc/meminfo."""
+    if not sys.platform.startswith("linux"):
+        return None, None
+    try:
+        mem_total_kb = None
+        mem_avail_kb = None
+        with open("/proc/meminfo", "r", encoding="utf-8") as fh:
+            for line in fh:
+                if line.startswith("MemTotal:"):
+                    mem_total_kb = int(line.split()[1])
+                elif line.startswith("MemAvailable:"):
+                    mem_avail_kb = int(line.split()[1])
+        return (
+            mem_total_kb // 1024 if mem_total_kb is not None else None,
+            mem_avail_kb // 1024 if mem_avail_kb is not None else None,
+        )
+    except Exception:
+        return None, None
+
+
+def _has_sufficient_ram_for_dense() -> Tuple[bool, Optional[str]]:
+    """Avoid Linux OOM kills on <=1 GB containers (e.g., Streamlit Community Cloud)."""
+    if os.getenv("RAG_DENSE_ENABLED", "true").strip().lower() in {"0", "false", "no", "off"}:
+        return False, "Dense embeddings disabled via RAG_DENSE_ENABLED; using lexical BM25 retrieval."
+    if os.getenv("RAG_FORCE_DENSE", "").strip().lower() in {"1", "true", "yes", "on"}:
+        return True, None
+    total_mb, avail_mb = _read_linux_meminfo_mb()
+    if total_mb is not None and total_mb < 1600:
+        return (
+            False,
+            f"Container RAM ({total_mb} MB) is below 1600 MB threshold for dense E5 model; using SQLite BM25 lexical fallback.",
+        )
+    if avail_mb is not None and avail_mb < 750:
+        return (
+            False,
+            f"Available RAM ({avail_mb} MB) is below 750 MB threshold for dense E5 model; using SQLite BM25 lexical fallback.",
+        )
+    return True, None
 
 
 class EmbeddingService:
@@ -45,7 +88,17 @@ class EmbeddingService:
             return None
         if self._model is not None:
             return self._model
+        ok, reason = _has_sufficient_ram_for_dense()
+        if not ok:
+            self.load_error = reason
+            logger.info("Skipping dense embedding model load: %s", reason)
+            raise EmbeddingServiceError(reason or "Dense embeddings disabled.")
         try:
+            os.environ.setdefault("OMP_NUM_THREADS", "1")
+            os.environ.setdefault("MKL_NUM_THREADS", "1")
+            os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+            os.environ.setdefault("TORCH_NUM_THREADS", "1")
+            os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
             from sentence_transformers import SentenceTransformer
 
             self._model = SentenceTransformer(self.model_name)
@@ -61,7 +114,9 @@ class EmbeddingService:
                 )
             self.load_error = None
             return self._model
-        except Exception as exc:
+        except EmbeddingServiceError:
+            raise
+        except (Exception, MemoryError) as exc:
             self.load_error = str(exc)
             logger.warning("Failed to load embedding model %s: %s", self.model_name, exc)
             raise EmbeddingServiceError(f"Failed to load embedding model '{self.model_name}': {exc}") from exc

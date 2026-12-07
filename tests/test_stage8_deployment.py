@@ -101,6 +101,97 @@ class Stage8DeploymentTests(unittest.TestCase):
             proc.terminate()
             proc.wait(timeout=5)
 
+    def test_requirements_specify_cpu_torch_and_modern_streamlit(self):
+        text = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+        self.assertIn("https://download.pytorch.org/whl/cpu", text)
+        self.assertIn("streamlit>=1.55", text)
+
+    def test_app_import_keeps_heavy_rag_packages_lazy(self):
+        code = (
+            "import sys; import app; "
+            "bad = [m for m in ('torch', 'chromadb', 'sentence_transformers', 'transformers') if m in sys.modules]; "
+            "assert not bad, f'Eager heavy imports: {bad}'"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-c", code],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+
+    def test_rag_falls_back_cleanly_to_lexical_when_dense_disabled(self):
+        import csv
+        import tempfile
+        from rag.config import RAGConfig
+        from rag.rag_service import RAGService
+        from scripts.startup_check import ensure_persistent_indexes
+
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+            root = Path(td)
+            kb = root / "knowledge_base"
+            kb.mkdir()
+            (kb / "brochure.txt").write_text(
+                "Candidates must upload Transfer Certificate and Community Certificate for TNEA 2026 counselling.",
+                encoding="utf-8",
+            )
+            manifest = kb / "source_manifest.csv"
+            fields = [
+                "document_id", "document_title", "source_url", "issuing_organization",
+                "document_type", "publication_date", "admission_year", "effective_date",
+                "expiry_date", "retrieval_date", "sha256_hash", "verification_status",
+                "file_location", "active_status",
+            ]
+            with manifest.open("w", encoding="utf-8", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=fields)
+                writer.writeheader()
+                writer.writerow({
+                    "document_id": "tnea_2026_test",
+                    "document_title": "TNEA 2026 Brochure",
+                    "source_url": "https://www.tneaonline.org/",
+                    "issuing_organization": "DoTE",
+                    "document_type": "brochure",
+                    "publication_date": "2026-05-01",
+                    "admission_year": "2026",
+                    "effective_date": "2026-05-01",
+                    "expiry_date": "",
+                    "retrieval_date": "2026-12-07",
+                    "sha256_hash": "",
+                    "verification_status": "OFFICIALLY_VERIFIED",
+                    "file_location": "brochure.txt",
+                    "active_status": "active",
+                })
+            cfg = RAGConfig(
+                expected_embedding_dim=4,
+                persist_directory=root / "chroma",
+                lexical_db_path=root / "lexical.sqlite",
+                ingestion_state_path=root / "ingestion_state.json",
+                knowledge_base_dir=kb,
+            )
+            with patch.dict(os.environ, {"RAG_DENSE_ENABLED": "false"}):
+                init_res = ensure_persistent_indexes(config=cfg)
+                self.assertTrue(init_res["rag_ready"])
+                self.assertEqual(init_res["action"], "INITIALIZED_LEXICAL")
+                self.assertEqual(init_res["vector_count"], 0)
+                self.assertGreater(init_res["lexical_count"], 0)
+
+                reused = ensure_persistent_indexes(config=cfg)
+                self.assertTrue(reused["rag_ready"])
+                self.assertEqual(reused["action"], "REUSED")
+
+                service = RAGService(config=cfg)
+                try:
+                    self.assertTrue(service.is_ready())
+                    resp = service.answer_knowledge_query(
+                        "Is Transfer Certificate required for TNEA 2026 counselling?"
+                    )
+                    self.assertFalse(resp.abstained)
+                    self.assertFalse(resp.retrieval_result.dense_available)
+                    self.assertIn("Transfer Certificate", resp.answer_markdown)
+                finally:
+                    service.lexical_retriever.close()
+
 
 if __name__ == "__main__":
     unittest.main()
