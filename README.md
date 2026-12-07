@@ -1,14 +1,9 @@
-# Saathi – AI-Powered TNEA Engineering College Counselling Assistant
-
+Saathi – AI-Powered TNEA Engineering College Counselling Assistant
 An intelligent counselling assistant designed to help students explore Tamil Nadu Engineering Admissions (TNEA) college options through their cutoff marks, community, preferred branch, district, Class 12 marksheet PDF/OCR extraction, and official TNEA document Q&A (RAG).
 
-> **Design rule:** The LLM never picks or ranks colleges. All filtering, ranking, tiering, comparison, eligibility checks, and cutoff math run in deterministic Python over local structured datasets and official brochure rules.
+Design rule: The LLM never picks or ranks colleges. All filtering, ranking, tiering, comparison, eligibility checks, and cutoff math run in deterministic Python over local structured datasets and official brochure rules.
 
----
-
-## Project Structure
-
-```text
+Project Structure
 tnea_final/
 ├── app.py                              # Root Streamlit entry point (delegates to frontend/app.py)
 ├── requirements.txt                    # Python dependencies
@@ -127,120 +122,63 @@ tnea_final/
     ├── PRODUCTION_ENVIRONMENT.md
     ├── WEBSITE_VERIFICATION_SUMMARY.md
     └── reports/                        # Historical stage audit reports and CSV artifacts
-```
-
----
-
-## Key Features
-
-- **TNEA Cutoff Calculator:** Calculates `Maths + (Physics / 2) + (Chemistry / 2)` for Tamil Nadu State Board, vocational cutoff calculations, and preliminary/official normalized handling for CBSE/ICSE/other boards.
-- **Verified Official College Websites:** Audited all `469` TNEA colleges (`433` verified active websites = `92.32%`: `334` `MATCH`, `99` `UPDATED`; `36` unresolved: `2` `NEEDS REVIEW`, `33` `BROKEN`, `1` `NOT FOUND`) and integrated `364`/`397` cutoff colleges into `data/processed/college_info.json` and `data/processed/college_master.csv` (see [docs/WEBSITE_VERIFICATION_SUMMARY.md](docs/WEBSITE_VERIFICATION_SUMMARY.md)).
-- **Intelligent College Recommendations:** Filters and ranks colleges by cutoff, community (`OC`, `BC`, `BCM`, `MBC`, `SC`, `SCA`, `ST`), district (including all 38 districts and adjacent district expansion), 25+ branch groups, verified ownership/autonomous metadata, and student priorities.
-- **Conversational AI & Memory:** Tracks multi-turn state, resolves contextual follow-ups (`what about Coimbatore`, `compare first two`, `more`), supports undo/corrections, and integrates with OpenRouter (`OPENROUTER_API_KEY` optional).
-- **Official Document RAG:** Hybrid semantic (ChromaDB + `multilingual-e5-small`) and lexical (BM25 over SQLite) retrieval with year filtering, source citations, and abstention guards.
-- **Marksheet PDF Upload & OCR:** Extracts PCM marks from native PDFs via PyMuPDF and scanned PDFs via Tesseract OCR (`pytesseract`), with manual edit & confirmation controls.
-- **Eligibility Engine:** Official 2026 TNEA brochure-backed PCM eligibility checks with page/section citations.
-
----
-
-## Quick Start (Local Development)
-
-### 1. Create and Activate a Virtual Environment
-
-```powershell
+Key Features
+TNEA Cutoff Calculator: Calculates Maths + (Physics / 2) + (Chemistry / 2) for Tamil Nadu State Board, vocational cutoff calculations, and preliminary/official normalized handling for CBSE/ICSE/other boards.
+Verified Official College Websites: Audited all 469 TNEA colleges (433 verified active websites = 92.32%: 334 MATCH, 99 UPDATED; 36 unresolved: 2 NEEDS REVIEW, 33 BROKEN, 1 NOT FOUND) and integrated 364/397 cutoff colleges into data/processed/college_info.json and data/processed/college_master.csv (see docs/WEBSITE_VERIFICATION_SUMMARY.md).
+Intelligent College Recommendations: Filters and ranks colleges by cutoff, community (OC, BC, BCM, MBC, SC, SCA, ST), district (including all 38 districts and adjacent district expansion), 25+ branch groups, verified ownership/autonomous metadata, and student priorities.
+Conversational AI & Memory: Tracks multi-turn state, resolves contextual follow-ups (what about Coimbatore, compare first two, more), supports undo/corrections, and integrates with OpenRouter (OPENROUTER_API_KEY optional).
+Official Document RAG: Hybrid semantic (ChromaDB + multilingual-e5-small) and lexical (BM25 over SQLite) retrieval with year filtering, source citations, and abstention guards.
+Marksheet PDF Upload & OCR: Extracts PCM marks from native PDFs via PyMuPDF and scanned PDFs via Tesseract OCR (pytesseract), with manual edit & confirmation controls.
+Eligibility Engine: Official 2026 TNEA brochure-backed PCM eligibility checks with page/section citations.
+Quick Start (Local Development)
+1. Create and Activate a Virtual Environment
 python -m venv .venv
 .\.venv\Scripts\activate
-```
-
-### 2. Install Dependencies
-
-```bash
+2. Install Dependencies
 python -m pip install --upgrade pip setuptools wheel
 pip install -r requirements.txt
-```
+For scanned PDF OCR locally, install Tesseract OCR and ensure tesseract is on PATH (or set TESSERACT_CMD).
 
-For scanned PDF OCR locally, install [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) and ensure `tesseract` is on `PATH` (or set `TESSERACT_CMD`).
-
-### 3. Configure Environment Variables
-
-```powershell
+3. Configure Environment Variables
 Copy-Item .env.example .env
-```
+Edit .env to optionally add your OPENROUTER_API_KEY. All college search, cutoff calculation, eligibility rules, comparison, and document retrieval work even without an OpenRouter key.
 
-Edit `.env` to optionally add your `OPENROUTER_API_KEY`. All college search, cutoff calculation, eligibility rules, comparison, and document retrieval work even without an OpenRouter key.
-
-### 4. Run Startup Check & Launch Streamlit
-
-```bash
+4. Run Startup Check & Launch Streamlit
 python scripts/startup_check.py
 streamlit run app.py
-```
-
 Or run the modular frontend entry point directly:
 
-```bash
 streamlit run frontend/app.py
-```
+Open http://localhost:8501.
 
-Open `http://localhost:8501`.
-
----
-
-## Testing & Verification Commands
-
+Testing & Verification Commands
 Run the full test suite from the project root:
 
-```bash
 python -m unittest discover -s tests -t . -v
-```
-
 Or via the test runner script:
 
-```bash
 python scripts/run_tests.py
-```
-
 Run website & deliverable QA reconciliation and targeted validation tests:
 
-```powershell
 python scripts/qa_audit_reconcile.py
 python -m unittest tests/test_official_website_verification.py -v
-```
-
 Syntax / compilation check:
 
-```bash
 python -m compileall -q config core services frontend rag utils data_pipeline scripts tests app.py
-```
-
 Rebuild/verify RAG indexes:
 
-```bash
 python scripts/rebuild_vector_store.py
-```
-
----
-
-## Deployment
-
-- **Streamlit Community Cloud:** Point the app to `app.py` (or `frontend/app.py`) at the repository root. `requirements.txt` and `packages.txt` are at the root.
-- **Docker / Render:** Configured via root `Dockerfile`, `render.yaml`, `Procfile`, and `scripts/start_production.py`. See [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md).
-
----
-
-## Documentation
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [Database & Storage Schema](docs/DATABASE_SCHEMA.md)
-- [Data Sources & Provenance](docs/DATA_SOURCES.md)
-- [Official College Website Verification Summary](docs/WEBSITE_VERIFICATION_SUMMARY.md)
-- [Deployment Guide](docs/DEPLOYMENT_GUIDE.md)
-- [Production Environment](docs/PRODUCTION_ENVIRONMENT.md)
-- [Operations Guide](docs/OPERATIONS_GUIDE.md)
-- [Backup and Recovery](docs/BACKUP_AND_RECOVERY.md)
-
----
-
-## Disclaimer
-
+Deployment
+Streamlit Community Cloud: Point the app to app.py (or frontend/app.py) at the repository root. requirements.txt and packages.txt are at the root.
+Docker / Render: Configured via root Dockerfile, render.yaml, Procfile, and scripts/start_production.py. See docs/DEPLOYMENT_GUIDE.md.
+Documentation
+Architecture
+Database & Storage Schema
+Data Sources & Provenance
+Official College Website Verification Summary
+Deployment Guide
+Production Environment
+Operations Guide
+Backup and Recovery
+Disclaimer
 Saathi is an educational project intended to assist students in exploring TNEA counselling information. Historical 2025 cutoff values are reference data only and do not guarantee admission. Always verify admission rules and cutoffs against official TNEA/DoTE publications.
