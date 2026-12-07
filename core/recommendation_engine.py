@@ -9,6 +9,8 @@ from typing import Callable, Dict, Iterable, List, Optional, Sequence
 from config.constants import COMMUNITIES, COMMUNITY_DISPLAY, PROVENANCE_2025
 from config.settings import COLLEGE_INFO_PATH
 from services.college_data_service import (
+    get_verified_autonomous_bool,
+    ownership_matches,
     verified_college_metadata,
     verified_college_page,
     verified_official_website,
@@ -164,21 +166,15 @@ def filter_by_verified_metadata(
     for record in candidates:
         code = str(record.get("code", "")).strip()
         entry = college_info.get(code, {})
-        verified_ownership = verified_college_metadata(entry, "ownership")
-        autonomous_status = verified_college_metadata(entry, "autonomous_status")
-        verified_autonomous = (
-            autonomous_status == "Autonomous"
-            if autonomous_status in {"Autonomous", "Non-Autonomous"}
-            else None
-        )
+        verified_ownership = verified_college_metadata(entry, "ownership_type") or verified_college_metadata(entry, "ownership")
+        verified_autonomous = get_verified_autonomous_bool(entry)
 
         include = True
         if ownership:
-            normalized = "Private" if str(ownership).lower() in {"private", "self financing"} else str(ownership)
             if verified_ownership is None:
                 include = False
                 unavailable_ownership = True
-            elif verified_ownership.lower() != normalized.lower():
+            elif not ownership_matches(str(verified_ownership), str(ownership)):
                 include = False
         if autonomous is not None:
             if verified_autonomous is None:
@@ -268,17 +264,11 @@ def rank_colleges(
             reasons.append("includes a compatible historical cutoff comparison")
 
         entry = college_info.get(code, {})
-        verified_ownership = verified_college_metadata(entry, "ownership")
-        autonomous_status = verified_college_metadata(entry, "autonomous_status")
-        verified_autonomous = (
-            autonomous_status == "Autonomous"
-            if autonomous_status in {"Autonomous", "Non-Autonomous"}
-            else None
-        )
+        verified_ownership = verified_college_metadata(entry, "ownership_type") or verified_college_metadata(entry, "ownership")
+        verified_autonomous = get_verified_autonomous_bool(entry)
 
         if ownership and verified_ownership:
-            normalized = "Private" if str(ownership).lower() in {"private", "self financing"} else str(ownership)
-            if verified_ownership.lower() == normalized.lower():
+            if ownership_matches(str(verified_ownership), str(ownership)):
                 score += 15
                 reasons.append("matches verified ownership")
         if autonomous is not None and verified_autonomous is not None:
@@ -291,10 +281,10 @@ def rank_colleges(
         contact_page = verified_college_page(entry, "contact_page")
 
         autonomous_display = None
-        if entry.get("autonomous_status") in {"Autonomous", "Non-Autonomous"} and (
-            entry.get("autonomous_status_verified") is True
-        ):
-            autonomous_display = str(entry["autonomous_status"])
+        if verified_autonomous is True:
+            autonomous_display = "Autonomous"
+        elif verified_autonomous is False:
+            autonomous_display = "Non-Autonomous"
 
         ranked.append({
             "rank": 0,

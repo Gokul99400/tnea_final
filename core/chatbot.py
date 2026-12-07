@@ -88,6 +88,7 @@ from services.college_data_service import (
     NEARBY_DISTRICTS,
     get_nearby_districts,
     load_college_info,
+    ownership_matches,
     verified_official_website,
 )
 from utils.helpers import is_any, short_name as _short_name
@@ -2341,11 +2342,15 @@ def _query_records(query: Dict, eligibility: bool = False) -> List[Dict]:
         requested_type = query["college_type"]
         if requested_type == "Autonomous":
             records = [r for r in records if CollegeRecommendationService.get_verified_autonomous(r.get("code", ""), COLLEGE_INFO) is True]
+        elif requested_type == "Non-Autonomous":
+            records = [r for r in records if CollegeRecommendationService.get_verified_autonomous(r.get("code", ""), COLLEGE_INFO) is False]
         else:
-            norm_type = "Private" if requested_type.lower() in {"private", "self financing"} else requested_type
             records = [
                 r for r in records
-                if (CollegeRecommendationService.get_verified_ownership(r.get("code", ""), COLLEGE_INFO) or "").lower() == norm_type.lower()
+                if ownership_matches(
+                    CollegeRecommendationService.get_verified_ownership(r.get("code", ""), COLLEGE_INFO),
+                    requested_type,
+                )
             ]
     category = query.get("category")
     if category and not is_any(category):
@@ -2578,10 +2583,13 @@ def filter_and_rank(
         "branch_preferences": state.get("branches") or (
             [state["branch"]] if state.get("branch") and not is_any(state.get("branch")) else []
         ),
-        "ownership": state.get("ownership") or (
-            state.get("college_type") if state.get("college_type") not in {None, "Any", "Autonomous"} else None
+        "ownership": state.get("ownership") if state.get("ownership") not in {None, "Any", "Autonomous", "Non-Autonomous"} else (
+            state.get("college_type") if state.get("college_type") not in {None, "Any", "Autonomous", "Non-Autonomous"} else None
         ),
-        "autonomous": state.get("autonomous"),
+        "autonomous": (
+            True if (state.get("autonomous") is True or state.get("ownership") == "Autonomous" or state.get("college_type") == "Autonomous")
+            else (False if (state.get("autonomous") is False or state.get("ownership") == "Non-Autonomous" or state.get("college_type") == "Non-Autonomous") else None)
+        ),
     }
 
     validation = validate_student_profile(profile)
@@ -2616,9 +2624,9 @@ def filter_and_rank(
             ownership=ownership,
             autonomous=autonomous,
         )
-        # Missing metadata is not a negative value. If the requested classification
-        # cannot be verified, continue with all supported mandatory filters.
-        if not metadata["unavailable_ownership"] and not metadata["unavailable_autonomous"]:
+        # Missing metadata is not a negative value. Only bypass filtering if
+        # zero verified matches exist AND metadata was unavailable for candidates.
+        if metadata["records"] or (not metadata["unavailable_ownership"] and not metadata["unavailable_autonomous"]):
             candidates = metadata["records"]
 
     cutoff = validation["cutoff"]
@@ -3160,16 +3168,16 @@ def get_general_colleges(
         ]
 
     target_ownership = ownership or college_type
-    if target_ownership and not is_any(target_ownership) and target_ownership != "Autonomous":
-        norm_ow = "Private" if target_ownership.lower() in {"self financing", "private"} else target_ownership
+    if target_ownership and not is_any(target_ownership) and target_ownership not in {"Autonomous", "Non-Autonomous"}:
         def _gow_ok(rec: Dict) -> bool:
             v_ow = CollegeRecommendationService.get_verified_ownership(rec.get("code", ""), COLLEGE_INFO)
-            if v_ow is not None:
-                return v_ow.lower() == norm_ow.lower()
-            return False
+            return ownership_matches(v_ow, target_ownership)
         candidates = [r for r in candidates if _gow_ok(r)]
 
-    want_auto = True if (autonomous is True or target_ownership == "Autonomous") else (False if autonomous is False else None)
+    want_auto = (
+        True if (autonomous is True or target_ownership == "Autonomous")
+        else (False if (autonomous is False or target_ownership == "Non-Autonomous") else None)
+    )
     if want_auto is not None:
         def _gauto_ok(rec: Dict) -> bool:
             v_auto = CollegeRecommendationService.get_verified_autonomous(rec.get("code", ""), COLLEGE_INFO)
@@ -3289,18 +3297,23 @@ def build_tiered_response(state: Dict) -> Tuple[str, List[Dict]]:
         "admission_year": state.get("admission_year") or DEFAULT_DATA_ADMISSION_YEAR,
     }
     recommendations = filter_and_rank(state, limit=9999)
-    ownership = state.get("ownership") or state.get("college_type")
-    if ownership not in {None, "Any"} or state.get("autonomous") is not None:
+    raw_ow = state.get("ownership") or state.get("college_type")
+    eff_ow = raw_ow if raw_ow not in {None, "Any", "Autonomous", "Non-Autonomous"} else None
+    eff_auto = (
+        True if (state.get("autonomous") is True or raw_ow == "Autonomous")
+        else (False if (state.get("autonomous") is False or raw_ow == "Non-Autonomous") else None)
+    )
+    if eff_ow is not None or eff_auto is not None:
         metadata_state = filter_by_verified_metadata(
             recommendations,
             COLLEGE_INFO,
-            ownership=ownership if ownership not in {None, "Any"} else None,
-            autonomous=state.get("autonomous"),
+            ownership=eff_ow,
+            autonomous=eff_auto,
         )
-        if metadata_state["unavailable_ownership"] or metadata_state["unavailable_autonomous"]:
+        if not metadata_state["records"] and (metadata_state["unavailable_ownership"] or metadata_state["unavailable_autonomous"]):
             requested = []
             if metadata_state["unavailable_ownership"]:
-                requested.append(f"ownership: {ownership}")
+                requested.append(f"ownership: {eff_ow}")
             if metadata_state["unavailable_autonomous"]:
                 requested.append("autonomous status")
             dist_text = ", ".join(profile["district_preferences"]) if profile["district_preferences"] else "Any"

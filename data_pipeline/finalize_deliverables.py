@@ -14,11 +14,13 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from config.constants import DNA  # noqa: E402
 from config.settings import AUDITS_DATA_DIR, COLLEGE_MASTER_PATH, PROCESSED_DATA_DIR, RAW_DATA_DIR  # noqa: E402
 
 
 RAW_XLSX = RAW_DATA_DIR / "TNEA_College_Official_Websites.xlsx"
 CHECKPOINT_PATH = AUDITS_DATA_DIR / "website_verification_checkpoint.json"
+META_CHECKPOINT_PATH = AUDITS_DATA_DIR / "metadata_verification_checkpoint.json"
 
 COLS_VERIFIED = [
     "TNEA_Code",
@@ -33,6 +35,14 @@ COLS_VERIFIED = [
     "Verification_Status",
     "Verification_Evidence",
     "Last_Verified",
+    "College_Type",
+    "Autonomous_Status",
+    "NAAC_Grade",
+    "NBA_Accredited",
+    "AICTE_Approved",
+    "Minority_Status",
+    "Metadata_Verification_Status",
+    "Metadata_Evidence",
 ]
 
 META_COLS = [
@@ -41,8 +51,19 @@ META_COLS = [
     "District",
     "Address",
     "Ownership",
+    "College_Type",
+    "Ownership_Verified",
     "Autonomous_Status",
+    "Is_Autonomous",
+    "Autonomous_Verified",
     "Institution_Type",
+    "NAAC_Grade",
+    "NBA_Accredited",
+    "AICTE_Approved",
+    "Minority_Status",
+    "Metadata_Verification_Status",
+    "Metadata_Source",
+    "Metadata_Evidence",
     "Available_Branches",
     "In_Cutoff_Dataset",
     "Original_Website",
@@ -57,9 +78,42 @@ META_COLS = [
 ]
 
 
+def _load_metadata_checkpoint() -> dict[str, dict]:
+    if not META_CHECKPOINT_PATH.exists():
+        return {}
+    return json.loads(META_CHECKPOINT_PATH.read_text(encoding="utf-8"))
+
+
+def _merged_verified_row(code: str, rec: dict, meta_rec: dict) -> dict:
+    """Combine website checkpoint fields with verified institutional metadata fields."""
+    return {
+        "TNEA_Code": code,
+        "College_Name": rec.get("College_Name", ""),
+        "District": rec.get("District", ""),
+        "Address": rec.get("Address", ""),
+        "Original_Website": rec.get("Original_Website", ""),
+        "Current_Official_Website": rec.get("Current_Official_Website", ""),
+        "Admission_Page": rec.get("Admission_Page", ""),
+        "Contact_Page": rec.get("Contact_Page", ""),
+        "HTTP_Status": rec.get("HTTP_Status", ""),
+        "Verification_Status": rec.get("Verification_Status", ""),
+        "Verification_Evidence": rec.get("Verification_Evidence", ""),
+        "Last_Verified": rec.get("Last_Verified", ""),
+        "College_Type": meta_rec.get("ownership_type") or "Unknown",
+        "Autonomous_Status": meta_rec.get("autonomous_status") or DNA,
+        "NAAC_Grade": meta_rec.get("naac_grade") or "Unknown",
+        "NBA_Accredited": meta_rec.get("nba_accredited") or "Unknown",
+        "AICTE_Approved": meta_rec.get("aicte_approved") or "Unknown",
+        "Minority_Status": meta_rec.get("minority_status") or "Unknown",
+        "Metadata_Verification_Status": meta_rec.get("metadata_verification_status") or "UNVERIFIED",
+        "Metadata_Evidence": meta_rec.get("metadata_evidence") or "",
+    }
+
+
 def build_deliverables() -> dict[str, int]:
-    """Rebuild verified Excel and CSV deliverables from the audited checkpoint."""
+    """Rebuild verified Excel and CSV deliverables from the audited checkpoints."""
     cp = json.loads(CHECKPOINT_PATH.read_text(encoding="utf-8"))
+    meta_cp = _load_metadata_checkpoint()
 
     wb_orig = openpyxl.load_workbook(RAW_XLSX, read_only=True, data_only=True)
     ws_orig = wb_orig["TNEA Colleges"]
@@ -98,7 +152,8 @@ def build_deliverables() -> dict[str, int]:
 
     for r_idx, code in enumerate(ordered_codes, start=2):
         rec = cp[code]
-        ws_ver.append([rec.get(col, "") for col in COLS_VERIFIED])
+        merged = _merged_verified_row(code, rec, meta_cp.get(code, {}))
+        ws_ver.append([merged.get(col, "") for col in COLS_VERIFIED])
         c_code = ws_ver.cell(row=r_idx, column=1)
         c_code.number_format = "@"
         c_code.value = str(code)
@@ -107,12 +162,13 @@ def build_deliverables() -> dict[str, int]:
             ws_ver.cell(row=r_idx, column=10).fill = status_fills[st_val]
         for col_i in range(1, len(COLS_VERIFIED) + 1):
             ws_ver.cell(row=r_idx, column=col_i).alignment = Alignment(
-                vertical="top", wrap_text=(col_i in (4, 11))
+                vertical="top", wrap_text=(col_i in (4, 11, 20))
             )
 
     ws_ver.freeze_panes = "A2"
     ws_ver.auto_filter.ref = f"A1:{get_column_letter(len(COLS_VERIFIED))}{total + 1}"
-    for col_i, w in enumerate([12, 44, 18, 52, 34, 38, 42, 42, 24, 18, 58, 14], start=1):
+    col_widths = [12, 44, 18, 52, 34, 38, 42, 42, 24, 18, 58, 14, 24, 18, 14, 15, 15, 20, 26, 60]
+    for col_i, w in enumerate(col_widths, start=1):
         ws_ver.column_dimensions[get_column_letter(col_i)].width = w
 
     ws_sum = wb_ver.create_sheet("Summary")
@@ -123,6 +179,22 @@ def build_deliverables() -> dict[str, int]:
     ws_sum.append(["TOTAL COLLEGES", total, 100.0])
     active = counts["MATCH"] + counts["UPDATED"]
     ws_sum.append(["VERIFIED ACTIVE WEBSITES (MATCH + UPDATED)", active, round(active / total * 100, 2)])
+
+    if meta_cp:
+        ws_sum.append([])
+        ws_sum.append(["Metadata Metric (469 Booklet Colleges)", "Count", "Share (%)"])
+        meta_rows_469 = [meta_cp.get(c, {}) for c in ordered_codes]
+        own_counts = Counter(r.get("ownership_type", "Unknown") for r in meta_rows_469)
+        for label, cnt in sorted(own_counts.items()):
+            ws_sum.append([f"College_Type: {label}", cnt, round(cnt / total * 100, 2)])
+        auto_cnt = sum(1 for r in meta_rows_469 if r.get("is_autonomous") is True)
+        non_auto_cnt = sum(1 for r in meta_rows_469 if r.get("is_autonomous") is False)
+        naac_cnt = sum(1 for r in meta_rows_469 if r.get("naac_grade") not in (None, "", "Unknown", DNA))
+        nba_cnt = sum(1 for r in meta_rows_469 if r.get("nba_accredited") in (True, "True"))
+        ws_sum.append(["Autonomous (Verified)", auto_cnt, round(auto_cnt / total * 100, 2)])
+        ws_sum.append(["Non-Autonomous (Verified)", non_auto_cnt, round(non_auto_cnt / total * 100, 2)])
+        ws_sum.append(["NAAC Accredited / Graded", naac_cnt, round(naac_cnt / total * 100, 2)])
+        ws_sum.append(["NBA Accredited", nba_cnt, round(nba_cnt / total * 100, 2)])
 
     ws_abt = wb_ver.create_sheet("About")
     ws_abt.append(["Field", "Details"])
@@ -137,7 +209,8 @@ def build_deliverables() -> dict[str, int]:
         w = csv.DictWriter(f, fieldnames=COLS_VERIFIED)
         w.writeheader()
         for code in ordered_codes:
-            w.writerow({col: cp[code].get(col, "") for col in COLS_VERIFIED})
+            merged = _merged_verified_row(code, cp[code], meta_cp.get(code, {}))
+            w.writerow({col: merged.get(col, "") for col in COLS_VERIFIED})
 
     # 3. college_metadata_verified.csv
     master_by_code = {}
@@ -151,15 +224,34 @@ def build_deliverables() -> dict[str, int]:
         for code in ordered_codes:
             rec = cp[code]
             m = master_by_code.get(code, {})
+            meta_rec = meta_cp.get(code, {})
             verified_bool = rec["Verification_Status"] in ("MATCH", "UPDATED") and bool(rec.get("Current_Official_Website"))
+            own_verified = bool(meta_rec.get("ownership_verified"))
+            auto_verified = bool(meta_rec.get("autonomous_verified"))
+            own_broad = meta_rec.get("ownership") if own_verified else m.get("Ownership", DNA)
+            own_type = meta_rec.get("ownership_type") or "Unknown"
+            auto_status = meta_rec.get("autonomous_status") if auto_verified else m.get("Autonomous Status", DNA)
+            is_auto = meta_rec.get("is_autonomous")
+            is_auto_str = "True" if is_auto is True else ("False" if is_auto is False else "Unknown")
             w.writerow({
                 "TNEA_Code": code,
                 "College_Name": rec["College_Name"],
                 "District": rec["District"],
                 "Address": rec["Address"],
-                "Ownership": m.get("Ownership", "Data Not Available"),
-                "Autonomous_Status": m.get("Autonomous Status", "Data Not Available"),
-                "Institution_Type": m.get("Institution Type", "Data Not Available"),
+                "Ownership": own_broad or DNA,
+                "College_Type": own_type,
+                "Ownership_Verified": str(own_verified),
+                "Autonomous_Status": auto_status or DNA,
+                "Is_Autonomous": is_auto_str,
+                "Autonomous_Verified": str(auto_verified),
+                "Institution_Type": own_type if own_verified else m.get("Institution Type", DNA),
+                "NAAC_Grade": meta_rec.get("naac_grade") or "Unknown",
+                "NBA_Accredited": str(meta_rec.get("nba_accredited") or "Unknown"),
+                "AICTE_Approved": str(meta_rec.get("aicte_approved") or "Unknown"),
+                "Minority_Status": meta_rec.get("minority_status") or "Unknown",
+                "Metadata_Verification_Status": meta_rec.get("metadata_verification_status") or "UNVERIFIED",
+                "Metadata_Source": meta_rec.get("metadata_source") or "unverified",
+                "Metadata_Evidence": meta_rec.get("metadata_evidence") or "",
                 "Available_Branches": m.get("Available Branches", ""),
                 "In_Cutoff_Dataset": "Yes" if code in master_by_code else "No",
                 "Original_Website": rec.get("Original_Website", ""),

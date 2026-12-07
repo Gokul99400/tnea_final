@@ -276,8 +276,8 @@ class Stage2DataEnrichmentAndQualityTests(unittest.TestCase):
         self.assertEqual(audit["in_memory_duplicate_keys"], 0)
         self.assertEqual(audit["invalid_college_codes"], [])
         self.assertEqual(audit["missing_from_info_db"], [])
-        self.assertEqual(audit["verified_colleges"], 364)
-        self.assertEqual(audit["unverified_colleges"], 33)
+        self.assertEqual(audit["verified_colleges"], 367)
+        self.assertEqual(audit["unverified_colleges"], 30)
         self.assertEqual(audit["colleges_with_placement_data"], 15)
         self.assertEqual(audit["colleges_with_fee_info"], 38)
         self.assertEqual(audit["colleges_with_hostel_info"], 15)
@@ -285,16 +285,29 @@ class Stage2DataEnrichmentAndQualityTests(unittest.TestCase):
         self.assertTrue(any("5010" in note for note in audit["district_anomalies"]))
 
     def test_verified_classification_does_not_infer_from_college_name(self):
-        # A verified website does not make unrelated institutional metadata verified.
+        # Verified official website + TNEA metadata for CEG (1)
         ceg_own = EnrichedRecommendationHelper.get_verified_ownership("1", chatbot.COLLEGE_INFO)
         ceg_auto = EnrichedRecommendationHelper.get_verified_autonomous("1", chatbot.COLLEGE_INFO)
-        self.assertIsNone(ceg_own)
-        self.assertIsNone(ceg_auto)
+        self.assertEqual(ceg_own, "University Department")
+        self.assertIs(ceg_auto, True)
 
-        # Unverified college 2347 must stay "Data Not Available", never guessed from name
-        avs_own = EnrichedRecommendationHelper.get_verified_ownership("2347", chatbot.COLLEGE_INFO)
-        self.assertIsNone(avs_own)
-        self.assertEqual(chatbot.COLLEGE_INFO["2347"]["ownership"], DNA)
+        # A verified website alone does not make unverified institutional metadata verified.
+        synthetic = {
+            "9999": {
+                "official_website": "https://example.edu.in",
+                "website_verified": True,
+                "ownership": "Government",
+                "ownership_verified": False,
+                "autonomous_status": "Autonomous",
+                "autonomous_status_verified": False,
+            }
+        }
+        self.assertIsNone(EnrichedRecommendationHelper.get_verified_ownership("9999", synthetic))
+        self.assertIsNone(EnrichedRecommendationHelper.get_verified_autonomous("9999", synthetic))
+
+        # Unverified college 1102 must stay "Data Not Available", never guessed from name
+        self.assertIsNone(EnrichedRecommendationHelper.get_verified_ownership("1102", chatbot.COLLEGE_INFO))
+        self.assertEqual(chatbot.COLLEGE_INFO["1102"]["ownership"], DNA)
 
     def test_unavailable_type_metadata_never_suggests_unrelated_branches(self):
         state = chatbot.new_state()
@@ -307,7 +320,12 @@ class Stage2DataEnrichmentAndQualityTests(unittest.TestCase):
             "autonomous": True,
         })
 
-        response, records = chatbot.build_tiered_response(state)
+        unverified_info = {
+            k: {**v, "ownership_verified": False, "autonomous_status_verified": False}
+            for k, v in chatbot.COLLEGE_INFO.items()
+        }
+        with patch.dict(chatbot.COLLEGE_INFO, unverified_info, clear=True):
+            response, records = chatbot.build_tiered_response(state)
 
         self.assertEqual(records, [])
         self.assertIn("Verified metadata limitation", response)
@@ -330,8 +348,8 @@ class Stage2DataEnrichmentAndQualityTests(unittest.TestCase):
     def test_details_and_comparison_integrate_verified_and_unverified_records(self):
         # Verified college code 1 (CEG) & 2006 (PSG) & 1315 (SSN)
         det_ceg = CollegeDetailsService.render("1", {"cutoff": 195, "category": "BC"})
-        self.assertIn("**Ownership type:** Data not available", det_ceg)
-        self.assertIn("**Autonomous status:** Data not available", det_ceg)
+        self.assertIn("**Ownership type:** University Department", det_ceg)
+        self.assertIn("**Autonomous status:** Autonomous", det_ceg)
         self.assertIn("ceg.annauniv.edu", det_ceg)
         self.assertIn("Data not available", det_ceg)  # missing lab/library remain explicit
 

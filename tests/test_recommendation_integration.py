@@ -72,7 +72,12 @@ class RecommendationIntegrationTests(unittest.TestCase):
             "branches": ["CSE"],
             "ownership": "Government",
         })
-        records = chatbot.filter_and_rank(state, limit=9999)
+        unverified_info = {
+            k: {**v, "ownership_verified": False}
+            for k, v in chatbot.COLLEGE_INFO.items()
+        }
+        with patch.dict(chatbot.COLLEGE_INFO, unverified_info, clear=True):
+            records = chatbot.filter_and_rank(state, limit=9999)
         self.assertTrue(records)
 
     def test_2026_is_not_replaced_by_2025(self):

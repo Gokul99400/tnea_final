@@ -62,8 +62,20 @@ def main() -> int:
     wb_ver = openpyxl.load_workbook(VERIFIED_XLSX, data_only=True)
     ws_ver = wb_ver["TNEA Colleges Verified"]
     ver_rows = list(ws_ver.iter_rows(values_only=True))
+    ver_headers = list(ver_rows[0])
     ver_data = [r for r in ver_rows[1:] if r and r[0] is not None]
     ver_codes = [str(r[0]) for r in ver_data]
+
+    required_meta_cols = {
+        "College_Type",
+        "Autonomous_Status",
+        "NAAC_Grade",
+        "NBA_Accredited",
+        "Metadata_Verification_Status",
+        "Metadata_Evidence",
+    }
+    if not required_meta_cols.issubset(set(ver_headers)):
+        discrepancies.append(f"Verified XLSX missing metadata columns: {sorted(required_meta_cols - set(ver_headers))}")
 
     if ver_codes != raw_codes:
         discrepancies.append("Verified XLSX TNEA_Code list/order differs from raw workbook")
@@ -79,8 +91,17 @@ def main() -> int:
     unresolved_codes = set()
     nr_codes = set()
     nf_codes = set()
+    xlsx_meta_by_code = {}
+    h_idx = {h: i for i, h in enumerate(ver_headers)}
     for r in ver_data:
-        code, _name, _dist, _addr, _orig, cur, _adm, _cnt, _http_s, st, ev, _lv = r
+        code, _name, _dist, _addr, _orig, cur, _adm, _cnt, _http_s, st, ev, _lv = r[:12]
+        xlsx_meta_by_code[code] = {
+            "College_Type": r[h_idx["College_Type"]] if "College_Type" in h_idx else "",
+            "Autonomous_Status": r[h_idx["Autonomous_Status"]] if "Autonomous_Status" in h_idx else "",
+            "NAAC_Grade": r[h_idx["NAAC_Grade"]] if "NAAC_Grade" in h_idx else "",
+            "NBA_Accredited": r[h_idx["NBA_Accredited"]] if "NBA_Accredited" in h_idx else "",
+            "Metadata_Verification_Status": r[h_idx["Metadata_Verification_Status"]] if "Metadata_Verification_Status" in h_idx else "",
+        }
         if not str(ev or "").strip():
             discrepancies.append(f"Empty Verification_Evidence for {code}")
         if st in ("MATCH", "UPDATED"):
@@ -136,6 +157,11 @@ def main() -> int:
         discrepancies.append("college_metadata_verified.csv Website_Verified True count != 433")
     if any(r["Website_Verified"] == "True" and r["TNEA_Code"] in unresolved_codes for r in meta_csv_rows):
         discrepancies.append("Unresolved code marked Website_Verified=True in college_metadata_verified.csv")
+    for r in meta_csv_rows:
+        xm = xlsx_meta_by_code.get(r["TNEA_Code"], {})
+        for fld in ("College_Type", "Autonomous_Status", "NAAC_Grade", "NBA_Accredited", "Metadata_Verification_Status"):
+            if str(r.get(fld, "")) != str(xm.get(fld, "")):
+                discrepancies.append(f"Metadata mismatch {r['TNEA_Code']} {fld}: meta_csv={r.get(fld)!r} vs xlsx={xm.get(fld)!r}")
 
     ci_payload = json.loads(COLLEGE_INFO_PATH.read_text(encoding="utf-8"))
     colleges = ci_payload["colleges"]
@@ -174,6 +200,17 @@ def main() -> int:
         discrepancies.append(f"college_master.csv verified/unverified mismatch: {cm_ver}/{cm_unver}")
     if any(r["Website Verified"] == "True" and str(r["College Code"]).strip().zfill(4) in unresolved_codes for r in cm_rows):
         discrepancies.append("Unresolved code leaked into Website Verified=True in college_master.csv")
+
+    ci_by_zcode = {str(c["college_code"]).strip().zfill(4): c for c in colleges}
+    for r in cm_rows:
+        zcode = str(r["College Code"]).strip().zfill(4)
+        c = ci_by_zcode.get(zcode, {})
+        if str(r.get("College Type", "")) != str(c.get("ownership_type", "")):
+            discrepancies.append(f"College Type mismatch {zcode}: master={r.get('College Type')!r} vs json={c.get('ownership_type')!r}")
+        if str(r.get("NAAC Grade", "")) != str(c.get("naac_grade", "")):
+            discrepancies.append(f"NAAC Grade mismatch {zcode}: master={r.get('NAAC Grade')!r} vs json={c.get('naac_grade')!r}")
+        if str(r.get("Metadata Verification Status", "")) != str(c.get("metadata_verification_status", "")):
+            discrepancies.append(f"Metadata status mismatch {zcode}: master={r.get('Metadata Verification Status')!r} vs json={c.get('metadata_verification_status')!r}")
 
     print("=== QA RECONCILIATION SUMMARY ===")
     print("Raw XLSX rows:", len(raw_codes), "| Unique codes:", len(set(raw_codes)))

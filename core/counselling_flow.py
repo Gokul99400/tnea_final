@@ -11,6 +11,8 @@ from services.college_data_service import (
     _format_hostel_summary,
     _format_placement_summary,
     get_nearby_districts,
+    get_verified_autonomous_bool,
+    ownership_matches,
     verified_college_metadata,
     verified_college_page,
     verified_official_website,
@@ -753,19 +755,16 @@ class CollegeRecommendationService:
         info = college_info_db.get(code, {}) if code else {}
 
         if ownership:
-            actual_ownership = verified_college_metadata(info, "ownership")
+            actual_ownership = (
+                verified_college_metadata(info, "ownership_type")
+                or verified_college_metadata(info, "ownership")
+            )
             if not actual_ownership or actual_ownership == DNA:
-                raw_own = info.get("ownership")
-                if raw_own and raw_own != DNA:
+                raw_own = info.get("ownership_type") or info.get("ownership")
+                if raw_own and raw_own not in {DNA, "Unknown"}:
                     actual_ownership = raw_own
-            if actual_ownership and actual_ownership != DNA:
-                norm_actual = str(actual_ownership).strip().lower().replace("-", " ")
-                if norm_actual in {"self financing", "private"}:
-                    norm_actual = "private"
-                norm_req = ownership.lower().replace("-", " ")
-                if norm_req in {"self financing", "private"}:
-                    norm_req = "private"
-                if norm_actual != norm_req:
+            if actual_ownership and actual_ownership not in {DNA, "Unknown"}:
+                if not ownership_matches(str(actual_ownership), str(ownership)):
                     return False
             else:
                 cb_req = "Self Financing" if ownership == "Private" else ownership
@@ -773,17 +772,18 @@ class CollegeRecommendationService:
                     return False
 
         if autonomous is not None:
-            actual_auto = verified_college_metadata(info, "autonomous_status")
-            if not actual_auto or actual_auto == DNA:
+            actual_auto_bool = get_verified_autonomous_bool(info)
+            if actual_auto_bool is not None:
+                if actual_auto_bool != autonomous:
+                    return False
+            else:
                 raw_auto = info.get("autonomous_status")
-                if raw_auto and raw_auto != DNA:
-                    actual_auto = raw_auto
-            if not actual_auto or actual_auto == DNA:
-                return False
-            low_auto = str(actual_auto).strip().lower()
-            is_auto = "autonomous" in low_auto and "non" not in low_auto
-            if is_auto != autonomous:
-                return False
+                if not raw_auto or raw_auto == DNA:
+                    return False
+                low_auto = str(raw_auto).strip().lower()
+                is_auto = "autonomous" in low_auto and "non" not in low_auto
+                if is_auto != autonomous:
+                    return False
 
         return True
 
@@ -949,8 +949,17 @@ class CollegeRecommendationService:
         code = str(record.get("code", ""))
         info = college_info_db.get(code, {})
         cutoff = record.get("cutoff")
-        ownership = _verified_or_dna(verified_college_metadata(info, "ownership"))
-        auto_status = _verified_or_dna(verified_college_metadata(info, "autonomous_status"))
+        ownership = _verified_or_dna(
+            verified_college_metadata(info, "ownership_type")
+            or verified_college_metadata(info, "ownership")
+        )
+        auto_bool = get_verified_autonomous_bool(info)
+        if auto_bool is True:
+            auto_status = "Autonomous"
+        elif auto_bool is False:
+            auto_status = "Non-Autonomous"
+        else:
+            auto_status = _verified_or_dna(verified_college_metadata(info, "autonomous_status"))
         tuition = _verified_or_dna(
             _format_fee_summary(verified_college_metadata(info, "tuition_fees"))
         )
@@ -1388,8 +1397,9 @@ class CollegeDetailsService:
             "### College profile",
             f"- **College code:** `{code}`",
             f"- **Location / district:** {first.get('district', 'Data not available')}",
-            f"- **Ownership type:** {_verified_or_dna(verified_college_metadata(info, 'ownership'))}",
-            f"- **Autonomous status:** {_verified_or_dna(verified_college_metadata(info, 'autonomous_status'))}",
+            f"- **Ownership type:** {_verified_or_dna(verified_college_metadata(info, 'ownership_type') or verified_college_metadata(info, 'ownership'))}",
+            f"- **Autonomous status:** {_verified_or_dna('Autonomous' if get_verified_autonomous_bool(info) is True else ('Non-Autonomous' if get_verified_autonomous_bool(info) is False else verified_college_metadata(info, 'autonomous_status')))}",
+            f"- **NAAC grade:** {_verified_or_dna(verified_college_metadata(info, 'naac_grade'))}",
             f"- **Address:** {address}",
             f"- **Official website:** {website_md}",
             f"- **Admissions page:** {f'[Visit Admissions Page ({admission_url})]({admission_url})' if admission_url else 'Data not available'}",
@@ -1503,8 +1513,9 @@ class CollegeComparisonService:
                 records_by_code[code][0].get("district", "Data not available")
                 for code in unique_codes
             ]),
-            ("Ownership type", [_verified_or_dna(verified_college_metadata(infos[c], "ownership")) for c in unique_codes]),
+            ("Ownership type", [_verified_or_dna(verified_college_metadata(infos[c], "ownership_type") or verified_college_metadata(infos[c], "ownership")) for c in unique_codes]),
             ("Autonomous status", [_verified_or_dna(verified_college_metadata(infos[c], "autonomous_status")) for c in unique_codes]),
+            ("NAAC grade", [_verified_or_dna(verified_college_metadata(infos[c], "naac_grade")) for c in unique_codes]),
             ("Annual tuition fee", [_verified_or_dna(_format_fee_summary(infos[c].get("tuition_fees"))) for c in unique_codes]),
         ]
 

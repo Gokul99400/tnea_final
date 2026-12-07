@@ -40,19 +40,76 @@ def verified_official_website(info: Dict) -> Optional[str]:
     return None
 
 
+PUBLIC_OWNERSHIP_TYPES = frozenset({
+    "government",
+    "university department",
+    "constituent",
+    "constituent / university department",
+    "central government",
+})
+PRIVATE_OWNERSHIP_TYPES = frozenset({
+    "private",
+    "self financing",
+    "self-financing",
+    "private (self financing)",
+    "private (self-financing)",
+})
+
+
+def _norm_ownership(value: Optional[str]) -> str:
+    return re.sub(r"\s+", " ", str(value or "").strip().lower().replace("-", " "))
+
+
+def ownership_matches(actual: Optional[str], requested: Optional[str]) -> bool:
+    """Return True when an actual ownership/governance type satisfies a filter request."""
+    if not requested:
+        return True
+    if not actual:
+        return False
+    norm_actual = _norm_ownership(actual)
+    norm_req = _norm_ownership(requested)
+    if norm_req in PRIVATE_OWNERSHIP_TYPES:
+        return norm_actual in PRIVATE_OWNERSHIP_TYPES
+    if norm_req == "government":
+        return norm_actual in PUBLIC_OWNERSHIP_TYPES
+    if norm_req == "constituent / university department":
+        return norm_actual in {"constituent", "university department", "constituent / university department"}
+    return norm_actual == norm_req
+
+
 def verified_college_metadata(info: Dict, field: str) -> Optional[object]:
     """Return a college metadata value only when that field is explicitly verified."""
     verification_field = {
         "ownership": "ownership_verified",
+        "ownership_type": "ownership_verified",
         "autonomous_status": "autonomous_status_verified",
+        "is_autonomous": "autonomous_status_verified",
         "contact_details": "contact_details_verified",
         "tuition_fees": "tuition_fees_verified",
         "hostel_availability": "hostel_availability_verified",
         "placement_statistics": "placement_statistics_verified",
     }.get(field)
     value = info.get(field)
-    if verification_field and info.get(verification_field) is True and _is_available(value):
-        return value
+    if verification_field:
+        if info.get(verification_field) is True and _is_available(value):
+            return value
+        return None
+    if field in {"naac_grade", "nba_accredited", "aicte_approved", "minority_status"}:
+        if info.get("metadata_verification_status") in {"VERIFIED", "PARTIAL"} and _is_available(value):
+            return value
+    return None
+
+
+def get_verified_autonomous_bool(entry: Dict) -> Optional[bool]:
+    """Return verified autonomous boolean (True/False) or None when unverified."""
+    is_auto = verified_college_metadata(entry, "is_autonomous")
+    if isinstance(is_auto, bool):
+        return is_auto
+    status = verified_college_metadata(entry, "autonomous_status")
+    if status == "Autonomous":
+        return True
+    if status == "Non-Autonomous":
+        return False
     return None
 
 
@@ -296,8 +353,21 @@ class CollegeDetailsService:
             if raw_cnt
             else DNA
         )
-        ownership = verified_college_metadata(info, "ownership") or DNA
-        autonomous = verified_college_metadata(info, "autonomous_status") or DNA
+        ownership = (
+            verified_college_metadata(info, "ownership_type")
+            or verified_college_metadata(info, "ownership")
+            or DNA
+        )
+        auto_bool = get_verified_autonomous_bool(info)
+        if auto_bool is True:
+            autonomous = "Autonomous"
+        elif auto_bool is False:
+            autonomous = "Non-Autonomous"
+        else:
+            autonomous = verified_college_metadata(info, "autonomous_status") or DNA
+        naac_grade = verified_college_metadata(info, "naac_grade") or DNA
+        nba_acc = verified_college_metadata(info, "nba_accredited")
+        nba_disp = "Yes" if nba_acc in {True, "True"} else ("No" if nba_acc in {False, "False"} else DNA)
         contact = verified_college_metadata(info, "contact_details") or DNA
         fees = _format_fee_summary(verified_college_metadata(info, "tuition_fees"))
         hostel = _format_hostel_summary(verified_college_metadata(info, "hostel_availability"))
@@ -319,6 +389,8 @@ class CollegeDetailsService:
             f"| **District** | {district} |",
             f"| **Ownership Type** | {ownership} |",
             f"| **Autonomous Status** | {autonomous} |",
+            f"| **NAAC Grade** | {naac_grade} |",
+            f"| **NBA Accredited** | {nba_disp} |",
             f"| **Official Website** | {website} |",
             f"| **Admission Website** | {admission_link} |",
             f"| **Contact Page** | {contact_link} |",
@@ -416,8 +488,9 @@ class CollegeComparisonService:
             f"|:--------|{sep}|",
             "| **College Code** | " + " | ".join(f"`{c}`" for c, _, _, _ in cols) + " |",
             "| **District** | " + " | ".join(str(i.get("district") or (r[0].get("district", DNA) if r else DNA)) for _, _, r, i in cols) + " |",
-            "| **Ownership** | " + " | ".join(verified_college_metadata(i, "ownership") or DNA for _, _, _, i in cols) + " |",
-            "| **Autonomous** | " + " | ".join(verified_college_metadata(i, "autonomous_status") or DNA for _, _, _, i in cols) + " |",
+            "| **Ownership** | " + " | ".join(str(verified_college_metadata(i, "ownership_type") or verified_college_metadata(i, "ownership") or DNA) for _, _, _, i in cols) + " |",
+            "| **Autonomous** | " + " | ".join(str(verified_college_metadata(i, "autonomous_status") or DNA) for _, _, _, i in cols) + " |",
+            "| **NAAC Grade** | " + " | ".join(str(verified_college_metadata(i, "naac_grade") or DNA) for _, _, _, i in cols) + " |",
             "| **Website** | " + " | ".join(_fmt_web(i) for _, _, _, i in cols) + " |",
             "| **Tuition Fees** | " + " | ".join(_format_fee_summary(verified_college_metadata(i, "tuition_fees")) for _, _, _, i in cols) + " |",
             "| **Hostel** | " + " | ".join(_format_hostel_summary(verified_college_metadata(i, "hostel_availability")) for _, _, _, i in cols) + " |",
@@ -474,17 +547,13 @@ class CollegeRecommendationService:
     @staticmethod
     def get_verified_ownership(code: str, college_info: Dict[str, Dict]) -> Optional[str]:
         entry = college_info.get(str(code), {})
-        return verified_college_metadata(entry, "ownership")
+        val = verified_college_metadata(entry, "ownership_type") or verified_college_metadata(entry, "ownership")
+        return str(val) if val is not None else None
 
     @staticmethod
     def get_verified_autonomous(code: str, college_info: Dict[str, Dict]) -> Optional[bool]:
         entry = college_info.get(str(code), {})
-        val = verified_college_metadata(entry, "autonomous_status")
-        if val == "Autonomous":
-            return True
-        if val == "Non-Autonomous":
-            return False
-        return None
+        return get_verified_autonomous_bool(entry)
 
     @staticmethod
     def priority_match_notes(code: str, priorities: List[str], college_info: Dict[str, Dict]) -> List[str]:

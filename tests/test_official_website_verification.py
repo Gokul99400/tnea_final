@@ -64,6 +64,14 @@ class OfficialWebsiteVerificationTests(unittest.TestCase):
                 "Verification_Status",
                 "Verification_Evidence",
                 "Last_Verified",
+                "College_Type",
+                "Autonomous_Status",
+                "NAAC_Grade",
+                "NBA_Accredited",
+                "AICTE_Approved",
+                "Minority_Status",
+                "Metadata_Verification_Status",
+                "Metadata_Evidence",
             ],
         )
         data_rows = [r for r in rows[1:] if r and r[0] is not None]
@@ -75,7 +83,7 @@ class OfficialWebsiteVerificationTests(unittest.TestCase):
 
         valid_statuses = {"MATCH", "UPDATED", "NEEDS REVIEW", "BROKEN", "NOT FOUND"}
         for r in data_rows:
-            code, _name, district, _addr, _orig, cur_url, _adm, _cnt, _http, status, _ev, last_v = r
+            code, _name, district, _addr, _orig, cur_url, _adm, _cnt, _http, status, _ev, last_v = r[:12]
             self.assertIn(status, valid_statuses, f"Invalid status for {code}: {status}")
             self.assertTrue(district and not str(district).isdigit(), f"Non-canonical district for {code}: {district}")
             self.assertRegex(str(last_v), r"^\d{4}-\d{2}-\d{2}$")

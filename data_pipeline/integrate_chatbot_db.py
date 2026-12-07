@@ -14,6 +14,7 @@ from config.settings import AUDITS_DATA_DIR, COLLEGE_INFO_PATH, COLLEGE_MASTER_P
 
 
 CHECKPOINT_PATH = AUDITS_DATA_DIR / "website_verification_checkpoint.json"
+META_CHECKPOINT_PATH = AUDITS_DATA_DIR / "metadata_verification_checkpoint.json"
 PRESERVE_URLS = {
     "0001": "https://ceg.annauniv.edu",
     "1315": "https://www.ssn.edu.in",
@@ -21,9 +22,43 @@ PRESERVE_URLS = {
 }
 
 
+def _apply_metadata_to_entry(entry: dict, meta_rec: dict) -> None:
+    """Apply verified institutional metadata to a college_info entry without inventing facts."""
+    if not meta_rec:
+        return
+    if meta_rec.get("ownership_verified") is True and meta_rec.get("ownership_type") not in (None, "", "Unknown", DNA):
+        entry["ownership"] = meta_rec.get("ownership") or entry.get("ownership") or DNA
+        entry["ownership_type"] = meta_rec["ownership_type"]
+        entry["ownership_verified"] = True
+    else:
+        entry.setdefault("ownership_type", "Unknown")
+        if entry.get("ownership_verified") is not True:
+            entry["ownership"] = DNA
+            entry["ownership_verified"] = False
+
+    if meta_rec.get("autonomous_verified") is True and isinstance(meta_rec.get("is_autonomous"), bool):
+        entry["is_autonomous"] = meta_rec["is_autonomous"]
+        entry["autonomous_status"] = "Autonomous" if meta_rec["is_autonomous"] else "Non-Autonomous"
+        entry["autonomous_status_verified"] = True
+    else:
+        entry.setdefault("is_autonomous", None)
+        if entry.get("autonomous_status_verified") is not True:
+            entry["autonomous_status_verified"] = False
+
+    entry["naac_grade"] = meta_rec.get("naac_grade") or "Unknown"
+    entry["nba_accredited"] = meta_rec.get("nba_accredited") or "Unknown"
+    entry["aicte_approved"] = meta_rec.get("aicte_approved") or "Unknown"
+    entry["minority_status"] = meta_rec.get("minority_status") or "Unknown"
+    entry["metadata_verification_status"] = meta_rec.get("metadata_verification_status") or "UNVERIFIED"
+    entry["metadata_source"] = meta_rec.get("metadata_source") or "unverified"
+    entry["metadata_evidence"] = meta_rec.get("metadata_evidence") or ""
+    entry["metadata_verification_date"] = meta_rec.get("last_verified") or "2026-12-07"
+
+
 def integrate() -> dict[str, int]:
-    """Update college_info.json and college_master.csv cleanly from the audited checkpoint."""
+    """Update college_info.json and college_master.csv cleanly from the audited checkpoints."""
     cp = json.loads(CHECKPOINT_PATH.read_text(encoding="utf-8"))
+    meta_cp = json.loads(META_CHECKPOINT_PATH.read_text(encoding="utf-8")) if META_CHECKPOINT_PATH.exists() else {}
     ci_payload = json.loads(COLLEGE_INFO_PATH.read_text(encoding="utf-8"))
     colleges = ci_payload["colleges"]
 
@@ -34,6 +69,7 @@ def integrate() -> dict[str, int]:
     for entry in colleges:
         raw_code = str(entry["college_code"]).strip()
         zcode = raw_code.zfill(4)
+        _apply_metadata_to_entry(entry, meta_cp.get(zcode, {}))
         rec = cp.get(zcode)
         if not rec:
             not_in_excel += 1
@@ -78,6 +114,15 @@ def integrate() -> dict[str, int]:
         "website_verified_count": updated_verified,
         "website_unverified_count": updated_unverified + not_in_excel,
     }
+    ci_payload["metadata_verification_summary"] = {
+        "verification_date": "2026-12-07",
+        "total_cutoff_colleges": len(colleges),
+        "ownership_verified_count": sum(1 for c in colleges if c.get("ownership_verified") is True),
+        "autonomous_verified_count": sum(1 for c in colleges if c.get("autonomous_status_verified") is True),
+        "autonomous_true_count": sum(1 for c in colleges if c.get("autonomous_status_verified") is True and c.get("is_autonomous") is True),
+        "naac_graded_or_accredited_count": sum(1 for c in colleges if c.get("naac_grade") not in (None, "", "Unknown", DNA)),
+        "nba_accredited_count": sum(1 for c in colleges if c.get("nba_accredited") in (True, "True")),
+    }
     COLLEGE_INFO_PATH.write_text(json.dumps(ci_payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
     with COLLEGE_MASTER_PATH.open("r", encoding="utf-8-sig", newline="") as f:
@@ -92,11 +137,51 @@ def integrate() -> dict[str, int]:
         "Website Verification Status",
         "Website Verified",
         "Website Verification Date",
+        "College Type",
+        "Ownership Verified",
+        "Is Autonomous",
+        "Autonomous Verified",
+        "NAAC Grade",
+        "NBA Accredited",
+        "AICTE Approved",
+        "Minority Status",
+        "Metadata Verification Status",
+        "Metadata Source",
+        "Metadata Evidence",
+        "Metadata Verification Date",
     ]
     new_fields = orig_fields + [fld for fld in extra_fields if fld not in orig_fields]
 
     for row in master_rows:
         zcode = str(row["College Code"]).strip().zfill(4)
+        meta_rec = meta_cp.get(zcode, {})
+        if meta_rec:
+            own_ver = bool(meta_rec.get("ownership_verified"))
+            auto_ver = bool(meta_rec.get("autonomous_verified"))
+            if own_ver:
+                row["Ownership"] = meta_rec.get("ownership") or DNA
+                row["College Type"] = meta_rec.get("ownership_type") or "Unknown"
+                row["Institution Type"] = meta_rec.get("ownership_type") or DNA
+            else:
+                row["Ownership"] = DNA
+                row["College Type"] = "Unknown"
+                row["Institution Type"] = DNA
+            row["Ownership Verified"] = str(own_ver)
+            if auto_ver and isinstance(meta_rec.get("is_autonomous"), bool):
+                row["Autonomous Status"] = "Autonomous" if meta_rec["is_autonomous"] else "Non-Autonomous"
+                row["Is Autonomous"] = str(meta_rec["is_autonomous"])
+            else:
+                row["Autonomous Status"] = DNA
+                row["Is Autonomous"] = "Unknown"
+            row["Autonomous Verified"] = str(auto_ver)
+            row["NAAC Grade"] = meta_rec.get("naac_grade") or "Unknown"
+            row["NBA Accredited"] = str(meta_rec.get("nba_accredited") or "Unknown")
+            row["AICTE Approved"] = str(meta_rec.get("aicte_approved") or "Unknown")
+            row["Minority Status"] = meta_rec.get("minority_status") or "Unknown"
+            row["Metadata Verification Status"] = meta_rec.get("metadata_verification_status") or "UNVERIFIED"
+            row["Metadata Source"] = meta_rec.get("metadata_source") or "unverified"
+            row["Metadata Evidence"] = meta_rec.get("metadata_evidence") or ""
+            row["Metadata Verification Date"] = meta_rec.get("last_verified") or "2026-12-07"
         rec = cp.get(zcode)
         if rec and rec["Verification_Status"] in ("MATCH", "UPDATED") and rec.get("Current_Official_Website"):
             url = PRESERVE_URLS.get(zcode, rec["Current_Official_Website"])

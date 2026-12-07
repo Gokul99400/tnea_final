@@ -181,11 +181,11 @@ class ConversationRegressionTests(unittest.TestCase):
         self.assertIn("Branch:** ECE", response)
 
     def test_branch_only_followup_retains_other_filters(self):
-        self.ask("Show CSE colleges in Coimbatore for 180 cutoff BC government.")
+        self.ask("Show CSE colleges in Coimbatore for 190 cutoff BC government.")
 
         response = self.ask("ECE")
 
-        self.assertEqual(self.state["cutoff"], 180.0)
+        self.assertEqual(self.state["cutoff"], 190.0)
         self.assertEqual(self.state["category"], "BC")
         self.assertEqual(self.state["district"], "Coimbatore")
         self.assertEqual(self.state["ownership"], "Government")
