@@ -280,7 +280,7 @@ class Stage2DataEnrichmentAndQualityTests(unittest.TestCase):
         self.assertEqual(audit["unverified_colleges"], 0)
         self.assertEqual(audit["colleges_with_placement_data"], 15)
         self.assertEqual(audit["colleges_with_fee_info"], 84)
-        self.assertEqual(audit["colleges_with_hostel_info"], 265)
+        self.assertEqual(audit["colleges_with_hostel_info"], 270)
         self.assertEqual(audit["stale_records"], [])
         self.assertTrue(any("5010" in note for note in audit["district_anomalies"]))
 

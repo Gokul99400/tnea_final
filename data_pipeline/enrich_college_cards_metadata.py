@@ -809,8 +809,8 @@ def _load_booklet_contacts() -> dict[str, dict[str, str]]:
     return out
 
 
-async def run_enrichment(resume: bool = True, limit: Optional[int] = None) -> dict[str, dict[str, Any]]:
-    """Execute Stage 1 (TNEA PDFs/master) + Stage 2 (433 active official websites) enrichment."""
+async def run_enrichment(resume: bool = True, limit: Optional[int] = None, codes: Optional[list[str]] = None) -> dict[str, dict[str, Any]]:
+    """Execute Stage 1 (TNEA PDFs/master) + Stage 2 (active official websites) enrichment."""
     kb_facts = parse_tnea_knowledge_base_facts()
     print(
         f"Stage 1 PDF knowledge base parsed ({kb_facts['brochure_sources']}); "
@@ -834,7 +834,11 @@ async def run_enrichment(resume: bool = True, limit: Optional[int] = None) -> di
     if resume and CARD_ENRICHMENT_CHECKPOINT_PATH.exists():
         checkpoint = json.loads(CARD_ENRICHMENT_CHECKPOINT_PATH.read_text(encoding="utf-8"))
 
-    pending = [c for c in all_codes if c not in checkpoint]
+    if codes:
+        target_set = {str(c).strip().zfill(4) for c in codes}
+        pending = [c for c in all_codes if c in target_set]
+    else:
+        pending = [c for c in all_codes if c not in checkpoint]
     if limit is not None:
         pending = pending[:limit]
 
@@ -884,9 +888,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Enrich all 8 TNEA college detail card fields.")
     parser.add_argument("--refresh", action="store_true", help="Re-run from scratch instead of resuming checkpoint.")
     parser.add_argument("--limit", type=int, default=None, help="Limit number of pending colleges.")
+    parser.add_argument("--codes", nargs="+", default=None, help="Specific TNEA codes to re-enrich.")
     args = parser.parse_args()
 
-    cp = asyncio.run(run_enrichment(resume=not args.refresh, limit=args.limit))
+    cp = asyncio.run(run_enrichment(resume=not args.refresh, limit=args.limit, codes=args.codes))
     print(f"Enrichment complete. Total records: {len(cp)}")
     return 0
 

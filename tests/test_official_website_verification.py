@@ -133,7 +133,7 @@ class OfficialWebsiteVerificationTests(unittest.TestCase):
             else:
                 self.assertIsNone(vurl)
 
-        self.assertEqual(verified_count, 364)
+        self.assertEqual(verified_count, 370)
         self.assertEqual(len(chatbot.COLLEGE_INFO), 397)
 
         with COLLEGE_MASTER_CSV.open("r", encoding="utf-8", newline="") as f:

@@ -1,0 +1,383 @@
+{
+  "recheck_date": "2026-12-15",
+  "targeted_count": 36,
+  "before_counts": {
+    "MATCH": 334,
+    "UPDATED": 99,
+    "BROKEN": 33,
+    "NOT FOUND": 1,
+    "NEEDS REVIEW": 2
+  },
+  "after_counts": {
+    "MATCH": 337,
+    "UPDATED": 103,
+    "BROKEN": 27,
+    "NEEDS REVIEW": 2
+  },
+  "promoted_count": 7,
+  "promoted": [
+    {
+      "TNEA_Code": "1146",
+      "College_Name": "Misrimal Navajee Munoth Jain School of Architecture",
+      "Before_Status": "NOT FOUND",
+      "After_Status": "UPDATED",
+      "Current_Official_Website": "https://www.mnmjsa.ac.in/",
+      "HTTP_Status": "HTTP 200",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Re-verified active official site (title='mnmjsa', tnea_code=1146, email=mnmjsa@gmail.com, name_hits=['jain', 'misrimal', 'mnmjsa', 'munoth'], loc_hits=['chennai', 'jain', 'misrimal'], dom=www.mnmjsa.ac.in)"
+    },
+    {
+      "TNEA_Code": "1335",
+      "College_Name": "Sri Krishna Institute of Technology",
+      "Before_Status": "BROKEN",
+      "After_Status": "UPDATED",
+      "Current_Official_Website": "https://srikrishnait.edu.in/",
+      "HTTP_Status": "HTTP 200",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Re-verified active official site (title='Sri Krishna Institute of Technology', tnea_code=1335, email=principal.skit@gmail.com, name_hits=['krishna'], loc_hits=['krishna', 'padappai', 'panapakkam'], dom=srikrishnait.edu.in)"
+    },
+    {
+      "TNEA_Code": "1413",
+      "College_Name": "Sri Venkateswaraa College Of Technology",
+      "Before_Status": "BROKEN",
+      "After_Status": "MATCH",
+      "Current_Official_Website": "https://www.svct.edu.in/",
+      "HTTP_Status": "HTTP 200",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Re-verified active official site (title='SVCT | Best Engineering College in Chennai | Sri Venkateswaraa College', name_hits=['svct', 'venkateswaraa'], loc_hits=['sriperumbudur', 'venkateswaraa'], dom=www.svct.edu.in)"
+    },
+    {
+      "TNEA_Code": "1421",
+      "College_Name": "V R S College of Engineering and Technology",
+      "Before_Status": "BROKEN",
+      "After_Status": "UPDATED",
+      "Current_Official_Website": "https://vrscet.edu.in/",
+      "HTTP_Status": "HTTP 200",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Re-verified active official site (title='VRS College of Engineering & Technology | Villupuram', name_hits=['vrs'], loc_hits=['arasur'], dom=vrscet.edu.in)"
+    },
+    {
+      "TNEA_Code": "1507",
+      "College_Name": "Ganadipathy Tulsiï’s Jain Engineering College",
+      "Before_Status": "BROKEN",
+      "After_Status": "MATCH",
+      "Current_Official_Website": "http://www.gtec.ac.in/",
+      "HTTP_Status": "HTTP 200",
+      "SSL_Certificate_Issue": "https://www.gtec.ac.in/ ([SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1006))",
+      "Verification_Evidence": "Re-verified active official site (title=\"GTEC - GANADIPATHY TULSI'S JAIN ENGINEERING COLLEGE\", name_hits=['ganadipathy', 'jain', 'tulsi'], loc_hits=['ganadipathy', 'jain', 'tulsi'], dom=www.gtec.ac.in); HTTPS SSL fallback logged: https://www.gtec.ac.in/ ([SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1006))"
+    },
+    {
+      "TNEA_Code": "2341",
+      "College_Name": "Ganesh College of Engineering",
+      "Before_Status": "BROKEN",
+      "After_Status": "UPDATED",
+      "Current_Official_Website": "https://ganeshenggcollege.ac.in/",
+      "HTTP_Status": "HTTP 200",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Re-verified active official site (title='Ganesh College of Engineering', tnea_code=2341, name_hits=['ganesh'], loc_hits=['attur', 'ganesh', 'mettupatti'], dom=ganeshenggcollege.ac.in)"
+    },
+    {
+      "TNEA_Code": "4966",
+      "College_Name": "PET Engineering College",
+      "Before_Status": "BROKEN",
+      "After_Status": "MATCH",
+      "Current_Official_Website": "https://www.petengg.ac.in/",
+      "HTTP_Status": "HTTP 200",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Re-verified active official site (title='PET Engineering College', name_hits=['pet'], dom=www.petengg.ac.in)"
+    }
+  ],
+  "still_unresolved_count": 29,
+  "still_unresolved": [
+    {
+      "TNEA_Code": "1125",
+      "College_Name": "P M R Engineering College",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS lookup failed (pmrec.ac.in / pmrengg.org)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet pmrec.ac.in and alternate pmrengg.org both fail DNS lookup; institution reported inactive/closed"
+    },
+    {
+      "TNEA_Code": "1147",
+      "College_Name": "MMES ACADEMY OF ARCHITECTURE",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS lookup failed (mmes.ac.in)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.mmes.ac.in DNS failed; C. Abdul Hakeem group site does not list MMES Academy of Architecture"
+    },
+    {
+      "TNEA_Code": "1153",
+      "College_Name": "Jawahar School of Architecture Planning and Design",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS failed / Domain Parked",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.jawaharssm.com DNS failed; alternate jecchennai.in resolves to domain-for-sale parker"
+    },
+    {
+      "TNEA_Code": "1205",
+      "College_Name": "Lord Venkateshwara Engineering College",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS failed (lvec.co.in / lvengcol.com)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Both booklet www.lvec.co.in and alternate www.lvengcol.com fail DNS lookup"
+    },
+    {
+      "TNEA_Code": "1313",
+      "College_Name": "SMK Fomra Institute of Technology",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "Timeout / Suspended",
+      "SSL_Certificate_Issue": "https://smkfomra.ac.in/ ([SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006))",
+      "Verification_Evidence": "Booklet www.smkfomra.net timed out on redirect; alternate smkfomra.ac.in shows 'Suspended Domain'"
+    },
+    {
+      "TNEA_Code": "1333",
+      "College_Name": "Vi Institute of Technology",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS lookup failed (viit.edu.in)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.viit.edu.in DNS lookup failed; no working replacement found"
+    },
+    {
+      "TNEA_Code": "1402",
+      "College_Name": "Annai Terasa College of Engineering",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS failed / Timeout",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.atce.ac.in DNS failed and alternate www.atce.in timed out"
+    },
+    {
+      "TNEA_Code": "1435",
+      "College_Name": "Balaji Institute of Engineering and Technology",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "Timeout / Domain Parked",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.jitedu.in timed out; alternate www.bietedu.in resolves to domain-for-sale parker"
+    },
+    {
+      "TNEA_Code": "1444",
+      "College_Name": "Chendu College of Engineering & Technology",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS failed (chenduengg.com / ccet.org.in)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Both booklet www.chenduengg.com and alternate www.ccet.org.in fail DNS lookup"
+    },
+    {
+      "TNEA_Code": "1447",
+      "College_Name": "Jawahar Engineering College",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS failed / Domain Parked",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.jawaharssm.com DNS failed; alternate www.jecchennai.in resolves to domain-for-sale parker"
+    },
+    {
+      "TNEA_Code": "1532",
+      "College_Name": "Madha school of Architecture Kundrathur",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "HTTP 200 (Parked Domain)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.madhagroups.org resolves to Hostinger Parked Domain; madhaengineeringcollege.com is distinct code 1411"
+    },
+    {
+      "TNEA_Code": "2314",
+      "College_Name": "Muthayammal College of Engineering",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS lookup failed (mce.ac.in)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.mce.ac.in DNS failed (distinct from code 2610 mec.edu.in); no working domain for code 2314"
+    },
+    {
+      "TNEA_Code": "2348",
+      "College_Name": "San Academy of Architecture",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "HTTP 200 (Casino Hijack)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet sanarch.in / www.sanarch.in redirects to m.nesinecasino318.com gambling site"
+    },
+    {
+      "TNEA_Code": "2355",
+      "College_Name": "Cheran College of Engineering",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS failed (cheran.ac.in)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.cheran.ac.in DNS failed (verified cct.ac.in is distinct code 2378, not 2355)"
+    },
+    {
+      "TNEA_Code": "2376",
+      "College_Name": "Rathinam School of Architecture",
+      "Before_Status": "NEEDS REVIEW",
+      "After_Status": "NEEDS REVIEW",
+      "Current_Official_Website": "",
+      "HTTP_Status": "HTTP 404 / HTTP 403",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Ambiguous candidate(s): https://rathinam.global (Rathinam @ TIPSGLOBAL portal lists SS Kulam (641107, code 2684 campus) rather than Eachanari (641021, code 2376)); https://rathinam.global (Rathinam @ TIPSGLOBAL portal lists SS Kulam (641107, code 2684 campus) rather than Eachanari (641021, code 2376))"
+    },
+    {
+      "TNEA_Code": "2606",
+      "College_Name": "Jayam College of Engineering and Technology",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "HTTP 200 Error / HTTP 404",
+      "SSL_Certificate_Issue": "https://www.jcet.ac.in/ ([SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.jcet.ac.in'. (_ssl.c:1006))",
+      "Verification_Evidence": "Booklet www.jcet.ac.in returns provider error page or 404 Not Found"
+    },
+    {
+      "TNEA_Code": "2662",
+      "College_Name": "Dr. Nagarathinams College of Engineering",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "Unrelated Blog / DNS failed",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.drnaga.in is a personal researcher blog; alternate www.drnagaeng.com fails DNS lookup"
+    },
+    {
+      "TNEA_Code": "2684",
+      "College_Name": "TIPS SCHOOL OF ARCHITECTURE",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "HTTP 200 (Domain Parked)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.tipssoa.org redirects via JS to GoDaddy /lander parking page"
+    },
+    {
+      "TNEA_Code": "3451",
+      "College_Name": "SMR East Coast College of Engineering & Technology",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "HTTP 200 (Gambling Hijack)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.smrcet.org and alternate smrcet.co.in both show 1Win/slot gambling hijack"
+    },
+    {
+      "TNEA_Code": "3460",
+      "College_Name": "Surya College of Engineering",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS failed (suyaengg.ac.in / suryaengg.ac.in)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet typo www.suyaengg.ac.in and corrected suryaengg.ac.in both fail DNS lookup"
+    },
+    {
+      "TNEA_Code": "3467",
+      "College_Name": "Prime Nest College of Architecture and Planning",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "HTTP 200 (Hijacked Spam)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.primenest.org serves unrelated Indonesian real-estate/slot spam"
+    },
+    {
+      "TNEA_Code": "3766",
+      "College_Name": "Star Lion College of Engineering & Technology",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS lookup failed (starlionengineering.ac.in)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.starlionengineering.ac.in fails DNS lookup"
+    },
+    {
+      "TNEA_Code": "3783",
+      "College_Name": "M.A.M. School of Architecture",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "HTTP 200 (Domain Parked)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.mamsa.co.in resolves to domain-for-sale parker"
+    },
+    {
+      "TNEA_Code": "3802",
+      "College_Name": "Shri Angalamman College of Engineering and Technology Siruganoor",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS lookup failed (sacet.edu.in)",
+      "SSL_Certificate_Issue": "https://www.sacet.org/ ([SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.sacet.org'. (_ssl.c:1006))",
+      "Verification_Evidence": "Booklet www.sacet.edu.in fails DNS lookup"
+    },
+    {
+      "TNEA_Code": "3809",
+      "College_Name": "Kurinji College of Engineering and Technology",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS lookup failed (kurinjiengg.org)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.kurinjiengg.org fails DNS lookup"
+    },
+    {
+      "TNEA_Code": "3814",
+      "College_Name": "P R Engineering College",
+      "Before_Status": "NEEDS REVIEW",
+      "After_Status": "NEEDS REVIEW",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS failed (www.prec.edu.in)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Ambiguous candidate(s): https://www.prist.ac.in/ (PRIST University portal does not confirm active TNEA code 3814); https://www.prist.ac.in/ (PRIST University portal does not confirm active TNEA code 3814)"
+    },
+    {
+      "TNEA_Code": "4929",
+      "College_Name": "M E T Engineering College",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "HTTP 404 (Wix Error)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet www.metcolleges.in shows 'ConnectYourDomain Error | Wix.com' (HTTP 404); metcolleges.ac.in fails DNS lookup"
+    },
+    {
+      "TNEA_Code": "5538",
+      "College_Name": "J.K. College of Architecture",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "DNS failed (jkarchitecturecollege.com)",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Both booklet jkarchitecturecollege.com and alternate jkcollegeofarchitecture.com fail DNS lookup"
+    },
+    {
+      "TNEA_Code": "5720",
+      "College_Name": "Sri Subramanya College of Engineering and Technology",
+      "Before_Status": "BROKEN",
+      "After_Status": "BROKEN",
+      "Current_Official_Website": "",
+      "HTTP_Status": "HTTP 404",
+      "SSL_Certificate_Issue": "",
+      "Verification_Evidence": "Booklet http://sscet.org.in/ returns HTTP 404 Not Found"
+    }
+  ]
+}

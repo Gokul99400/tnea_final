@@ -1060,7 +1060,7 @@ def _write_audit_csv(checkpoint: dict[str, dict[str, Any]]) -> None:
             w.writerow(checkpoint[code])
 
 
-async def run_pipeline(resume: bool = True, limit: Optional[int] = None) -> dict[str, dict[str, Any]]:
+async def run_pipeline(resume: bool = True, limit: Optional[int] = None, codes: Optional[list[str]] = None) -> dict[str, dict[str, Any]]:
     """Run resumable multi-page verification across all TNEA colleges."""
     brochure_central = _verify_brochure_central_gov_mentions()
     if brochure_central:
@@ -1071,7 +1071,11 @@ async def run_pipeline(resume: bool = True, limit: Optional[int] = None) -> dict
     if resume and METADATA_CHECKPOINT_PATH.exists():
         checkpoint = json.loads(METADATA_CHECKPOINT_PATH.read_text(encoding="utf-8"))
 
-    pending_codes = [c for c in sorted(inputs) if c not in checkpoint]
+    if codes:
+        target_set = {str(c).strip().zfill(4) for c in codes}
+        pending_codes = [c for c in sorted(inputs) if c in target_set]
+    else:
+        pending_codes = [c for c in sorted(inputs) if c not in checkpoint]
     if limit is not None:
         pending_codes = pending_codes[:limit]
 
@@ -1113,9 +1117,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Verify TNEA college ownership, autonomous status, and accreditation metadata.")
     parser.add_argument("--refresh", action="store_true", help="Ignore existing checkpoint and re-verify all colleges.")
     parser.add_argument("--limit", type=int, default=None, help="Optional limit on pending colleges to inspect.")
+    parser.add_argument("--codes", nargs="+", default=None, help="Specific TNEA codes to re-verify.")
     args = parser.parse_args()
 
-    cp = asyncio.run(run_pipeline(resume=not args.refresh, limit=args.limit))
+    cp = asyncio.run(run_pipeline(resume=not args.refresh, limit=args.limit, codes=args.codes))
     print(f"Done. Total records in metadata checkpoint: {len(cp)}")
     return 0
 

@@ -133,7 +133,7 @@ class CollegeCardEnrichmentUnitTests(unittest.TestCase):
     def test_zero_leakage_of_unresolved_urls_in_college_info(self):
         wcp = json.loads(WEBSITE_CP_PATH.read_text(encoding="utf-8"))
         unresolved = {k for k, v in wcp.items() if v.get("Verification_Status") not in ("MATCH", "UPDATED")}
-        self.assertEqual(len(unresolved), 36)
+        self.assertEqual(len(unresolved), 29)
 
         ci = json.loads(COLLEGE_INFO_PATH.read_text(encoding="utf-8"))
         for entry in ci["colleges"]:

@@ -5493,7 +5493,7 @@
       "autonomous_status_verified": true,
       "website_source": "BROKEN: DNS lookup failed (viit.edu.in)",
       "website_verification_sources": [],
-      "website_verification_date": "2026-12-06",
+      "website_verification_date": "2026-12-15",
       "ownership_type": "Private",
       "is_autonomous": false,
       "naac_grade": "Unknown",
@@ -5519,8 +5519,8 @@
       "college_name": "Sri Krishna Institute Of Technology",
       "address": "Sri Krishna Institute Of Technology, Navaneedam Nagar, Panapakkam, Near Padappai, Kanchipuram-601301.",
       "district": "Kancheepuram",
-      "official_website": "Data Not Available",
-      "contact_details": "Phone: 9840630259 | Email: principal.skit@gmail.com",
+      "official_website": "https://srikrishnait.edu.in/",
+      "contact_details": "Phone: +91-81108-61000, +91-81108-62000 | Email: principal.skit@gmail.com",
       "ownership": "Private",
       "autonomous_status": "Non-Autonomous",
       "available_courses": [
@@ -5532,7 +5532,11 @@
         "Mechanical Engineering"
       ],
       "tuition_fees": "Data Not Available",
-      "hostel_availability": "Data Not Available",
+      "hostel_availability": {
+        "available": true,
+        "details": "Available (Boys Hostel)",
+        "hostel_url": "https://srikrishnait.edu.in/facilities.php"
+      },
       "placement_statistics": {
         "placement_percentage": "Data Not Available",
         "average_package": "Data Not Available",
@@ -5542,37 +5546,45 @@
         "recruiters": [],
         "internship_info": "Data Not Available"
       },
-      "source_urls": [],
+      "source_urls": [
+        "https://srikrishnait.edu.in/"
+      ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
-      "admission_website": "Data Not Available",
-      "contact_page": "Data Not Available",
+      "website_verified": true,
+      "admission_website": "https://srikrishnait.edu.in/admission.php",
+      "contact_page": "https://srikrishnait.edu.in/contactus.php",
       "autonomous_source": "https://static.tneaonline.org/docs/Information_about_colleges.pdf",
       "ownership_verified": true,
       "autonomous_status_verified": true,
-      "website_source": "BROKEN: DNS lookup failed (srikrishnait.in)",
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06",
+      "website_source": "Verified UPDATED (HTTP 200)",
+      "website_verification_sources": [
+        "https://srikrishnait.edu.in/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-15",
       "ownership_type": "Private",
       "is_autonomous": false,
       "naac_grade": "Unknown",
       "nba_accredited": "Unknown",
-      "aicte_approved": "Unknown",
+      "aicte_approved": "True",
       "minority_status": "Unknown",
       "metadata_verification_status": "VERIFIED",
-      "metadata_source": "unverified",
-      "metadata_evidence": "No explicit evidence available",
-      "metadata_verification_date": "2026-12-07",
+      "metadata_source": "official_website+tnea_master",
+      "metadata_evidence": "Ownership: [https://srikrishnait.edu.in/] Dr.R.Vivekanandhan and funded by Sri Krishna Educational Trust. Vision To create institution of excellence | Autonomous: Inspected 2 live official page(s) (https://srikrishnait.edu.in/); no autonomous status claimed; listed without (Autonomous) in TNEA records | AICTE: [https://srikrishnait.edu.in/] Approved by AICTE - New Delhi",
+      "metadata_verification_date": "2026-12-15",
       "contact_details_verified": true,
-      "hostel_availability_verified": false,
+      "hostel_availability_verified": true,
       "tuition_fees_verified": false,
       "enrichment_sources": [
-        "tnea_brochure_2026+master",
-        "tnea_master",
-        "TNEA Official Booklet (collegedata.pdf)"
+        "official_website+tnea_master",
+        "https://srikrishnait.edu.in/",
+        "https://srikrishnait.edu.in/contactus.php",
+        "https://srikrishnait.edu.in/admission.php",
+        "https://srikrishnait.edu.in/facilities.php"
       ],
-      "enrichment_timestamp": "2026-12-07T16:20:16Z"
+      "enrichment_timestamp": "2026-12-15T02:10:27Z"
     },
     {
       "college_code": "1339",
@@ -5902,7 +5914,7 @@
       "autonomous_status_verified": true,
       "website_source": "BROKEN: DNS failed / Timeout",
       "website_verification_sources": [],
-      "website_verification_date": "2026-12-06",
+      "website_verification_date": "2026-12-15",
       "ownership_type": "Private",
       "is_autonomous": false,
       "naac_grade": "Unknown",
@@ -6370,8 +6382,8 @@
       "college_name": "Sri Venkateswaraa College Of Technology(Autonomous)",
       "address": "Sri Venkateswaraa College Of Technology(Autonomous), Sirukulathur, Vadakal Village, Mathur Post, Sriperumbhudur, Kanchipuram-602105.",
       "district": "Kancheepuram",
-      "official_website": "Data Not Available",
-      "contact_details": "Phone: 044-67177710 | Email: svct2009@gmail.com",
+      "official_website": "https://www.svct.edu.in/",
+      "contact_details": "Phone: 044-67177779, 044-67177777 | Email: info@svct.edu.in, principal@svct.edu.in",
       "ownership": "Private",
       "autonomous_status": "Autonomous",
       "available_courses": [
@@ -6389,7 +6401,10 @@
         "Mechanical Engineering"
       ],
       "tuition_fees": "Data Not Available",
-      "hostel_availability": "Data Not Available",
+      "hostel_availability": {
+        "available": true,
+        "details": "Available (Boys Hostel)"
+      },
       "placement_statistics": {
         "placement_percentage": "Data Not Available",
         "average_package": "Data Not Available",
@@ -6399,37 +6414,43 @@
         "recruiters": [],
         "internship_info": "Data Not Available"
       },
-      "source_urls": [],
+      "source_urls": [
+        "https://www.svct.edu.in/"
+      ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
-      "admission_website": "Data Not Available",
-      "contact_page": "Data Not Available",
+      "website_verified": true,
+      "admission_website": "https://apply.svct.edu.in/",
+      "contact_page": "https://www.svct.edu.in/contact",
       "autonomous_source": "https://static.tneaonline.org/docs/Information_about_colleges.pdf",
       "ownership_verified": true,
       "autonomous_status_verified": true,
-      "website_source": "BROKEN: HTTP 402 (Deployment Paused)",
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06",
+      "website_source": "Verified MATCH (HTTP 200)",
+      "website_verification_sources": [
+        "https://www.svct.edu.in/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-15",
       "ownership_type": "Private",
       "is_autonomous": true,
       "naac_grade": "Unknown",
       "nba_accredited": "Unknown",
-      "aicte_approved": "Unknown",
+      "aicte_approved": "True",
       "minority_status": "Unknown",
       "metadata_verification_status": "VERIFIED",
-      "metadata_source": "tnea_master_only",
-      "metadata_evidence": "Autonomous: Official TNEA title: Sri Venkateswaraa College Of Technology(Autonomous), Sirukulathur, Vadakal Village, Mathur Post, Sriperumbhudur, Kanchipuram-602105.",
-      "metadata_verification_date": "2026-12-07",
+      "metadata_source": "official_website+tnea_master",
+      "metadata_evidence": "Ownership: [https://www.svct.edu.in/] ablished in 2010 under the Govindasamy Naidu Educational Trust, Sri Venkateswaraa College of Technology (SV | Autonomous: Official TNEA title: Sri Venkateswaraa College Of Technology(Autonomous), Sirukulathur, Vadakal Village, Mathur Post, Sriperumbhudur, Kanchipuram-602105. | AICTE: [https://www.svct.edu.in/] rograms (CSE, AIML, IT, ECE, EEE). Approved by AICTE, affiliated with Anna University.",
+      "metadata_verification_date": "2026-12-15",
       "contact_details_verified": true,
-      "hostel_availability_verified": false,
+      "hostel_availability_verified": true,
       "tuition_fees_verified": false,
       "enrichment_sources": [
-        "tnea_brochure_2026+master",
-        "tnea_master_only",
-        "TNEA Official Booklet (collegedata.pdf)"
+        "official_website+tnea_master",
+        "https://www.svct.edu.in/",
+        "https://www.svct.edu.in/contact"
       ],
-      "enrichment_timestamp": "2026-12-07T16:20:31Z"
+      "enrichment_timestamp": "2026-12-15T02:10:24Z"
     },
     {
       "college_code": "1414",
@@ -6740,7 +6761,7 @@
       "college_name": "V.R.S. College Of Engineering And Technology",
       "address": "V.R.S. College Of Engineering And Technology, Arasur & Post, Ulundurpet Taluk, Villupuram District-607107.",
       "district": "Viluppuram",
-      "official_website": "Data Not Available",
+      "official_website": "https://vrscet.edu.in/",
       "contact_details": "Phone: 04149-298053 | Email: vrscet@yahoo.com",
       "ownership": "Private",
       "autonomous_status": "Non-Autonomous",
@@ -6763,37 +6784,42 @@
         "recruiters": [],
         "internship_info": "Data Not Available"
       },
-      "source_urls": [],
+      "source_urls": [
+        "https://vrscet.edu.in/"
+      ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
-      "admission_website": "Data Not Available",
-      "contact_page": "Data Not Available",
+      "website_verified": true,
+      "admission_website": "https://vrscet.edu.in/admissions",
+      "contact_page": "https://vrscet.edu.in/contact",
       "autonomous_source": "https://static.tneaonline.org/docs/Information_about_colleges.pdf",
       "ownership_verified": true,
       "autonomous_status_verified": true,
-      "website_source": "BROKEN: DNS lookup failed (vrscet.in)",
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06",
+      "website_source": "Verified UPDATED (HTTP 200)",
+      "website_verification_sources": [
+        "https://vrscet.edu.in/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-15",
       "ownership_type": "Private",
       "is_autonomous": false,
       "naac_grade": "Unknown",
       "nba_accredited": "Unknown",
-      "aicte_approved": "Unknown",
+      "aicte_approved": "True",
       "minority_status": "Unknown",
       "metadata_verification_status": "VERIFIED",
-      "metadata_source": "unverified",
-      "metadata_evidence": "No explicit evidence available",
-      "metadata_verification_date": "2026-12-07",
+      "metadata_source": "official_website+tnea_master",
+      "metadata_evidence": "Ownership: TNEA master/college_info explicit Private/Self-Financing record | Autonomous: Inspected 4 live official page(s) (https://vrscet.edu.in/); no autonomous status claimed; listed without (Autonomous) in TNEA records | AICTE: [https://vrscet.edu.in/] quality engineering education with AICTE approval and Anna University affiliation. E",
+      "metadata_verification_date": "2026-12-15",
       "contact_details_verified": true,
       "hostel_availability_verified": false,
       "tuition_fees_verified": false,
       "enrichment_sources": [
-        "tnea_brochure_2026+master",
-        "tnea_master",
+        "official_website+tnea_master",
         "TNEA Official Booklet (collegedata.pdf)"
       ],
-      "enrichment_timestamp": "2026-12-07T16:20:31Z"
+      "enrichment_timestamp": "2026-12-15T02:10:24Z"
     },
     {
       "college_code": "1422",
@@ -7932,7 +7958,7 @@
       "autonomous_status_verified": true,
       "website_source": "BROKEN: DNS failed (chenduengg.com / ccet.org.in)",
       "website_verification_sources": [],
-      "website_verification_date": "2026-12-06",
+      "website_verification_date": "2026-12-15",
       "ownership_type": "Private",
       "is_autonomous": false,
       "naac_grade": "Unknown",
@@ -8540,8 +8566,8 @@
       "college_name": "Ganadipathy Tulsi'S Jain Engineering College",
       "address": "Ganadipathy Tulsi'S Jain Engineering College, Chittoor-Cuddalore Road, Kaniyambadi, Vellore-632102.",
       "district": "Vellore",
-      "official_website": "Data Not Available",
-      "contact_details": "Phone: 0416-2230900, 8012570109 | Email: principal@gtec.ac.in",
+      "official_website": "http://www.gtec.ac.in/",
+      "contact_details": "Email: principal@gtec.ac.in",
       "ownership": "Private",
       "autonomous_status": "Non-Autonomous",
       "available_courses": [
@@ -8555,7 +8581,11 @@
         "Mechanical Engineering"
       ],
       "tuition_fees": "Data Not Available",
-      "hostel_availability": "Data Not Available",
+      "hostel_availability": {
+        "available": true,
+        "details": "Available (Boys & Girls Hostel)",
+        "hostel_url": "http://www.gtec.ac.in/hostel.php"
+      },
       "placement_statistics": {
         "placement_percentage": "Data Not Available",
         "average_package": "Data Not Available",
@@ -8565,37 +8595,43 @@
         "recruiters": [],
         "internship_info": "Data Not Available"
       },
-      "source_urls": [],
+      "source_urls": [
+        "http://www.gtec.ac.in/"
+      ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
-      "admission_website": "Data Not Available",
-      "contact_page": "Data Not Available",
+      "website_verified": true,
+      "admission_website": "http://www.gtec.ac.in/admission.php",
+      "contact_page": "http://www.gtec.ac.in/contact.php",
       "autonomous_source": "https://static.tneaonline.org/docs/Information_about_colleges.pdf",
       "ownership_verified": true,
       "autonomous_status_verified": true,
-      "website_source": "BROKEN: HTTP 200 (Account Suspended)",
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06",
+      "website_source": "Verified MATCH (HTTP 200)",
+      "website_verification_sources": [
+        "http://www.gtec.ac.in/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-15",
       "ownership_type": "Private",
       "is_autonomous": false,
       "naac_grade": "Unknown",
       "nba_accredited": "Unknown",
-      "aicte_approved": "Unknown",
+      "aicte_approved": "True",
       "minority_status": "Unknown",
       "metadata_verification_status": "VERIFIED",
-      "metadata_source": "unverified",
-      "metadata_evidence": "No explicit evidence available",
-      "metadata_verification_date": "2026-12-07",
+      "metadata_source": "official_website+tnea_master",
+      "metadata_evidence": "Ownership: TNEA master/college_info explicit Private/Self-Financing record | Autonomous: Inspected 4 live official page(s) (http://www.gtec.ac.in/); no autonomous status claimed; listed without (Autonomous) in TNEA records | AICTE: [http://www.gtec.ac.in/] ressal Portal Mandatory Disclosure AICTE Approval Faculty Members Quick Links ADMISS",
+      "metadata_verification_date": "2026-12-15",
       "contact_details_verified": true,
-      "hostel_availability_verified": false,
+      "hostel_availability_verified": true,
       "tuition_fees_verified": false,
       "enrichment_sources": [
-        "tnea_brochure_2026+master",
-        "tnea_master",
-        "TNEA Official Booklet (collegedata.pdf)"
+        "official_website+tnea_master",
+        "http://www.gtec.ac.in/contact.php",
+        "http://www.gtec.ac.in/hostel.php"
       ],
-      "enrichment_timestamp": "2026-12-07T16:20:52Z"
+      "enrichment_timestamp": "2026-12-15T02:10:22Z"
     },
     {
       "college_code": "1509",
@@ -9659,8 +9695,8 @@
       "college_name": "Ganesh College Of Engineering",
       "address": "Ganesh College Of Engineering, Attur Main Road, Mettupatti, Salem-636111.",
       "district": "Salem",
-      "official_website": "Data Not Available",
-      "contact_details": "Phone: 9865440414 | Email: principal@ganeshenggcollege.org",
+      "official_website": "https://ganeshenggcollege.ac.in/",
+      "contact_details": "Phone: +91-95787-11444, +91-98427-24299 | Email: principal@ganeshenggcollege.ac.in",
       "ownership": "Private",
       "autonomous_status": "Non-Autonomous",
       "available_courses": [
@@ -9672,7 +9708,11 @@
         "Mechanical Engineering"
       ],
       "tuition_fees": "Data Not Available",
-      "hostel_availability": "Data Not Available",
+      "hostel_availability": {
+        "available": true,
+        "details": "Available",
+        "hostel_url": "https://ganeshenggcollege.ac.in/hostel.php"
+      },
       "placement_statistics": {
         "placement_percentage": "Data Not Available",
         "average_package": "Data Not Available",
@@ -9682,37 +9722,46 @@
         "recruiters": [],
         "internship_info": "Data Not Available"
       },
-      "source_urls": [],
+      "source_urls": [
+        "https://ganeshenggcollege.ac.in/"
+      ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
-      "admission_website": "Data Not Available",
-      "contact_page": "Data Not Available",
+      "website_verified": true,
+      "admission_website": "https://ganeshenggcollege.ac.in/admission-enquiry.php",
+      "contact_page": "https://ganeshenggcollege.ac.in/contact.php",
       "autonomous_source": "https://static.tneaonline.org/docs/Information_about_colleges.pdf",
       "ownership_verified": true,
       "autonomous_status_verified": true,
-      "website_source": "BROKEN: DNS lookup failed (ganeshenggcollege.org)",
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06",
+      "website_source": "Verified UPDATED (HTTP 200)",
+      "website_verification_sources": [
+        "https://ganeshenggcollege.ac.in/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-15",
       "ownership_type": "Private",
       "is_autonomous": false,
-      "naac_grade": "Unknown",
+      "naac_grade": "Accredited",
       "nba_accredited": "Unknown",
-      "aicte_approved": "Unknown",
+      "aicte_approved": "True",
       "minority_status": "Unknown",
       "metadata_verification_status": "VERIFIED",
-      "metadata_source": "unverified",
-      "metadata_evidence": "No explicit evidence available",
-      "metadata_verification_date": "2026-12-07",
+      "metadata_source": "official_website+tnea_master",
+      "metadata_evidence": "Ownership: TNEA master/college_info explicit Private/Self-Financing record | Autonomous: Inspected 4 live official page(s) (https://ganeshenggcollege.ac.in/); no autonomous status claimed; listed without (Autonomous) in TNEA records | NAAC: [https://ganeshenggcollege.ac.in/] TO ANNA UNIVERSITY, CHENNAI, ACCREDITED BY NAAC. ATTUR MAIN ROAD, METTUPATTI, | AICTE: [https://ganeshenggcollege.ac.in/] APPROVED BY AICTE , NEW DELHI, AFFILIATED TO ANNA UN",
+      "metadata_verification_date": "2026-12-15",
       "contact_details_verified": true,
-      "hostel_availability_verified": false,
+      "hostel_availability_verified": true,
       "tuition_fees_verified": false,
       "enrichment_sources": [
-        "tnea_brochure_2026+master",
-        "tnea_master",
-        "TNEA Official Booklet (collegedata.pdf)"
+        "official_website+tnea_master",
+        "https://ganeshenggcollege.ac.in/",
+        "https://ganeshenggcollege.ac.in/contact.php",
+        "https://ganeshenggcollege.ac.in/admission-enquiry.php",
+        "https://ganeshenggcollege.ac.in/hostel.php",
+        "https://ganeshenggcollege.ac.in/onlinepayment.php"
       ],
-      "enrichment_timestamp": "2026-12-07T16:21:20Z"
+      "enrichment_timestamp": "2026-12-15T02:10:25Z"
     },
     {
       "college_code": "2342",
@@ -18734,7 +18783,7 @@
       "autonomous_status_verified": true,
       "website_source": "BROKEN: DNS lookup failed (starlionengineering.ac.in)",
       "website_verification_sources": [],
-      "website_verification_date": "2026-12-06",
+      "website_verification_date": "2026-12-15",
       "ownership_type": "Private",
       "is_autonomous": false,
       "naac_grade": "Unknown",
@@ -23204,7 +23253,7 @@
       "autonomous_status_verified": true,
       "website_source": "BROKEN: HTTP 404 (Wix Error)",
       "website_verification_sources": [],
-      "website_verification_date": "2026-12-06",
+      "website_verification_date": "2026-12-15",
       "ownership_type": "Private",
       "is_autonomous": false,
       "naac_grade": "Unknown",
@@ -24829,8 +24878,8 @@
       "college_name": "Pet Engineering College",
       "address": "Pet Engineering College, Thiruchendur Road, Vallioor, Tirunelveli -627117.",
       "district": "Tirunelveli",
-      "official_website": "Data Not Available",
-      "contact_details": "Phone: 04637 - 222205 | Email: pet.engg@gmail.com",
+      "official_website": "https://www.petengg.ac.in/",
+      "contact_details": "Email: principal@petengg.ac.in, mail@petengg.ac.in",
       "ownership": "Private",
       "autonomous_status": "Non-Autonomous",
       "available_courses": [
@@ -24842,7 +24891,11 @@
         "Mechanical Engineering"
       ],
       "tuition_fees": "Data Not Available",
-      "hostel_availability": "Data Not Available",
+      "hostel_availability": {
+        "available": true,
+        "details": "Available",
+        "hostel_url": "https://www.petengg.ac.in/facilities.php?aDVjS2I5RGJDMVloYSs3MC9jTk00QT09"
+      },
       "placement_statistics": {
         "placement_percentage": "Data Not Available",
         "average_package": "Data Not Available",
@@ -24852,37 +24905,42 @@
         "recruiters": [],
         "internship_info": "Data Not Available"
       },
-      "source_urls": [],
+      "source_urls": [
+        "https://www.petengg.ac.in/"
+      ],
       "verification_date": "Data Not Available",
       "verification_status": "unverified",
-      "website_verified": false,
-      "admission_website": "Data Not Available",
+      "website_verified": true,
+      "admission_website": "https://www.petengg.ac.in/admissions.php?T1MyUzJzai95YUpuSENrZTdRcHp3dz09",
       "contact_page": "Data Not Available",
       "autonomous_source": "https://static.tneaonline.org/docs/Information_about_colleges.pdf",
       "ownership_verified": true,
       "autonomous_status_verified": true,
-      "website_source": "BROKEN: ConnectTimeout",
-      "website_verification_sources": [],
-      "website_verification_date": "2026-12-06",
+      "website_source": "Verified MATCH (HTTP 200)",
+      "website_verification_sources": [
+        "https://www.petengg.ac.in/",
+        "https://www.tneaonline.org",
+        "data/processed/TNEA_College_Official_Websites_Verified.xlsx"
+      ],
+      "website_verification_date": "2026-12-15",
       "ownership_type": "Private",
       "is_autonomous": false,
       "naac_grade": "Unknown",
       "nba_accredited": "Unknown",
-      "aicte_approved": "Unknown",
+      "aicte_approved": "True",
       "minority_status": "Unknown",
       "metadata_verification_status": "VERIFIED",
-      "metadata_source": "unverified",
-      "metadata_evidence": "No explicit evidence available",
-      "metadata_verification_date": "2026-12-07",
+      "metadata_source": "official_website+tnea_master",
+      "metadata_evidence": "Ownership: [https://www.petengg.ac.in/] and industry. The PET Engineering College is sponsored by Popular Educational Trust, a registered Charitable Trust. A well-devel | Autonomous: Inspected 2 live official page(s) (https://www.petengg.ac.in/); no autonomous status claimed; listed without (Autonomous) in TNEA records | AICTE: [https://www.petengg.ac.in/] cious and attractive new buildings Approved by the AICTE, New Delhi, recognized by the Gove",
+      "metadata_verification_date": "2026-12-15",
       "contact_details_verified": true,
-      "hostel_availability_verified": false,
+      "hostel_availability_verified": true,
       "tuition_fees_verified": false,
       "enrichment_sources": [
-        "tnea_brochure_2026+master",
-        "tnea_master",
-        "TNEA Official Booklet (collegedata.pdf)"
+        "official_website+tnea_master",
+        "https://www.petengg.ac.in/"
       ],
-      "enrichment_timestamp": "2026-12-07T16:27:27Z"
+      "enrichment_timestamp": "2026-12-15T02:10:23Z"
     },
     {
       "college_code": "4967",
@@ -29147,8 +29205,8 @@
     "total_cutoff_colleges": 397,
     "matched_in_excel": 375,
     "not_in_2021_excel": 22,
-    "website_verified_count": 364,
-    "website_unverified_count": 33
+    "website_verified_count": 370,
+    "website_unverified_count": 27
   },
   "metadata_verification_summary": {
     "verification_date": "2026-12-07",
@@ -29156,7 +29214,7 @@
     "ownership_verified_count": 397,
     "autonomous_verified_count": 397,
     "autonomous_true_count": 161,
-    "naac_graded_or_accredited_count": 93,
+    "naac_graded_or_accredited_count": 94,
     "nba_accredited_count": 69
   }
 }
